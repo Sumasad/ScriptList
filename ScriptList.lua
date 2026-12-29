@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("1.9")
+script_version("2.0")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -175,8 +175,10 @@ local texts = {
 		sms = "SMS", sms_about = "Входящие и исходящие",
 		community = "Сообщество", community_about = "Кто подключился и отключился",
 		events = "Мероприятия", events_about = "Центр развлечений",
-		update = "Обновить", restart = "Перезагрузить скрипт", check = "Проверить обновление", current = "У вас последняя версия", available = "Доступна версия %s", installing = "Обновление...",
+		search = "Поиск по названию или автору", notfound = "Ничего не найдено.", update = "Обновить", restart = "Перезагрузить скрипт", check = "Проверить обновление", current = "У вас последняя версия", available = "Доступна версия %s", installing = "Обновление...",
 		nocheck = "Не удалось проверить версию", newversion = "Вышла версия %s. Обновить: {6AB1FF}/%s{FFFFFF}, страница «О скрипте»",
+		ideapage = "Написать автору", ideahint = "Есть идея, пожелание или нашли ошибку? Напишите, сообщение придет автору в Discord.", ideanick = "Вместе с текстом отправится ваш ник. Не пишите здесь пароли.",
+		ideasent = "Сообщение отправлено. Спасибо!", ideaempty = "Напишите хотя бы пару слов.", ideapause = "Следующее сообщение можно отправить через минуту.", idealimit = "На сегодня лимит сообщений исчерпан.", ideaclosed = "Отправка сейчас недоступна. Проверьте интернет.",
 		aboutpage = "О скрипте", changes = "Что изменилось", creator = "Создатель сборника", credits = "Авторы отдельных скриптов указаны в их описании.",
 		look = "Оформление", newstyle = "Создать свой стиль", mystyle = "Мой стиль", stylename = "Название",
 		ready = "Это готовый стиль. Нажмите «Создать свой стиль»: появится копия, в которой можно изменить каждый цвет.",
@@ -219,8 +221,10 @@ local texts = {
 		sms = "SMS", sms_about = "Вхідні та вихідні",
 		community = "Спільнота", community_about = "Хто підключився й відключився",
 		events = "Заходи", events_about = "Центр розваг",
-		update = "Оновити", restart = "Перезавантажити скрипт", check = "Перевірити оновлення", current = "У вас остання версія", available = "Доступна версія %s", installing = "Оновлення...",
+		search = "Пошук за назвою або автором", notfound = "Нічого не знайдено.", update = "Оновити", restart = "Перезавантажити скрипт", check = "Перевірити оновлення", current = "У вас остання версія", available = "Доступна версія %s", installing = "Оновлення...",
 		nocheck = "Не вдалося перевірити версію", newversion = "Вийшла версія %s. Оновити: {6AB1FF}/%s{FFFFFF}, сторінка «Про скрипт»",
+		ideapage = "Написати автору", ideahint = "Маєте ідею, побажання або знайшли помилку? Напишіть, повідомлення прийде автору в Discord.", ideanick = "Разом із текстом надішлеться ваш нік. Не пишіть тут паролі.",
+		ideasent = "Повідомлення надіслано. Дякуємо!", ideaempty = "Напишіть хоча б кілька слів.", ideapause = "Наступне повідомлення можна надіслати за хвилину.", idealimit = "На сьогодні ліміт повідомлень вичерпано.", ideaclosed = "Надсилання зараз недоступне. Перевірте інтернет.",
 		aboutpage = "Про скрипт", changes = "Що змінилося", creator = "Автор збірника", credits = "Автори окремих скриптів вказані в їхньому описі.",
 		look = "Оформлення", newstyle = "Створити свій стиль", mystyle = "Мій стиль", stylename = "Назва",
 		ready = "Це готовий стиль. Натисніть «Створити свій стиль»: з'явиться копія, в якій можна змінити кожен колір.",
@@ -263,8 +267,10 @@ local texts = {
 		sms = "SMS", sms_about = "Incoming and outgoing",
 		community = "Community", community_about = "Who went online and offline",
 		events = "Events", events_about = "Entertainment center",
-		update = "Update", restart = "Reload the script", check = "Check for updates", current = "You have the latest version", available = "Version %s is available", installing = "Updating...",
+		search = "Search by name or author", notfound = "Nothing found.", update = "Update", restart = "Reload the script", check = "Check for updates", current = "You have the latest version", available = "Version %s is available", installing = "Updating...",
 		nocheck = "Could not check the version", newversion = "Version %s is out. To update: {6AB1FF}/%s{FFFFFF}, the About page",
+		ideapage = "Write to the author", ideahint = "Have an idea, a wish or found a bug? Write it down, the author will get it in Discord.", ideanick = "Your nickname is sent with the text. Do not write passwords here.",
+		ideasent = "The message is sent. Thank you!", ideaempty = "Write at least a few words.", ideapause = "You can send the next message in a minute.", idealimit = "The limit of messages for today is reached.", ideaclosed = "Sending is not available now. Check your internet connection.",
 		aboutpage = "About", changes = "What changed", creator = "Collection created by", credits = "Authors of individual scripts are named in their descriptions.",
 		look = "Appearance", newstyle = "Create your own style", mystyle = "My style", stylename = "Name",
 		ready = "This is a built-in style. Press \"Create your own style\" to get a copy where you can change every color.",
@@ -357,7 +363,7 @@ local catalog = {
 		},
 	},
 	{
-		name = "MedicalHelper", file = "MedicalHelper.lua", category = "org",
+		name = "MedicalHelper", file = "MedicalHelper.lua", author = "TWIX EMPIRES", category = "org",
 		url = "https://raw.githubusercontent.com/Sumasad/medicalhelper/main/MedicalHelper.lua",
 		about = {
 			ru = "Помощник для сотрудников Министерства здравоохранения: лечение и мед. карты с отыгровками, биндер с горячими клавишами, статистика, блокнот и стили оформления.",
@@ -371,7 +377,7 @@ local catalog = {
 		},
 	},
 	{
-		name = "AutoEat", file = "AutoEat.lua", category = "other",
+		name = "AutoEat", file = "AutoEat.lua", author = "TWIX EMPIRES", category = "other",
 		about = {
 			ru = "Следит за сытостью и сам ест выбранную еду, когда сытость падает до заданного уровня.",
 			uk = "Стежить за ситістю і сам їсть вибрану їжу, коли ситість падає до заданого рівня.",
@@ -384,7 +390,7 @@ local catalog = {
 		},
 	},
 	{
-		name = "CorrectionWords", file = "correct.lua", category = "other",
+		name = "CorrectionWords", file = "correct.lua", author = "TWIX EMPIRES", category = "other",
 		about = {
 			ru = "Исправляет ошибки в словах, которые вы пишете в чат. Может сам ставить точку и заглавную букву.",
 			uk = "Виправляє помилки в словах, які ви пишете в чат. Може сам ставити крапку та велику літеру.",
@@ -434,6 +440,13 @@ local function toUtf8(text)
 	return rest:find("[\128-\255]") and u8(text) or text
 end
 
+-- Автор из script_author или script_authors самого скрипта, nil если не указан
+local function authorOf(s)
+	local names = {}
+	for _, name in ipairs(s and type(s.authors) == "table" and s.authors or {}) do names[#names + 1] = toUtf8(tostring(name)) end
+	return #names > 0 and table.concat(names, ", ") or nil
+end
+
 -- Собирает список: каталог плюс запущенные скрипты, которых в нем нет
 local function scan()
 	scannedAt = os.clock()
@@ -449,7 +462,7 @@ local function scan()
 		-- удаленный из списка скрипт видит только тот, у кого он уже установлен
 		if status ~= "missing" or not entry.gone then
 			items[#items + 1] = {
-				entry = entry, note = entry.note, author = entry.author, name = entry.name, category = entry.category, about = entry.about, commands = entry.commands,
+				entry = entry, note = entry.note, author = entry.author or authorOf(s), name = entry.name, category = entry.category, about = entry.about, commands = entry.commands,
 				script = s, path = s and s.path or getWorkingDirectory().."\\"..entry.file,
 				file = s and toUtf8(s.filename) or entry.file, version = s and toUtf8(tostring(s.version or "")) or "", status = status,
 			}
@@ -459,7 +472,7 @@ local function scan()
 	for name, s in pairs(running) do
 		local about = toUtf8(s.description or "")
 		found[#found + 1] = {
-			name = toUtf8(name), category = "other", commands = {}, status = "running", script = s, path = s.path,
+			name = toUtf8(name), author = authorOf(s), category = "other", commands = {}, status = "running", script = s, path = s.path,
 			about = about ~= "" and { ru = about, uk = about, en = about } or nil,
 			file = toUtf8(s.filename), version = toUtf8(tostring(s.version or "")),
 		}
@@ -671,6 +684,7 @@ local function addRemote(r)
 	end
 	for _, id in ipairs(categories) do if r.category == id then entry.category = id end end
 	entry.path = path
+	if type(r.author) == "string" and r.author ~= "" then entry.author = entry.author or r.author end
 	if type(r.about) == "table" then entry.about = strings(r.about, {}) end
 	if type(r.commands) == "table" then
 		entry.commands = {}
@@ -1130,28 +1144,70 @@ end
 ---- Страница «Скрипты»
 
 local confirming = nil -- имя скрипта, для которого показан вопрос об удалении
+local search = imgui.ImBuffer(100)
 
-local function drawCategories()
+-- string.lower не знает кириллицу
+local function lower(text)
+	return (text:lower():gsub("[\208\210][\128-\191]", function(c)
+		local code = (c:byte(1) - 192) * 64 + c:byte(2) - 128
+		if code >= 0x410 and code <= 0x42F then code = code + 32
+		elseif code >= 0x400 and code <= 0x40F then code = code + 80
+		elseif code == 0x490 then code = 0x491 end
+		return string.char(192 + math.floor(code / 64), 128 + code % 64)
+	end))
+end
+
+-- Каждое слово запроса должно быть в названии или в авторе. Пустой запрос возвращает nil
+local function findScripts()
+	local words = {}
+	for word in lower(search.v):gmatch("%S+") do words[#words + 1] = word end
+	if #words == 0 then return nil end
+	local found = {}
+	for _, item in ipairs(items) do
+		local text, matches = lower(item.name.." "..(item.author or "")), true
+		for _, word in ipairs(words) do matches = matches and text:find(word, 1, true) end
+		if matches then found[item] = true end
+	end
+	return found
+end
+
+local function drawSearch()
+	local pos, width = imgui.GetCursorPos(), imgui.GetContentRegionAvailWidth()
+	imgui.PushItemWidth(width - 40)
+	imgui.InputText("##search", search)
+	imgui.PopItemWidth()
+	imgui.SameLine()
+	if imgui.Button("×##clear", imgui.ImVec2(32, 29)) then search.v = "" end
+	if search.v == "" then
+		local after = imgui.GetCursorPos()
+		textAt(pos.x + 10, pos.y + 5, color.muted, L"search")
+		imgui.SetCursorPos(after)
+	end
+end
+local function drawCategories(searching)
 	local width = (imgui.GetContentRegionAvailWidth() - 16) / 3
 	for i, id in ipairs(categories) do
 		local count = 0
 		for _, item in ipairs(items) do if item.category == id then count = count + 1 end end
 		if i > 1 then imgui.SameLine() end
-		if tab(("%s (%d)##%s"):format(L(id), count, id), category == id, width) then category, selected = id, nil end
+		if tab(("%s (%d)##%s"):format(L(id), count, id), category == id and not searching, width) then category, selected, search.v = id, nil, "" end
 	end
 end
 
-local function drawScripts()
+-- found: что показывать при поиске, иначе показываем выбранную категорию
+local function drawScripts(found)
 	local empty = true
 	for i, item in ipairs(items) do
-		if item.category == category then
+		local visible = item.category == category
+		if found then visible = found[item] end
+		if visible then
 			empty = false
 			if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), item.status == "missing" and color.missing, item.version) then
 				selected, confirming = item.name, nil
 			end
 		end
 	end
-	if empty then wrapped(L"empty") end
+	if empty then wrapped(L(found and "notfound" or "empty")) end
 end
 
 -- Перевода на нужный язык может не быть, тогда показываем любой имеющийся
@@ -1236,9 +1292,11 @@ local function drawDetails()
 end
 
 local function drawList()
-	drawCategories()
+	drawSearch()
+	local found = findScripts()
+	drawCategories(found)
 	imgui.BeginChild("##scripts", imgui.ImVec2(250, 0), true)
-		drawScripts()
+		drawScripts(found)
 	imgui.EndChild()
 	imgui.SameLine()
 	imgui.BeginChild("##details", imgui.ImVec2(0, 0), true)
@@ -1303,6 +1361,51 @@ local function drawSubmit()
 	imgui.SameLine()
 	imgui.BeginChild("##form", imgui.ImVec2(0, 0), true)
 		drawForm()
+	imgui.EndChild()
+end
+
+---- Страница «Написать автору»: пожелание или ошибка уходит автору в Discord
+
+local idea = { text = imgui.ImBuffer(2000), state = nil, sentAt = nil } -- state: nil, "sending" или ключ текста
+
+local function sendIdea()
+	idea.state = "sending"
+	lua_thread.create(function()
+		local ok, code = pcall(function()
+			local _, id = sampGetPlayerIdByCharHandle(PLAYER_PED)
+			return post(submitUrl, ('{"idea":"%s","nick":"%s"}'):format(base64(idea.text.v), base64(sampGetPlayerNickname(id) or "")))
+		end)
+		if not ok then log("Ошибка отправки: "..tostring(code)) end
+		idea.state = ok and (code == 200 and "ideasent" or code == 429 and "idealimit") or "unsent"
+		if idea.state == "ideasent" then
+			idea.sentAt, idea.text.v = os.clock(), ""
+			chat(L"ideasent")
+		end
+	end)
+end
+
+local function drawIdea()
+	imgui.BeginChild("##ideabox", imgui.ImVec2(0, 0), true)
+		wrapped(L"ideahint")
+		imgui.Spacing()
+		if not submitUrl then
+			wrapped(L(listState == "loading" and "checking" or "ideaclosed"))
+		elseif idea.state == "sending" then
+			colored(color.accent, L"sending")
+		else
+			imgui.InputTextMultiline("##ideatext", idea.text, imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 200))
+			imgui.PushStyleColor(imgui.Col.Text, color.muted)
+			wrapped(L"ideanick")
+			imgui.PopStyleColor()
+			if idea.state then colored(idea.state == "ideasent" and color.running or color.stopped, L(idea.state)) end
+			if idea.sentAt and os.clock() - idea.sentAt < 60 then
+				colored(color.muted, L"ideapause")
+			elseif #idea.text.v:gsub("%s", "") < 5 then
+				colored(color.muted, L"ideaempty")
+			elseif solidButton(L"send".."##idea", imgui.ImVec2(170, 32), color.accent, color.onAccent) then
+				sendIdea()
+			end
+		end
 	imgui.EndChild()
 end
 
@@ -1469,10 +1572,31 @@ end
 
 ---- Страница «О скрипте»
 
-local AUTHOR = "TWIX EMPIRE" -- кто собрал список скриптов
+local AUTHOR = "TWIX EMPIRES" -- кто собрал список скриптов
+
+-- Логотип: корона и строки списка на темной плитке. Размеры заданы для плитки 180 на 180
+local gold, cream, plate = imgui.ImVec4(1, 0.79, 0.29, 1), imgui.ImVec4(1, 0.95, 0.82, 1), imgui.ImVec4(0.1, 0.1, 0.12, 1)
+local function logo(p, x, y, size)
+	local draw, k = imgui.GetWindowDrawList(), size / 180
+	local function point(px, py) return imgui.ImVec2(p.x + x + px * k, p.y + y + py * k) end
+	rect(p, x, y, size, size, plate, size / 5)
+	-- три зубца перекрываются, вместе получается корона
+	local tint = imgui.GetColorU32(gold)
+	draw:AddTriangleFilled(point(26, 36), point(104, 93), point(35, 93), tint)
+	draw:AddTriangleFilled(point(90, 20), point(143, 93), point(37, 93), tint)
+	draw:AddTriangleFilled(point(154, 36), point(145, 93), point(76, 93), tint)
+	draw:AddCircleFilled(point(90, 73), 8 * k, imgui.GetColorU32(plate), 16)
+	for i, width in ipairs({ 104, 76, 48 }) do
+		rect(p, x + (90 - width / 2) * k, y + (86 + i * 21) * k, width * k, 12 * k, cream, 6 * k)
+	end
+end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.0",
+		ru = { "Поиск скриптов по названию и автору", "Автор виден у всех скриптов, где он указан", "Логотип в заголовке окна", "Страница «Написать автору» для пожеланий и ошибок" },
+		uk = { "Пошук скриптів за назвою та автором", "Автора видно в усіх скриптів, де він вказаний", "Логотип у заголовку вікна", "Сторінка «Написати автору» для побажань і помилок" },
+		en = { "Search scripts by name and author", "The author is shown for every script that names one", "Logo in the title bar", "The \"Write to the author\" page for ideas and bugs" } },
 	{ "1.9",
 		ru = { "Версия видна при входе, в заголовке окна и в списке скриптов", "Чат и оформление собраны на странице «Настройки»", "Появилась эта страница с историей изменений", "Проверка новой версии и кнопка обновления", "Недостающие библиотеки скачиваются сами", "Кнопка перезагрузки скрипта" },
 		uk = { "Версію видно при вході, в заголовку вікна й у списку скриптів", "Чат і оформлення зібрані на сторінці «Налаштування»", "З'явилася ця сторінка з історією змін", "Перевірка нової версії та кнопка оновлення", "Відсутні бібліотеки завантажуються самі", "Кнопка перезавантаження скрипта" },
@@ -1514,6 +1638,9 @@ end
 
 local function drawAbout()
 	imgui.BeginChild("##about", imgui.ImVec2(250, 0), true)
+		local corner = imgui.GetCursorPos()
+		logo(imgui.GetCursorScreenPos(), (imgui.GetContentRegionAvailWidth() - 96) / 2, 0, 96)
+		imgui.SetCursorPos(imgui.ImVec2(corner.x, corner.y + 106))
 		header("Script List")
 		for _, line in ipairs({ { "version", thisScript().version }, { "creator", AUTHOR } }) do
 			colored(color.muted, L(line[1]))
@@ -1540,6 +1667,7 @@ end
 local pages = {
 	{ id = "list", text = "scripts", draw = drawList },
 	{ id = "submit", text = "suggest", draw = drawSubmit },
+	{ id = "idea", text = "ideapage", draw = drawIdea },
 	{ id = "settings", text = "settings", draw = drawSettings },
 	{ id = "about", text = "aboutpage", draw = drawAbout },
 }
@@ -1552,7 +1680,7 @@ local function drawTitle()
 	local p, width, round = imgui.GetCursorScreenPos(), imgui.GetWindowWidth(), look.style.round
 	rect(p, 0, 0, width, TITLE, color.title, round)
 	rect(p, 0, TITLE / 2, width, TITLE / 2, color.title) -- снизу углы прямые
-	for i = 0, 3 do rect(p, 13 + i % 2 * 8, 11 + math.floor(i / 2) * 8, 7, 7, color.accent, 1) end
+	logo(p, 7, 5, 26)
 	textAt(38, 8, color.onTitle, L"title".." "..thisScript().version)
 
 	local function button(id, x, tint)
