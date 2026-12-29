@@ -1,0 +1,6 @@
+{
+  "scripts": [
+    { "name": "AutoEat", "file": "AutoEat.lua" },
+    { "name": "CorrectionWords", "file": "correct.lua" }
+  ]
+}
