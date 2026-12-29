@@ -1,4 +1,5 @@
 {
+  "submit": "https://scriptlist.sumasad.workers.dev",
   "scripts": [
     { "name": "AutoEat", "file": "AutoEat.lua" },
     { "name": "CorrectionWords", "file": "correct.lua" }

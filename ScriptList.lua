@@ -1,7 +1,7 @@
 require "lib.moonloader"
 
 script_name("Script List")
-script_version("1.5")
+script_version("1.6")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -160,6 +160,17 @@ local texts = {
 		removed = "%s удален. Копия лежит в moonloader\\removed.", locked = "Не удалось удалить файл.",
 		checking = "Проверяю, можно ли скачать...", unavailable = "Этот скрипт пока нельзя скачать отсюда.",
 		offline = "Не удалось получить список с GitHub.",
+		suggest = "Предложить скрипт", back = "Назад к списку", myfiles = "Ваши скрипты",
+		nofiles = "Нет скриптов, которых еще нет в списке.", pickfile = "Выберите слева скрипт, который хотите предложить.",
+		describe = "Для чего он нужен и какие у него команды:", needabout = "Напишите описание, чтобы продолжить.",
+		next = "Продолжить", send = "Отправить", sending = "Отправляется...", sent = "Скрипт отправлен. Спасибо!",
+		review = "Мы посмотрим его и, если все хорошо, добавим в список.",
+		willsend = "Администратору Script List будут отправлены:", willabout = "ваше описание", willnick = "ваш ник",
+		nosecrets = "Проверьте, что в файле нет ваших паролей и что вы можете им делиться.",
+		closed = "Прием скриптов пока не работает.", pause = "Следующий скрипт можно отправить через минуту.",
+		unreadable = "Не удалось прочитать файл.", big = "Файл слишком большой, можно до 512 КБ.",
+		compiled = "Скомпилированные скрипты не принимаются.", limit = "На сегодня лимит заявок исчерпан.",
+		unsent = "Не удалось отправить. Попробуйте позже.",
 		network = "Файл не скачался. Проверьте интернет.", broken = "Скачанный файл поврежден.", denied = "Не удалось записать файл в папку moonloader.",
 	},
 	uk = {
@@ -175,6 +186,17 @@ local texts = {
 		removed = "%s видалено. Копія лежить у moonloader\\removed.", locked = "Не вдалося видалити файл.",
 		checking = "Перевіряю, чи можна завантажити...", unavailable = "Цей скрипт поки не можна завантажити звідси.",
 		offline = "Не вдалося отримати список із GitHub.",
+		suggest = "Запропонувати скрипт", back = "Назад до списку", myfiles = "Ваші скрипти",
+		nofiles = "Немає скриптів, яких ще немає у списку.", pickfile = "Виберіть ліворуч скрипт, який хочете запропонувати.",
+		describe = "Для чого він потрібен і які має команди:", needabout = "Напишіть опис, щоб продовжити.",
+		next = "Продовжити", send = "Надіслати", sending = "Надсилається...", sent = "Скрипт надіслано. Дякуємо!",
+		review = "Ми переглянемо його і, якщо все добре, додамо до списку.",
+		willsend = "Адміністратору Script List буде надіслано:", willabout = "ваш опис", willnick = "ваш нік",
+		nosecrets = "Перевірте, що у файлі немає ваших паролів і що ви можете ним ділитися.",
+		closed = "Приймання скриптів поки не працює.", pause = "Наступний скрипт можна надіслати через хвилину.",
+		unreadable = "Не вдалося прочитати файл.", big = "Файл завеликий, можна до 512 КБ.",
+		compiled = "Скомпільовані скрипти не приймаються.", limit = "На сьогодні ліміт заявок вичерпано.",
+		unsent = "Не вдалося надіслати. Спробуйте пізніше.",
 		network = "Файл не завантажився. Перевірте інтернет.", broken = "Завантажений файл пошкоджено.", denied = "Не вдалося записати файл у папку moonloader.",
 	},
 	en = {
@@ -190,6 +212,17 @@ local texts = {
 		removed = "%s is deleted. A copy is in moonloader\\removed.", locked = "Could not delete the file.",
 		checking = "Checking if it can be downloaded...", unavailable = "This script cannot be downloaded here yet.",
 		offline = "Could not get the list from GitHub.",
+		suggest = "Suggest a script", back = "Back to the list", myfiles = "Your scripts",
+		nofiles = "You have no scripts that are not in the list yet.", pickfile = "Choose the script you want to suggest on the left.",
+		describe = "What it is for and what commands it has:", needabout = "Write a description to continue.",
+		next = "Continue", send = "Send", sending = "Sending...", sent = "The script is sent. Thank you!",
+		review = "We will look at it and add it to the list if everything is fine.",
+		willsend = "This will be sent to the Script List admin:", willabout = "your description", willnick = "your nickname",
+		nosecrets = "Check that the file has none of your passwords and that you may share it.",
+		closed = "Scripts are not accepted yet.", pause = "You can send the next script in a minute.",
+		unreadable = "Could not read the file.", big = "The file is too big, the limit is 512 KB.",
+		compiled = "Compiled scripts are not accepted.", limit = "The limit of submissions for today is reached.",
+		unsent = "Could not send. Try again later.",
 		network = "The file was not downloaded. Check your internet connection.", broken = "The downloaded file is damaged.", denied = "Could not write the file to the moonloader folder.",
 	},
 }
@@ -390,6 +423,157 @@ local function fetch(url, timeout)
 	return data
 end
 
+---------------------------------------- Предложить скрипт ----------------------------------------
+-- Файл уходит на наш сервер, а он публикует заявку в закрытом канале Discord. Адрес сервера берется
+-- из поля "submit" в scriptlist.json. Адреса вебхука здесь нет и быть не должно: этот код видят все.
+
+local ffi = require "ffi"
+ffi.cdef [[
+	typedef struct { unsigned short type, r1, r2, r3; union { void* text; long number; short flag; double pad; }; } SL_Variant;
+	typedef struct SL_Http SL_Http;
+	typedef struct {
+		void* QueryInterface; void* AddRef;
+		unsigned long (__stdcall *Release)(SL_Http*);
+		void* dispatch[4];
+		void* SetProxy; void* SetCredentials;
+		long (__stdcall *Open)(SL_Http*, void* method, void* url, SL_Variant async);
+		long (__stdcall *SetRequestHeader)(SL_Http*, void* name, void* value);
+		void* GetResponseHeader; void* GetAllResponseHeaders;
+		long (__stdcall *Send)(SL_Http*, SL_Variant body);
+		long (__stdcall *GetStatus)(SL_Http*, long* status);
+		void* StatusText; void* ResponseText; void* ResponseBody; void* ResponseStream; void* GetOption; void* PutOption;
+		long (__stdcall *WaitForResponse)(SL_Http*, SL_Variant timeout, short* done);
+		long (__stdcall *Abort)(SL_Http*);
+	} SL_HttpTable;
+	struct SL_Http { SL_HttpTable* call; };
+	long __stdcall CoInitializeEx(void* reserved, unsigned long mode);
+	long __stdcall CoCreateInstance(const void* class, void* outer, unsigned long context, const void* interface, void** result);
+	void* __stdcall SysAllocStringLen(const wchar_t* text, unsigned int length);
+	void __stdcall SysFreeString(void* text);
+]]
+local ole32, oleaut32 = ffi.load "ole32", ffi.load "oleaut32"
+
+-- Отправляет ASCII-текст POST-запросом. Возвращает код ответа или nil. Игру не останавливает,
+-- но вызывать можно только внутри lua_thread
+local function post(url, body)
+	ole32.CoInitializeEx(nil, 2)
+	local class = ffi.new("unsigned char[16]", 0xF4, 0xC2, 0x87, 0x20, 0xEF, 0x2C, 0x53, 0x49, 0xA8, 0xAB, 0x66, 0x77, 0x9B, 0x67, 0x04, 0x95)
+	local interface = ffi.new("unsigned char[16]", 0xEC, 0xE2, 0x6F, 0x01, 0xC8, 0xB2, 0xF8, 0x45, 0xB2, 0x3B, 0x39, 0xE5, 0x3A, 0x75, 0x39, 0x6B)
+	local result = ffi.new("void*[1]")
+	if ole32.CoCreateInstance(class, nil, 1, interface, result) ~= 0 then return nil end -- WinHttpRequest 5.1
+	local http = ffi.cast("SL_Http*", result[0])
+
+	local texts = {}
+	local function text(s)
+		local wide = ffi.new("wchar_t[?]", #s + 1)
+		for i = 1, #s do wide[i - 1] = s:byte(i) end
+		texts[#texts + 1] = oleaut32.SysAllocStringLen(wide, #s)
+		return texts[#texts]
+	end
+	local function variant(kind, field, value)
+		local v = ffi.new("SL_Variant")
+		v.type = kind
+		v[field] = value
+		return v
+	end
+
+	local code
+	if http.call.Open(http, text"POST", text(url), variant(11, "flag", -1)) >= 0
+	and http.call.SetRequestHeader(http, text"Content-Type", text"application/json") >= 0
+	and http.call.Send(http, variant(8, "text", text(body))) >= 0 then
+		local done, status = ffi.new("short[1]"), ffi.new("long[1]")
+		local deadline = os.clock() + 60
+		while done[0] == 0 and os.clock() < deadline do
+			wait(50)
+			if http.call.WaitForResponse(http, variant(3, "number", 0), done) < 0 then break end
+		end
+		if done[0] ~= 0 and http.call.GetStatus(http, status) >= 0 then
+			code = tonumber(status[0])
+		else
+			http.call.Abort(http)
+		end
+	end
+	http.call.Release(http)
+	for _, s in ipairs(texts) do oleaut32.SysFreeString(s) end
+	return code
+end
+
+local MAX_FILE = 512 * 1024
+local submitUrl = nil
+local page = "list" -- "list" или "submit"
+local form = {
+	files = {}, file = nil, category = "other", about = imgui.ImBuffer(1000),
+	state = nil, -- nil, "confirm", "sending", "sent" или ключ текста ошибки
+	sentAt = nil,
+}
+
+local function setSubmitUrl(url)
+	submitUrl = type(url) == "string" and url:find("^https://[%w%-%.]+%.workers%.dev/?$") and url or nil
+end
+
+local function base64(data)
+	local alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	local out = {}
+	for i = 1, #data, 3 do
+		local a, b, c = data:byte(i, i + 2)
+		local n = a * 65536 + (b or 0) * 256 + (c or 0)
+		local function digit(power) local d = math.floor(n / power) % 64 return alphabet:sub(d + 1, d + 1) end
+		out[#out + 1] = digit(262144)..digit(4096)..(b and digit(64) or "=")..(c and digit(1) or "=")
+	end
+	return table.concat(out)
+end
+
+-- Скрипты из папки moonloader, которых еще нет в списке для скачивания
+local function openSubmit()
+	page = "submit"
+	if form.state ~= "sending" then form.state = nil end
+	local skip = { ["ScriptList.lua"] = true, ["AutoReboot.lua"] = true, ["reload_all.lua"] = true, ["SF Integration.lua"] = true }
+	for _, entry in ipairs(catalog) do
+		if entry.url or entry.path then skip[entry.file] = true end
+	end
+	form.files = {}
+	local handle, name = findFirstFile(getWorkingDirectory().."\\*.lua")
+	while name do
+		if not skip[name] and name:find("^[%w_%- ]+%.lua$") and #name <= 64 then form.files[#form.files + 1] = name end
+		name = findNextFile(handle)
+	end
+	if handle then findClose(handle) end
+	table.sort(form.files)
+	local found = false
+	for _, v in ipairs(form.files) do found = found or v == form.file end
+	if not found then form.file = nil end
+end
+
+-- Возвращает ключ текста: "sent" или ошибку
+local function submit()
+	local f = io.open(getWorkingDirectory().."\\"..form.file, "rb")
+	if not f then return "unreadable" end
+	local data = f:read("*a")
+	f:close()
+	if #data > MAX_FILE then return "big" end
+	if #data < 20 or data:find("%z") or data:byte(1) == 27 then return "compiled" end
+	local _, id = sampGetPlayerIdByCharHandle(PLAYER_PED)
+	-- все поля в base64, поэтому в запросе только ASCII и экранировать нечего
+	local body = ('{"file":"%s","category":"%s","about":"%s","nick":"%s","data":"%s"}'):format(
+		form.file, form.category, base64(form.about.v), base64(sampGetPlayerNickname(id) or ""), base64(data))
+	local code = post(submitUrl, body)
+	if code == 200 then return "sent" end
+	return ({ [413] = "big", [415] = "compiled", [429] = "limit" })[code] or "unsent"
+end
+
+local function startSubmit()
+	form.state = "sending"
+	lua_thread.create(function()
+		local ok, result = pcall(submit)
+		if not ok then log("Ошибка отправки: "..tostring(result)) end
+		form.state = ok and result or "unsent"
+		if form.state == "sent" then
+			form.sentAt, form.about.v = os.clock(), ""
+			chat(L"sent")
+		end
+	end)
+end
+
 -- Оставляет только строки: в списке может быть ошибка
 local function strings(source, result)
 	for _, language in ipairs(languages) do
@@ -435,6 +619,7 @@ local function loadList()
 			return
 		end
 		for _, r in ipairs(data.scripts) do addRemote(r) end
+		setSubmitUrl(data.submit)
 		listState = "ready"
 		scan()
 	end)
@@ -684,6 +869,66 @@ local function drawDetails()
 	imgui.TextUnformatted(item.file)
 end
 
+local function drawFiles()
+	colored(color.muted, L"myfiles")
+	imgui.Separator()
+	for i, name in ipairs(form.files) do
+		if imgui.Selectable(name.."##file"..i, form.file == name) and form.state ~= "sending" then form.file, form.state = name, nil end
+	end
+	if #form.files == 0 then wrapped(L"nofiles") end
+end
+
+local function drawForm()
+	colored(color.accent, L"suggest")
+	imgui.Separator()
+	if not submitUrl then return wrapped(L(listState == "loading" and "checking" or "closed")) end
+	if form.state == "sending" then return colored(color.accent, L"sending") end
+	if form.state == "sent" then
+		colored(color.running, L"sent")
+		wrapped(L"review")
+		return
+	end
+	if not form.file then return wrapped(L"pickfile") end
+
+	if form.state == "confirm" then
+		wrapped(L"willsend")
+		wrapped("- "..form.file.." ("..L(form.category)..")")
+		wrapped("- "..L"willabout")
+		wrapped("- "..L"willnick")
+		wrapped(L"nosecrets")
+		imgui.Spacing()
+		if imgui.Button(L"send".."##yes", imgui.ImVec2(130, 28)) then startSubmit() end
+		imgui.SameLine()
+		if imgui.Button(L"cancel".."##send", imgui.ImVec2(130, 28)) then form.state = nil end
+		return
+	end
+
+	colored(color.muted, form.file)
+	for i, id in ipairs(categories) do
+		if i > 1 then imgui.SameLine() end
+		if imgui.RadioButton(L(id).."##pick", form.category == id) then form.category = id end
+	end
+	colored(color.muted, L"describe")
+	imgui.InputTextMultiline("##about", form.about, imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 110))
+	if form.state then colored(color.stopped, L(form.state)) end
+	if form.sentAt and os.clock() - form.sentAt < 60 then
+		colored(color.muted, L"pause")
+	elseif not form.about.v:find("%S") then
+		colored(color.muted, L"needabout")
+	elseif imgui.Button(L"next".."##submit", imgui.ImVec2(160, 28)) then
+		form.state = "confirm"
+	end
+end
+
+local function drawPageButton()
+	imgui.SameLine(math.max(imgui.GetWindowWidth() - 212, 420))
+	if page == "list" then
+		if imgui.Button(L"suggest".."##page", imgui.ImVec2(200, 24)) then openSubmit() end
+	elseif imgui.Button(L"back".."##page", imgui.ImVec2(200, 24)) then
+		page = "list"
+	end
+end
+
 function imgui.OnDrawFrame()
 	if not window.v then return end
 	if not scannedAt or os.clock() - scannedAt > 1 then scan() end
@@ -693,18 +938,29 @@ function imgui.OnDrawFrame()
 	-- после ### стоит постоянное имя: при смене языка окно остается на месте
 	imgui.Begin(L"title".."###scriptlist", window, imgui.WindowFlags.NoCollapse)
 		drawLanguages()
+		drawPageButton()
 		imgui.Spacing()
-		imgui.BeginChild("##categories", imgui.ImVec2(160, 0), true)
-			drawCategories()
-		imgui.EndChild()
-		imgui.SameLine()
-		imgui.BeginChild("##scripts", imgui.ImVec2(180, 0), true)
-			drawScripts()
-		imgui.EndChild()
-		imgui.SameLine()
-		imgui.BeginChild("##details", imgui.ImVec2(0, 0), true)
-			drawDetails()
-		imgui.EndChild()
+		if page == "list" then
+			imgui.BeginChild("##categories", imgui.ImVec2(160, 0), true)
+				drawCategories()
+			imgui.EndChild()
+			imgui.SameLine()
+			imgui.BeginChild("##scripts", imgui.ImVec2(180, 0), true)
+				drawScripts()
+			imgui.EndChild()
+			imgui.SameLine()
+			imgui.BeginChild("##details", imgui.ImVec2(0, 0), true)
+				drawDetails()
+			imgui.EndChild()
+		else
+			imgui.BeginChild("##files", imgui.ImVec2(240, 0), true)
+				drawFiles()
+			imgui.EndChild()
+			imgui.SameLine()
+			imgui.BeginChild("##form", imgui.ImVec2(0, 0), true)
+				drawForm()
+			imgui.EndChild()
+		end
 	imgui.End()
 end
 
