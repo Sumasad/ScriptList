@@ -1,31 +1,30 @@
-require "lib.moonloader"
-
 script_name("Script List")
-script_version("1.6")
+script_version("1.9")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
 
--- Файл в кодировке UTF-8. Чату и логу нужна CP1251, поэтому текст для них проходит через u8:decode
-local encoding = require "encoding"
-encoding.default = "CP1251"
-local u8 = encoding.UTF8
-
-local function log(text) print(u8:decode(text)) end
-local function chat(text) sampAddChatMessage(u8:decode("[Script List] {FFFFFF}"..text), 0x6AB1FF) end
 
 ------------------------------------------- Установка библиотек --------------------------------------------
--- Недостающие библиотеки скачиваются сами, затем скрипт перезапускается. Имеющиеся файлы не трогаем.
+-- Недостающие библиотеки и папки для них скачиваются сами, затем скрипт перезапускается. Имеющиеся файлы
+-- не трогаем. Любой библиотеки может не быть, поэтому до конца этого блока нельзя подключать ничего, кроме bit.
 -- Ссылки ведут на конкретный коммит, sha - git-хеш файла: измененный или битый файл не установится.
 do
 	local dir = getWorkingDirectory()
 	local essentials = "https://raw.githubusercontent.com/ins1x/samp-essentials/3e30e3b3397846a84a534c8b7d692352243167f1/moonloader/lib/"
-	-- Копии всех библиотек лежат в папке libs нашего репозитория, url - запасной источник
+	-- Копии всех библиотек лежат в папке libs нашего репозитория, essentials - запасной источник
 	local mirror = "https://raw.githubusercontent.com/Sumasad/ScriptList/main/libs/"
 	local libs = {
-		{ path = "lib\\imgui.lua", url = essentials.."imgui.lua", sha = "578d5d383c85206641f6c12b6c04131fed57d3df" },
-		{ path = "lib\\MoonImGui.dll", url = essentials.."MoonImGui.dll", sha = "340f8c208b70b8a4e42bed002359e3f68849ea12" },
+		{ name = "moonloader.lua", sha = "25e30b711b1a8023d533e186d9ff27e9ec5220da" },
+		{ name = "vkeys.lua", sha = "0ebf1e72aa907a1569784c2657d056b6e8d0984b" },
+		{ name = "encoding.lua", sha = "b9de176ac50fe7f9c5d425f190ce1fbb57c6346d" },
+		{ name = "iconv.dll", sha = "16623fb13553716dbf20d4f1614c43f97cd8139a" },
+		{ name = "bitex.lua", sha = "7c6075d5b828ce98d60c67903e335c68e3fe4dc6" },
+		{ name = "windows/message.lua", sha = "73b74ef5b7381f56aa2363ffa95848e09fe80d97" },
+		{ name = "imgui.lua", sha = "578d5d383c85206641f6c12b6c04131fed57d3df" },
+		{ name = "MoonImGui.dll", sha = "340f8c208b70b8a4e42bed002359e3f68849ea12" },
 	}
+	for _, lib in ipairs(libs) do lib.path = "lib\\"..lib.name:gsub("/", "\\") end
 
 	local missing = {}
 	for _, lib in ipairs(libs) do
@@ -64,10 +63,19 @@ do
 			return bit.tohex(h0)..bit.tohex(h1)..bit.tohex(h2)..bit.tohex(h3)..bit.tohex(h4)
 		end
 
+		-- Русские буквы из UTF-8 в CP1251 без библиотеки encoding
+		local function ansi(text)
+			return (text:gsub("[\208\209][\128-\191]", function(c)
+				local code = (c:byte(1) - 192) * 64 + c:byte(2) - 128
+				if code == 0x401 then return "\168" elseif code == 0x451 then return "\184" end
+				return string.char(code - 0x410 + 192)
+			end))
+		end
+		local function log(text) print(ansi(text)) end
 		local function say(text)
 			log(text)
 			if isSampLoaded() and isSampfuncsLoaded() and isSampAvailable() then
-				chat(text)
+				sampAddChatMessage(ansi("[Script List] {FFFFFF}"..text), 0x6AB1FF)
 			end
 		end
 
@@ -99,7 +107,7 @@ do
 
 		function main()
 			say("Не хватает библиотек: "..#missing..". Загрузка...")
-			for _, name in ipairs({ "lib", "resource", "resource\\fonts" }) do
+			for _, name in ipairs({ "lib", "lib\\windows" }) do
 				if not doesDirectoryExist(dir.."\\"..name) then createDirectory(dir.."\\"..name) end
 			end
 			local failed = {}
@@ -107,7 +115,7 @@ do
 				local problem
 				for try = 1, 4 do
 					-- нечетные попытки - наш репозиторий, четные - запасной источник
-					problem = install(lib, try % 2 == 1 and mirror..lib.path:match("[^\\]+$") or lib.url)
+					problem = install(lib, (try % 2 == 1 and mirror or essentials)..lib.name)
 					if not problem then break end
 					wait(1000)
 				end
@@ -136,31 +144,58 @@ do
 	end
 end
 
+require "lib.moonloader"
 local imgui, inicfg = require "imgui", require "inicfg"
+
+-- Файл в кодировке UTF-8. Чату и логу нужна CP1251, поэтому текст для них проходит через u8:decode
+local encoding = require "encoding"
+encoding.default = "CP1251"
+local u8 = encoding.UTF8
+
+local function log(text) print(u8:decode(text)) end
+local function chat(text) sampAddChatMessage(u8:decode("[Script List] {FFFFFF}"..text), 0x6AB1FF) end
 
 --------------------------------------------- Переводы ---------------------------------------------
 
 local languages = {
-	{ id = "ru", name = "Русский" },
-	{ id = "uk", name = "Українська" },
-	{ id = "en", name = "English" },
+	{ id = "uk", name = "UKR" },
+	{ id = "ru", name = "RU" },
+	{ id = "en", name = "ENG" },
 }
 
 local texts = {
 	ru = {
-		title = "Список скриптов", language = "Язык:", categories = "Категории", scripts = "Скрипты",
+		settings = "Настройки", chat = "Чат", show = "Показывать", paint = "Свой цвет", hidden = "скрыто",
+		show_about = "Выключите, чтобы скрыть эти строки из чата", paint_about = "Красить эти строки в выбранный цвет",
+		chatnew = "Настройки действуют на новые строки.",
+		news = "Новости", news_about = "Государственные новости",
+		ads = "Объявления", ads_about = "Обычные и VIP, строки редакции News",
+		punish = "Наказания", punish_about = "От администраторов. Ваши видны всегда",
+		squad = "Чат сквада", squad_about = "[Ранг] Ник: сообщение",
+		sms = "SMS", sms_about = "Входящие и исходящие",
+		community = "Сообщество", community_about = "Кто подключился и отключился",
+		events = "Мероприятия", events_about = "Центр развлечений",
+		update = "Обновить", restart = "Перезагрузить скрипт", check = "Проверить обновление", current = "У вас последняя версия", available = "Доступна версия %s", installing = "Обновление...",
+		nocheck = "Не удалось проверить версию", newversion = "Вышла версия %s. Обновить: {6AB1FF}/%s{FFFFFF}, страница «О скрипте»",
+		aboutpage = "О скрипте", changes = "Что изменилось", creator = "Создатель сборника", credits = "Авторы отдельных скриптов указаны в их описании.",
+		look = "Оформление", newstyle = "Создать свой стиль", mystyle = "Мой стиль", stylename = "Название",
+		ready = "Это готовый стиль. Нажмите «Создать свой стиль»: появится копия, в которой можно изменить каждый цвет.",
+		badname = "Название пустое или уже занято.",
+		c_accent = "Выделение и кнопки", c_title = "Заголовок окна", c_bg = "Фон окна", c_panel = "Плитки и списки", c_text = "Текст",
+		round = "Скругление углов", alpha = "Непрозрачность", delstyle = "Удалить стиль", sure = "Точно удалить?",
+		title = "Список скриптов", categories = "Категории", scripts = "Скрипты",
 		job = "Работы", org = "Организация", other = "Другое",
 		purpose = "Для чего нужен", commands = "Команды и клавиши", version = "Версия", author = "Автор", file = "Файл",
 		running = "Работает", stopped = "Не запущен", missing = "Не установлен",
 		choose = "Выберите скрипт из списка.", empty = "Здесь пока нет скриптов.",
 		unknown = "Автор не добавил описание этого скрипта.",
-		loaded = "Загружен. Меню: {6AB1FF}/%s",
+		loaded = "Версия %s загружена. Меню: {6AB1FF}/%s",
 		download = "Скачать", downloading = "Скачивается...", retry = "Повторить", installed = "%s установлен.",
 		remove = "Удалить", confirm = "Удалить этот скрипт?", yes = "Да, удалить", cancel = "Отмена",
 		removed = "%s удален. Копия лежит в moonloader\\removed.", locked = "Не удалось удалить файл.",
 		checking = "Проверяю, можно ли скачать...", unavailable = "Этот скрипт пока нельзя скачать отсюда.",
 		offline = "Не удалось получить список с GitHub.",
-		suggest = "Предложить скрипт", back = "Назад к списку", myfiles = "Ваши скрипты",
+		suggest = "Предложить скрипт", myfiles = "Ваши скрипты",
 		nofiles = "Нет скриптов, которых еще нет в списке.", pickfile = "Выберите слева скрипт, который хотите предложить.",
 		describe = "Для чего он нужен и какие у него команды:", needabout = "Напишите описание, чтобы продолжить.",
 		next = "Продолжить", send = "Отправить", sending = "Отправляется...", sent = "Скрипт отправлен. Спасибо!",
@@ -174,19 +209,37 @@ local texts = {
 		network = "Файл не скачался. Проверьте интернет.", broken = "Скачанный файл поврежден.", denied = "Не удалось записать файл в папку moonloader.",
 	},
 	uk = {
-		title = "Список скриптів", language = "Мова:", categories = "Категорії", scripts = "Скрипти",
+		settings = "Налаштування", chat = "Чат", show = "Показувати", paint = "Свій колір", hidden = "сховано",
+		show_about = "Вимкніть, щоб сховати ці рядки з чату", paint_about = "Фарбувати ці рядки у вибраний колір",
+		chatnew = "Налаштування діють на нові рядки.",
+		news = "Новини", news_about = "Державні новини",
+		ads = "Оголошення", ads_about = "Звичайні та VIP, рядки редакції News",
+		punish = "Покарання", punish_about = "Від адміністраторів. Ваші видно завжди",
+		squad = "Чат скваду", squad_about = "[Ранг] Нік: повідомлення",
+		sms = "SMS", sms_about = "Вхідні та вихідні",
+		community = "Спільнота", community_about = "Хто підключився й відключився",
+		events = "Заходи", events_about = "Центр розваг",
+		update = "Оновити", restart = "Перезавантажити скрипт", check = "Перевірити оновлення", current = "У вас остання версія", available = "Доступна версія %s", installing = "Оновлення...",
+		nocheck = "Не вдалося перевірити версію", newversion = "Вийшла версія %s. Оновити: {6AB1FF}/%s{FFFFFF}, сторінка «Про скрипт»",
+		aboutpage = "Про скрипт", changes = "Що змінилося", creator = "Автор збірника", credits = "Автори окремих скриптів вказані в їхньому описі.",
+		look = "Оформлення", newstyle = "Створити свій стиль", mystyle = "Мій стиль", stylename = "Назва",
+		ready = "Це готовий стиль. Натисніть «Створити свій стиль»: з'явиться копія, в якій можна змінити кожен колір.",
+		badname = "Назва порожня або вже зайнята.",
+		c_accent = "Виділення та кнопки", c_title = "Заголовок вікна", c_bg = "Фон вікна", c_panel = "Плитки та списки", c_text = "Текст",
+		round = "Заокруглення кутів", alpha = "Непрозорість", delstyle = "Видалити стиль", sure = "Точно видалити?",
+		title = "Список скриптів", categories = "Категорії", scripts = "Скрипти",
 		job = "Роботи", org = "Організація", other = "Інше",
 		purpose = "Для чого потрібен", commands = "Команди та клавіші", version = "Версія", author = "Автор", file = "Файл",
 		running = "Працює", stopped = "Не запущено", missing = "Не встановлено",
 		choose = "Виберіть скрипт зі списку.", empty = "Тут поки немає скриптів.",
 		unknown = "Автор не додав опису цього скрипта.",
-		loaded = "Завантажено. Меню: {6AB1FF}/%s",
+		loaded = "Версію %s завантажено. Меню: {6AB1FF}/%s",
 		download = "Завантажити", downloading = "Завантажується...", retry = "Повторити", installed = "%s встановлено.",
 		remove = "Видалити", confirm = "Видалити цей скрипт?", yes = "Так, видалити", cancel = "Скасувати",
 		removed = "%s видалено. Копія лежить у moonloader\\removed.", locked = "Не вдалося видалити файл.",
 		checking = "Перевіряю, чи можна завантажити...", unavailable = "Цей скрипт поки не можна завантажити звідси.",
 		offline = "Не вдалося отримати список із GitHub.",
-		suggest = "Запропонувати скрипт", back = "Назад до списку", myfiles = "Ваші скрипти",
+		suggest = "Запропонувати скрипт", myfiles = "Ваші скрипти",
 		nofiles = "Немає скриптів, яких ще немає у списку.", pickfile = "Виберіть ліворуч скрипт, який хочете запропонувати.",
 		describe = "Для чого він потрібен і які має команди:", needabout = "Напишіть опис, щоб продовжити.",
 		next = "Продовжити", send = "Надіслати", sending = "Надсилається...", sent = "Скрипт надіслано. Дякуємо!",
@@ -200,19 +253,37 @@ local texts = {
 		network = "Файл не завантажився. Перевірте інтернет.", broken = "Завантажений файл пошкоджено.", denied = "Не вдалося записати файл у папку moonloader.",
 	},
 	en = {
-		title = "Script list", language = "Language:", categories = "Categories", scripts = "Scripts",
+		settings = "Settings", chat = "Chat", show = "Show", paint = "Custom color", hidden = "hidden",
+		show_about = "Turn off to hide these lines from the chat", paint_about = "Paint these lines in the chosen color",
+		chatnew = "The settings apply to new lines.",
+		news = "News", news_about = "Government news",
+		ads = "Ads", ads_about = "Regular and VIP, News editor lines",
+		punish = "Punishments", punish_about = "From admins. Yours are always shown",
+		squad = "Squad chat", squad_about = "[Rank] Name: message",
+		sms = "SMS", sms_about = "Incoming and outgoing",
+		community = "Community", community_about = "Who went online and offline",
+		events = "Events", events_about = "Entertainment center",
+		update = "Update", restart = "Reload the script", check = "Check for updates", current = "You have the latest version", available = "Version %s is available", installing = "Updating...",
+		nocheck = "Could not check the version", newversion = "Version %s is out. To update: {6AB1FF}/%s{FFFFFF}, the About page",
+		aboutpage = "About", changes = "What changed", creator = "Collection created by", credits = "Authors of individual scripts are named in their descriptions.",
+		look = "Appearance", newstyle = "Create your own style", mystyle = "My style", stylename = "Name",
+		ready = "This is a built-in style. Press \"Create your own style\" to get a copy where you can change every color.",
+		badname = "The name is empty or already taken.",
+		c_accent = "Highlight and buttons", c_title = "Title bar", c_bg = "Window background", c_panel = "Tiles and lists", c_text = "Text",
+		round = "Corner rounding", alpha = "Opacity", delstyle = "Delete style", sure = "Really delete?",
+		title = "Script list", categories = "Categories", scripts = "Scripts",
 		job = "Jobs", org = "Organization", other = "Other",
 		purpose = "What it is for", commands = "Commands and keys", version = "Version", author = "Author", file = "File",
 		running = "Running", stopped = "Not running", missing = "Not installed",
 		choose = "Choose a script from the list.", empty = "No scripts here yet.",
 		unknown = "The author did not add a description for this script.",
-		loaded = "Loaded. Menu: {6AB1FF}/%s",
+		loaded = "Version %s loaded. Menu: {6AB1FF}/%s",
 		download = "Download", downloading = "Downloading...", retry = "Try again", installed = "%s is installed.",
 		remove = "Delete", confirm = "Delete this script?", yes = "Yes, delete", cancel = "Cancel",
 		removed = "%s is deleted. A copy is in moonloader\\removed.", locked = "Could not delete the file.",
 		checking = "Checking if it can be downloaded...", unavailable = "This script cannot be downloaded here yet.",
 		offline = "Could not get the list from GitHub.",
-		suggest = "Suggest a script", back = "Back to the list", myfiles = "Your scripts",
+		suggest = "Suggest a script", myfiles = "Your scripts",
 		nofiles = "You have no scripts that are not in the list yet.", pickfile = "Choose the script you want to suggest on the left.",
 		describe = "What it is for and what commands it has:", needabout = "Write a description to continue.",
 		next = "Continue", send = "Send", sending = "Sending...", sent = "The script is sent. Thank you!",
@@ -375,11 +446,14 @@ local function scan()
 		local s = running[entry.name]
 		running[entry.name] = nil
 		local status = s and "running" or doesFileExist(getWorkingDirectory().."\\"..entry.file) and "stopped" or "missing"
-		items[#items + 1] = {
-			entry = entry, note = entry.note, author = entry.author, name = entry.name, category = entry.category, about = entry.about, commands = entry.commands,
-			script = s, path = s and s.path or getWorkingDirectory().."\\"..entry.file,
-			file = s and toUtf8(s.filename) or entry.file, version = s and toUtf8(tostring(s.version or "")) or "", status = status,
-		}
+		-- удаленный из списка скрипт видит только тот, у кого он уже установлен
+		if status ~= "missing" or not entry.gone then
+			items[#items + 1] = {
+				entry = entry, note = entry.note, author = entry.author, name = entry.name, category = entry.category, about = entry.about, commands = entry.commands,
+				script = s, path = s and s.path or getWorkingDirectory().."\\"..entry.file,
+				file = s and toUtf8(s.filename) or entry.file, version = s and toUtf8(tostring(s.version or "")) or "", status = status,
+			}
+		end
 	end
 	local found = {}
 	for name, s in pairs(running) do
@@ -500,7 +574,7 @@ end
 
 local MAX_FILE = 512 * 1024
 local submitUrl = nil
-local page = "list" -- "list" или "submit"
+local page = "list" -- открытая страница, см. pages
 local form = {
 	files = {}, file = nil, category = "other", about = imgui.ImBuffer(1000),
 	state = nil, -- nil, "confirm", "sending", "sent" или ключ текста ошибки
@@ -523,18 +597,20 @@ local function base64(data)
 	return table.concat(out)
 end
 
--- Скрипты из папки moonloader, которых еще нет в списке для скачивания
+-- Скрипты из папки moonloader, которых еще нет в нашем списке
 local function openSubmit()
 	page = "submit"
 	if form.state ~= "sending" then form.state = nil end
-	local skip = { ["ScriptList.lua"] = true, ["AutoReboot.lua"] = true, ["reload_all.lua"] = true, ["SF Integration.lua"] = true }
-	for _, entry in ipairs(catalog) do
-		if entry.url or entry.path then skip[entry.file] = true end
+	local skip = { ["scriptlist.lua"] = true, ["autoreboot.lua"] = true, ["reload_all.lua"] = true, ["sf integration.lua"] = true }
+	for _, entry in ipairs(catalog) do skip[entry.file:lower()] = true end
+	-- скрипт из списка мог быть сохранен под другим именем файла
+	for _, item in ipairs(items) do
+		if item.entry then skip[item.file:lower()] = true end
 	end
 	form.files = {}
 	local handle, name = findFirstFile(getWorkingDirectory().."\\*.lua")
 	while name do
-		if not skip[name] and name:find("^[%w_%- ]+%.lua$") and #name <= 64 then form.files[#form.files + 1] = name end
+		if not skip[name:lower()] and name:find("^[%w_%- ]+%.lua$") and #name <= 64 then form.files[#form.files + 1] = name end
 		name = findNextFile(handle)
 	end
 	if handle then findClose(handle) end
@@ -590,10 +666,10 @@ local function addRemote(r)
 	local entry
 	for _, v in ipairs(catalog) do if v.name == r.name then entry = v end end
 	if not entry then
-		entry = { name = r.name, file = r.file, category = texts.ru[r.category] and r.category or "other", commands = {} }
-		if entry.category ~= "job" and entry.category ~= "org" then entry.category = "other" end
+		entry = { name = r.name, file = r.file, category = "other", commands = {} }
 		catalog[#catalog + 1] = entry
 	end
+	for _, id in ipairs(categories) do if r.category == id then entry.category = id end end
 	entry.path = path
 	if type(r.about) == "table" then entry.about = strings(r.about, {}) end
 	if type(r.commands) == "table" then
@@ -606,8 +682,11 @@ local function addRemote(r)
 	end
 end
 
+local loadedAt = nil -- когда список был получен в последний раз
+
+-- Список обновляется при открытии меню, но не чаще раза в минуту
 local function loadList()
-	if listState == "loading" or listState == "ready" then return end
+	if listState == "loading" or loadedAt and os.clock() - loadedAt < 60 then return end
 	listState = "loading"
 	lua_thread.create(function()
 		local text = fetch(SOURCE.."scriptlist.json", 20)
@@ -615,12 +694,14 @@ local function loadList()
 		local ok, data = false, nil
 		if text and text:find("^%s*{") then ok, data = pcall(decodeJson, text) end
 		if not ok or type(data) ~= "table" or type(data.scripts) ~= "table" then
-			listState = "offline"
+			listState = loadedAt and "ready" or "offline" -- прошлый список остается в силе
 			return
 		end
+		for _, entry in ipairs(catalog) do entry.path = nil end
 		for _, r in ipairs(data.scripts) do addRemote(r) end
+		for _, entry in ipairs(catalog) do entry.gone = not entry.url and not entry.path end
 		setSubmitUrl(data.submit)
-		listState = "ready"
+		listState, loadedAt = "ready", os.clock()
 		scan()
 	end)
 end
@@ -678,48 +759,269 @@ local function startDownload(entry)
 	end)
 end
 
------------------------------------------------ Меню -----------------------------------------------
+---------------------------------------------- Настройки ----------------------------------------------
+-- Лежат в config\ScriptList.cfg, по одной на строку: имя=значение. Язык по-прежнему в ScriptList.ini.
 
-local color = {
-	accent = imgui.ImVec4(0.42, 0.69, 1.00, 1.00),
-	muted = imgui.ImVec4(0.58, 0.62, 0.70, 1.00),
-	running = imgui.ImVec4(0.40, 0.85, 0.50, 1.00),
-	stopped = imgui.ImVec4(0.95, 0.75, 0.30, 1.00),
-	missing = imgui.ImVec4(0.58, 0.62, 0.70, 1.00),
-	danger = imgui.ImVec4(0.62, 0.22, 0.24, 1.00),
+-- Что умеет фильтр чата. patterns - начало строки сервера, raw - искать вместе с кодами цвета {RRGGBB}
+local rules = {
+	{ id = "news", color = 0xFFB74D, patterns = { "^%s*%-+=== Государственные Новости ===%-+", "^%s*Новости: " } },
+	{ id = "ads", color = 0x81C784, patterns = { "^%s*Объявление: ", "^%s*VIP Объявление: ", "^%s*Редакция News " } },
+	{ id = "punish", color = 0xE57373, keepMine = true, patterns = { "^%s*Администратор: .+Причина: " } },
+	{ id = "squad", color = 0x4DD0E1, raw = true, patterns = { "^%s*%[[^%]]+%] {%x%x%x%x%x%x}[%w_]+%[%d+%]: " } },
+	{ id = "sms", color = 0xFFF176, patterns = { "^%s*SMS: ", "^%s*Сообщение доставлено%s*$" } },
+	{ id = "community", color = 0xB39DDB, patterns = { "^%s*%[Сообщество%] " } },
+	{ id = "events", color = 0xF48FB1, patterns = { "^%s*%[Центр развлечений%] " } },
 }
-
-local function applyStyle()
-	local style = imgui.GetStyle()
-	local colors, clr, vec = style.Colors, imgui.Col, imgui.ImVec4
-	style.WindowRounding = 8
-	style.ChildWindowRounding = 6
-	style.FrameRounding = 5
-	style.WindowPadding = imgui.ImVec2(12, 12)
-	style.ItemSpacing = imgui.ImVec2(8, 7)
-	style.WindowTitleAlign = imgui.ImVec2(0.5, 0.5)
-	colors[clr.Text] = vec(0.92, 0.94, 0.97, 1.00)
-	colors[clr.WindowBg] = vec(0.09, 0.10, 0.13, 0.97)
-	colors[clr.ChildWindowBg] = vec(0.13, 0.14, 0.18, 1.00)
-	colors[clr.Border] = vec(0.22, 0.25, 0.32, 1.00)
-	colors[clr.TitleBg] = vec(0.13, 0.14, 0.18, 1.00)
-	colors[clr.TitleBgActive] = vec(0.15, 0.22, 0.34, 1.00)
-	colors[clr.Button] = vec(0.18, 0.20, 0.26, 1.00)
-	colors[clr.ButtonHovered] = vec(0.24, 0.36, 0.55, 1.00)
-	colors[clr.ButtonActive] = vec(0.20, 0.42, 0.72, 1.00)
-	colors[clr.Header] = vec(0.20, 0.36, 0.60, 1.00)
-	colors[clr.HeaderHovered] = vec(0.22, 0.30, 0.44, 1.00)
-	colors[clr.HeaderActive] = vec(0.20, 0.42, 0.72, 1.00)
-	colors[clr.Separator] = vec(0.22, 0.25, 0.32, 1.00)
+for _, rule in ipairs(rules) do
+	rule.show, rule.paint = true, false
+	for i, pattern in ipairs(rule.patterns) do rule.patterns[i] = u8:decode(pattern) end
 end
 
-local fontReady = false
+-- Цвета стиля: accent - выделение, title - заголовок окна, bg - фон, panel - плитки и поля, text - надписи
+local styleColors = { "accent", "title", "bg", "panel", "text" }
+local builtinStyles = {
+	{ name = "Windows 11 Dark", accent = 0x4CC2FF, title = 0x1A1A1A, bg = 0x202020, panel = 0x2D2D2D, text = 0xFFFFFF, round = 8, alpha = 0.98 },
+	{ name = "Windows 11 Light", accent = 0x0067C0, title = 0xE9EEF5, bg = 0xF3F3F3, panel = 0xFFFFFF, text = 0x1B1B1B, round = 8, alpha = 0.98 },
+	{ name = "Windows 7", accent = 0x2F7DC1, title = 0xB9D1EA, bg = 0xE8F0F9, panel = 0xFFFFFF, text = 0x1E2F45, round = 6, alpha = 0.95 },
+	{ name = "Windows XP", accent = 0x316AC5, title = 0x0054E3, bg = 0xECE9D8, panel = 0xFFFFFF, text = 0x101010, round = 3, alpha = 1 },
+	{ name = "Script List", accent = 0x6AB1FF, title = 0x263857, bg = 0x171A21, panel = 0x21242E, text = 0xEBF0F7, round = 6, alpha = 0.97 },
+}
+local customStyles = {}
+local look = {
+	style = builtinStyles[1], changed = true, -- changed: применить в начале следующего кадра
+	name = imgui.ImBuffer(60), round = imgui.ImFloat(8), alpha = imgui.ImFloat(98), confirm = false, badName = false,
+}
+
+local function toFloat3(rgb)
+	return imgui.ImFloat3(math.floor(rgb / 65536) % 256 / 255, math.floor(rgb / 256) % 256 / 255, rgb % 256 / 255)
+end
+
+local function fromFloat3(value)
+	local function byte(x) return math.floor(math.max(0, math.min(1, x)) * 255 + 0.5) end
+	return byte(value.v[1]) * 65536 + byte(value.v[2]) * 256 + byte(value.v[3])
+end
+
+local function selectStyle(style)
+	look.style, look.changed, look.confirm, look.badName = style, true, false, false
+	look.name.v, look.round.v, look.alpha.v = style.name, style.round, style.alpha * 100
+	for _, key in ipairs(styleColors) do look[key] = toFloat3(style[key]) end
+end
+
+local function findStyle(name, except)
+	for _, list in ipairs({ builtinStyles, customStyles }) do
+		for _, style in ipairs(list) do if style.name == name and style ~= except then return style end end
+	end
+end
+
+local settings = { path = getWorkingDirectory().."\\config\\ScriptList.cfg", changedAt = nil }
+
+function settings.changed() settings.changedAt = os.clock() end
+
+function settings.save()
+	settings.changedAt = nil
+	local lines = { "style="..look.style.name }
+	for _, rule in ipairs(rules) do
+		lines[#lines + 1] = ("chat.%s=%d,%d,%06X"):format(rule.id, rule.show and 1 or 0, rule.paint and 1 or 0, rule.color)
+	end
+	for _, s in ipairs(customStyles) do
+		lines[#lines + 1] = ("custom=%06X,%06X,%06X,%06X,%06X,%d,%d,%s"):format(s.accent, s.title, s.bg, s.panel, s.text, s.round, s.alpha * 100 + 0.5, s.name)
+	end
+	configFolder()
+	local f = io.open(settings.path, "wb")
+	if not f then return log("Не удалось сохранить настройки") end
+	f:write(table.concat(lines, "\r\n"))
+	f:close()
+end
+
+function settings.load()
+	local f = io.open(settings.path, "rb")
+	local text = f and f:read("*a") or ""
+	if f then f:close() end
+	local active
+	for line in text:gmatch("[^\r\n]+") do
+		local key, value = line:match("^([%w%.]+)=(.+)$")
+		if key == "style" then active = value end
+		if key == "custom" then
+			local hex, result = "(%x%x%x%x%x%x),", {}
+			local a, t, b, p, x, round, alpha, name = value:match("^"..hex:rep(5).."(%d+),(%d+),(.+)$")
+			if name then
+				result = { name = name, accent = tonumber(a, 16), title = tonumber(t, 16), bg = tonumber(b, 16), panel = tonumber(p, 16), text = tonumber(x, 16),
+					round = math.min(tonumber(round), 14), alpha = math.max(50, math.min(tonumber(alpha), 100)) / 100 }
+				customStyles[#customStyles + 1] = result
+			end
+		end
+		for _, rule in ipairs(rules) do
+			if key == "chat."..rule.id then
+				local show, paint, rgb = value:match("^([01]),([01]),(%x%x%x%x%x%x)$")
+				if rgb then rule.show, rule.paint, rule.color = show == "1", paint == "1", tonumber(rgb, 16) end
+			end
+		end
+	end
+	for _, rule in ipairs(rules) do rule.edit = toFloat3(rule.color) end
+	selectStyle(active and findStyle(active) or builtinStyles[1])
+end
+
+---------------------------------------- Обновление Script List ----------------------------------------
+-- Последняя версия - та, что указана в script_version файла на GitHub. Ставится только по кнопке.
+
+local update = { state = nil, version = nil, data = nil } -- state: "checking", "current", "available", "installing" или ключ ошибки
+
+local function isNewer(version, current)
+	local a, b = version:gmatch("%d+"), current:gmatch("%d+")
+	while true do
+		local x, y = tonumber((a())), tonumber((b())) -- скобки: в конце строки gmatch не возвращает ничего
+		if not x and not y then return false end
+		if (x or 0) ~= (y or 0) then return (x or 0) > (y or 0) end
+	end
+end
+
+-- announce: написать в чат, если есть новая версия
+local function checkUpdate(announce)
+	if update.state == "checking" or update.state == "installing" then return end
+	update.state = "checking"
+	lua_thread.create(function()
+		local data = fetch(SOURCE.."ScriptList.lua", 30)
+		local version = data and data:find('script_name("Script List")', 1, true) and data:match('script_version%("([%d%.]+)"%)')
+		if not version or not loadstring(data) then
+			update.state = "nocheck"
+		elseif isNewer(version, thisScript().version) then
+			update.state, update.version, update.data = "available", version, data
+			if announce then chat(L"newversion":format(version, COMMAND)) end
+		else
+			update.state = "current"
+		end
+	end)
+end
+
+local function writeFile(path, data)
+	local f = io.open(path, "wb")
+	if not f then return false end
+	local written = f:write(data)
+	f:close()
+	return written and true or false
+end
+
+-- Вызывать только внутри lua_thread: пауза нужна, чтобы кадр меню успел закончиться до перезапуска
+local function restart()
+	if settings.changedAt then settings.save() end
+	wait(100)
+	thisScript():reload()
+end
+
+local function installUpdate()
+	update.state = "installing"
+	lua_thread.create(function()
+		local path, folder = thisScript().path, getWorkingDirectory().."\\removed"
+		local f = io.open(path, "rb")
+		local old = f and f:read("*a")
+		if f then f:close() end
+		if not doesDirectoryExist(folder) then createDirectory(folder) end
+		-- без копии прежней версии файл не трогаем
+		if not old or not writeFile(folder.."\\ScriptList.lua", old) then
+			update.state = "denied"
+			return
+		end
+		if not writeFile(path, update.data) then
+			writeFile(path, old)
+			update.state = "denied"
+			return
+		end
+		restart()
+	end)
+end
+
+------------------------------------------------ Чат ------------------------------------------------
+local function findRule(text)
+	local clean = text:gsub("{%x%x%x%x%x%x}", "")
+	for _, rule in ipairs(rules) do
+		for _, pattern in ipairs(rule.patterns) do
+			if (rule.raw and text or clean):find(pattern) then return rule, clean end
+		end
+	end
+end
+
+-- Строки чата приходят от сервера в RPC 93: цвет RGBA, длина, текст. false - строку не показывать
+function onReceiveRpc(id, stream)
+	if id ~= 93 then return end
+	local active = false
+	for _, rule in ipairs(rules) do active = active or not rule.show or rule.paint end
+	if not active then return end
+
+	raknetBitStreamReadInt32(stream)
+	local length = raknetBitStreamReadInt32(stream)
+	if length < 1 or length > 1024 then return end
+	local rule, clean = findRule(raknetBitStreamReadString(stream, length))
+	if not rule then return end
+	if not rule.show then
+		if not rule.keepMine then return false end
+		-- наказание самого игрока показываем всегда
+		local _, me = sampGetPlayerIdByCharHandle(PLAYER_PED)
+		if not clean:find(sampGetPlayerNickname(me) or "", 1, true) then return false end
+	end
+	if rule.paint then
+		raknetBitStreamSetWriteOffset(stream, 0)
+		raknetBitStreamWriteInt32(stream, require("bit").tobit(rule.color * 256 + 255))
+		raknetBitStreamWriteInt32(stream, #clean)
+		raknetBitStreamWriteString(stream, clean)
+	end
+end
+
+----------------------------------------------- Меню -----------------------------------------------
+
+local color = {}             -- цвета текущего стиля, заполняет applyStyle
+local fonts = { ready = false }
+local frame = { max = false } -- размер и место окна до разворачивания
+
+local function applyStyle()
+	local s = look.style
+	local function split(rgb) return { math.floor(rgb / 65536) % 256 / 255, math.floor(rgb / 256) % 256 / 255, rgb % 256 / 255 } end
+	local function mix(a, b, part) return { a[1] + (b[1] - a[1]) * part, a[2] + (b[2] - a[2]) * part, a[3] + (b[3] - a[3]) * part } end
+	local function vec(c, alpha) return imgui.ImVec4(c[1], c[2], c[3], alpha or 1) end
+	local function light(c) return c[1] * 0.3 + c[2] * 0.59 + c[3] * 0.11 > 0.55 end
+	local function over(c) return light(c) and imgui.ImVec4(0.07, 0.07, 0.07, 1) or imgui.ImVec4(1, 1, 1, 1) end
+	local accent, title, bg, panel, text = split(s.accent), split(s.title), split(s.bg), split(s.panel), split(s.text)
+	local bright = light(panel)
+
+	color.accent, color.onAccent = vec(accent), over(accent)
+	color.title, color.onTitle = vec(title), over(title)
+	color.titleHover = vec(mix(title, light(title) and { 0, 0, 0 } or { 1, 1, 1 }, 0.15))
+	color.text, color.muted, color.missing = vec(text), vec(mix(text, panel, 0.38)), vec(mix(text, panel, 0.38))
+	color.panel, color.hover, color.selected = vec(panel, s.alpha), vec(mix(panel, text, 0.07)), vec(mix(panel, accent, 0.22))
+	color.track, color.border = vec(mix(panel, text, 0.35)), vec(mix(panel, text, 0.16))
+	color.running = bright and imgui.ImVec4(0.06, 0.48, 0.10, 1) or imgui.ImVec4(0.42, 0.80, 0.37, 1)
+	color.stopped = bright and imgui.ImVec4(0.62, 0.36, 0.00, 1) or imgui.ImVec4(0.99, 0.80, 0.30, 1)
+	color.danger, color.white, color.none = imgui.ImVec4(0.77, 0.17, 0.11, 1), imgui.ImVec4(1, 1, 1, 1), imgui.ImVec4(0, 0, 0, 0)
+
+	local style = imgui.GetStyle()
+	local colors, clr = style.Colors, imgui.Col
+	style.WindowRounding, style.ChildWindowRounding = s.round, s.round
+	style.FrameRounding, style.GrabRounding, style.ScrollbarRounding = s.round / 2, s.round / 2, 6
+	style.WindowPadding, style.FramePadding, style.ItemSpacing = imgui.ImVec2(12, 12), imgui.ImVec2(8, 5), imgui.ImVec2(8, 7)
+	style.ScrollbarSize = 10
+	colors[clr.Text], colors[clr.TextDisabled] = vec(text), color.muted
+	colors[clr.WindowBg], colors[clr.ChildWindowBg] = vec(bg, s.alpha), color.panel
+	colors[clr.PopupBg], colors[clr.ComboBg], colors[clr.Border] = vec(panel), vec(panel), color.border
+	colors[clr.FrameBg], colors[clr.FrameBgHovered], colors[clr.FrameBgActive] = vec(mix(panel, text, 0.08)), vec(mix(panel, text, 0.12)), vec(mix(panel, text, 0.16))
+	colors[clr.Button], colors[clr.ButtonHovered], colors[clr.ButtonActive] = vec(mix(panel, text, 0.10)), vec(mix(panel, accent, 0.30)), vec(mix(panel, accent, 0.45))
+	colors[clr.Header], colors[clr.HeaderHovered], colors[clr.HeaderActive] = color.selected, color.hover, color.selected
+	colors[clr.Separator], colors[clr.CheckMark] = color.border, color.accent
+	colors[clr.SliderGrab], colors[clr.SliderGrabActive], colors[clr.TextSelectedBg] = color.accent, color.accent, vec(accent, 0.40)
+	colors[clr.ScrollbarBg], colors[clr.ScrollbarGrab] = color.none, color.track
+	colors[clr.ScrollbarGrabHovered], colors[clr.ScrollbarGrabActive] = color.accent, color.accent
+	colors[clr.ResizeGrip], colors[clr.ResizeGripHovered], colors[clr.ResizeGripActive] = color.border, color.accent, color.accent
+end
+
 function imgui.BeforeDrawFrame()
-	if fontReady then return end
-	fontReady = true
-	local fonts = imgui.GetIO().Fonts
-	fonts:Clear()
-	fonts:AddFontFromFileTTF(getFolderPath(0x14).."\\Arial.ttf", 15, nil, fonts:GetGlyphRangesCyrillic())
+	if fonts.ready then return end
+	fonts.ready = true
+	local atlas, folder = imgui.GetIO().Fonts, getFolderPath(0x14).."\\"
+	local function font(name, size)
+		if not doesFileExist(folder..name) then name = "Arial.ttf" end
+		return atlas:AddFontFromFileTTF(folder..name, size, nil, atlas:GetGlyphRangesCyrillic())
+	end
+	atlas:Clear()
+	font("segoeui.ttf", 19)
+	fonts.header = font("segoeuib.ttf", 27)
 	imgui.RebuildFonts()
 end
 
@@ -736,42 +1038,117 @@ local function colored(tint, text)
 	imgui.PopStyleColor()
 end
 
-local function drawLanguages()
-	imgui.AlignTextToFramePadding()
-	colored(color.muted, L"language")
-	for _, language in ipairs(languages) do
-		imgui.SameLine()
-		local active = cfg.main.lang == language.id
-		if active then imgui.PushStyleColor(imgui.Col.Button, imgui.ImVec4(0.20, 0.42, 0.72, 1.00)) end
-		if imgui.Button(language.name.."##lang", imgui.ImVec2(100, 24)) then setLanguage(language.id) end
-		if active then imgui.PopStyleColor() end
+local function textAt(x, y, tint, text)
+	imgui.SetCursorPos(imgui.ImVec2(x, y))
+	colored(tint, text)
+end
+
+local function header(text)
+	imgui.PushFont(fonts.header)
+	imgui.TextUnformatted(text)
+	imgui.PopFont()
+	imgui.Spacing()
+end
+
+local function rect(p, x, y, w, h, tint, round)
+	imgui.GetWindowDrawList():AddRectFilled(imgui.ImVec2(p.x + x, p.y + y), imgui.ImVec2(p.x + x + w, p.y + y + h), imgui.GetColorU32(tint), round or 0)
+end
+
+-- Кнопка главного действия (accent) или удаления (danger)
+local function solidButton(text, size, tint, textTint)
+	imgui.PushStyleColor(imgui.Col.Button, tint)
+	imgui.PushStyleColor(imgui.Col.ButtonHovered, tint)
+	imgui.PushStyleColor(imgui.Col.ButtonActive, tint)
+	imgui.PushStyleColor(imgui.Col.Text, textTint)
+	local clicked = imgui.Button(text, size)
+	imgui.PopStyleColor(4)
+	return clicked
+end
+
+-- Кнопка-вкладка над списками, выбранная закрашена
+local function tab(text, active, width)
+	local size = imgui.ImVec2(width, 32)
+	if active then return solidButton(text, size, color.accent, color.onAccent) end
+	return imgui.Button(text, size)
+end
+
+-- Строка, как в меню параметров Windows: выбранная подсвечена и отмечена полоской слева.
+-- note - серая пометка справа, показываем, только если она помещается
+local function row(id, text, active, width, tint, note)
+	local pos, p, height = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), 34
+	local clicked = imgui.InvisibleButton(id, imgui.ImVec2(width, height))
+	local hovered, after = imgui.IsItemHovered(), imgui.GetCursorPos()
+	if active or hovered then rect(p, 0, 0, width, height, active and color.selected or color.hover, look.style.round / 2) end
+	if active then rect(p, 0, 9, 3, height - 18, color.accent, 1.5) end
+	textAt(pos.x + 12, pos.y + 7, tint or color.text, text)
+	if note and note ~= "" then
+		local size = imgui.CalcTextSize(note).x
+		if imgui.CalcTextSize(text).x + size + 30 <= width then textAt(pos.x + width - size - 8, pos.y + 7, color.muted, note) end
+	end
+	imgui.SetCursorPos(after)
+	return clicked
+end
+
+local toggledAt = {}
+local function toggle(id, value)
+	local p, width, height = imgui.GetCursorScreenPos(), 42, 22
+	local clicked = imgui.InvisibleButton(id, imgui.ImVec2(width, height))
+	if clicked then
+		value = not value
+		toggledAt[id] = os.clock()
+	end
+	local part = math.min((os.clock() - (toggledAt[id] or -1)) / 0.12, 1)
+	if not value then part = 1 - part end
+	rect(p, 0, 0, width, height, value and color.accent or color.track, height / 2)
+	imgui.GetWindowDrawList():AddCircleFilled(imgui.ImVec2(p.x + 11 + part * (width - 22), p.y + 11), 7, imgui.GetColorU32(value and color.onAccent or color.white), 20)
+	return clicked
+end
+
+-- Ползунок языка: можно нажать на нужное деление или перетащить бегунок
+local slider = { x = nil, at = 0 }
+local function languageSlider(width)
+	local p, height, step = imgui.GetCursorScreenPos(), 32, width / #languages
+	imgui.InvisibleButton("##language", imgui.ImVec2(width, height))
+	if imgui.IsItemActive() then
+		local language = languages[math.max(1, math.min(#languages, math.floor((imgui.GetMousePos().x - p.x) / step) + 1))]
+		if language.id ~= cfg.main.lang then setLanguage(language.id) end
+	end
+	local target = 0
+	for i, language in ipairs(languages) do if language.id == cfg.main.lang then target = (i - 1) * step end end
+	local now = os.clock()
+	slider.x = slider.x and slider.x + (target - slider.x) * math.min(1, (now - slider.at) * 16) or target
+	slider.at = now
+	rect(p, 0, 0, width, height, color.track, height / 2)
+	rect(p, slider.x + 3, 3, step - 6, height - 6, color.accent, height / 2 - 3)
+	for i, language in ipairs(languages) do
+		local size = imgui.CalcTextSize(language.name)
+		imgui.SetCursorScreenPos(imgui.ImVec2(p.x + (i - 0.5) * step - size.x / 2, p.y + (height - size.y) / 2))
+		colored(language.id == cfg.main.lang and color.onAccent or color.white, language.name)
 	end
 end
 
-local function drawCategories()
-	colored(color.muted, L"categories")
-	imgui.Separator()
-	for _, id in ipairs(categories) do
-		local count = 0
-		for _, item in ipairs(items) do if item.category == id then count = count + 1 end end
-		if imgui.Selectable(("%s (%d)##%s"):format(L(id), count, id), category == id) then
-			category, selected = id, nil
-		end
-	end
-end
+---- Страница «Скрипты»
 
 local confirming = nil -- имя скрипта, для которого показан вопрос об удалении
 
+local function drawCategories()
+	local width = (imgui.GetContentRegionAvailWidth() - 16) / 3
+	for i, id in ipairs(categories) do
+		local count = 0
+		for _, item in ipairs(items) do if item.category == id then count = count + 1 end end
+		if i > 1 then imgui.SameLine() end
+		if tab(("%s (%d)##%s"):format(L(id), count, id), category == id, width) then category, selected = id, nil end
+	end
+end
+
 local function drawScripts()
-	colored(color.muted, L"scripts")
-	imgui.Separator()
 	local empty = true
 	for i, item in ipairs(items) do
 		if item.category == category then
 			empty = false
-			imgui.PushStyleColor(imgui.Col.Text, item.status == "missing" and color.missing or imgui.GetStyle().Colors[imgui.Col.Text])
-			if imgui.Selectable(item.name.."##script"..i, selected == item.name) then selected, confirming = item.name, nil end
-			imgui.PopStyleColor()
+			if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), item.status == "missing" and color.missing, item.version) then
+				selected, confirming = item.name, nil
+			end
 		end
 	end
 	if empty then wrapped(L"empty") end
@@ -789,10 +1166,10 @@ local function drawDownload(entry)
 		colored(color.accent, L"downloading")
 	elseif entry.url or entry.path then
 		if job then colored(color.stopped, L(job)) end
-		if imgui.Button(L(job and "retry" or "download").."##download", imgui.ImVec2(160, 28)) then startDownload(entry) end
+		if solidButton(L(job and "retry" or "download").."##download", imgui.ImVec2(170, 32), color.accent, color.onAccent) then startDownload(entry) end
 	elseif listState == "offline" then
 		colored(color.stopped, L"offline")
-		if imgui.Button(L"retry".."##list", imgui.ImVec2(160, 28)) then loadList() end
+		if imgui.Button(L"retry".."##list", imgui.ImVec2(170, 32)) then loadList() end
 	else
 		colored(color.muted, L(listState == "ready" and "unavailable" or "checking"))
 	end
@@ -805,17 +1182,13 @@ local function drawRemove(item)
 	if job then colored(color.stopped, L(job)) end
 	if confirming == item.name then
 		colored(color.stopped, L"confirm")
-		imgui.PushStyleColor(imgui.Col.Button, color.danger)
-		local yes = imgui.Button(L"yes".."##remove", imgui.ImVec2(130, 28))
-		imgui.PopStyleColor()
+		local yes = solidButton(L"yes".."##remove", imgui.ImVec2(130, 32), color.danger, color.white)
 		imgui.SameLine()
-		local cancel = imgui.Button(L"cancel".."##remove", imgui.ImVec2(130, 28))
+		local cancel = imgui.Button(L"cancel".."##remove", imgui.ImVec2(130, 32))
 		if yes or cancel then confirming = nil end
 		if yes then startRemoval(item) end
-	else
-		imgui.PushStyleColor(imgui.Col.Button, color.danger)
-		if imgui.Button(L"remove".."##ask", imgui.ImVec2(160, 28)) then confirming = item.name end
-		imgui.PopStyleColor()
+	elseif solidButton(L"remove".."##ask", imgui.ImVec2(170, 32), color.danger, color.white) then
+		confirming = item.name
 	end
 end
 
@@ -824,9 +1197,8 @@ local function drawDetails()
 	for _, v in ipairs(items) do if v.name == selected then item = v end end
 	if not item then return wrapped(L"choose") end
 
-	colored(color.accent, item.name)
-	imgui.SameLine()
-	colored(color[item.status], "- "..L(item.status))
+	header(item.name)
+	colored(color[item.status], L(item.status))
 	imgui.Separator()
 
 	colored(color.muted, L"purpose")
@@ -847,40 +1219,44 @@ local function drawDetails()
 		colored(color.muted, L"commands")
 		for _, command in ipairs(item.commands) do
 			colored(color.accent, command[1])
-			imgui.SameLine(100)
+			imgui.SameLine(110)
 			wrapped(translated(command) or "")
 		end
 	end
 
 	imgui.Spacing()
 	imgui.Separator()
-	if item.version ~= "" then
-		colored(color.muted, L"version"..":")
-		imgui.SameLine()
-		imgui.TextUnformatted(item.version)
+	for _, line in ipairs({ { "version", item.version }, { "author", item.author or "" }, { "file", item.file } }) do
+		if line[2] ~= "" then
+			colored(color.muted, L(line[1])..":")
+			imgui.SameLine()
+			imgui.TextUnformatted(line[2])
+		end
 	end
-	if item.author then
-		colored(color.muted, L"author"..":")
-		imgui.SameLine()
-		imgui.TextUnformatted(item.author)
-	end
-	colored(color.muted, L"file"..":")
-	imgui.SameLine()
-	imgui.TextUnformatted(item.file)
 end
+
+local function drawList()
+	drawCategories()
+	imgui.BeginChild("##scripts", imgui.ImVec2(250, 0), true)
+		drawScripts()
+	imgui.EndChild()
+	imgui.SameLine()
+	imgui.BeginChild("##details", imgui.ImVec2(0, 0), true)
+		drawDetails()
+	imgui.EndChild()
+end
+
+---- Страница «Предложить скрипт»
 
 local function drawFiles()
 	colored(color.muted, L"myfiles")
-	imgui.Separator()
 	for i, name in ipairs(form.files) do
-		if imgui.Selectable(name.."##file"..i, form.file == name) and form.state ~= "sending" then form.file, form.state = name, nil end
+		if row(name.."##file"..i, name, form.file == name, imgui.GetContentRegionAvailWidth()) and form.state ~= "sending" then form.file, form.state = name, nil end
 	end
 	if #form.files == 0 then wrapped(L"nofiles") end
 end
 
 local function drawForm()
-	colored(color.accent, L"suggest")
-	imgui.Separator()
 	if not submitUrl then return wrapped(L(listState == "loading" and "checking" or "closed")) end
 	if form.state == "sending" then return colored(color.accent, L"sending") end
 	if form.state == "sent" then
@@ -897,9 +1273,9 @@ local function drawForm()
 		wrapped("- "..L"willnick")
 		wrapped(L"nosecrets")
 		imgui.Spacing()
-		if imgui.Button(L"send".."##yes", imgui.ImVec2(130, 28)) then startSubmit() end
+		if solidButton(L"send".."##yes", imgui.ImVec2(130, 32), color.accent, color.onAccent) then startSubmit() end
 		imgui.SameLine()
-		if imgui.Button(L"cancel".."##send", imgui.ImVec2(130, 28)) then form.state = nil end
+		if imgui.Button(L"cancel".."##send", imgui.ImVec2(130, 32)) then form.state = nil end
 		return
 	end
 
@@ -909,58 +1285,353 @@ local function drawForm()
 		if imgui.RadioButton(L(id).."##pick", form.category == id) then form.category = id end
 	end
 	colored(color.muted, L"describe")
-	imgui.InputTextMultiline("##about", form.about, imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 110))
+	imgui.InputTextMultiline("##about", form.about, imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 130))
 	if form.state then colored(color.stopped, L(form.state)) end
 	if form.sentAt and os.clock() - form.sentAt < 60 then
 		colored(color.muted, L"pause")
 	elseif not form.about.v:find("%S") then
 		colored(color.muted, L"needabout")
-	elseif imgui.Button(L"next".."##submit", imgui.ImVec2(160, 28)) then
+	elseif solidButton(L"next".."##submit", imgui.ImVec2(170, 32), color.accent, color.onAccent) then
 		form.state = "confirm"
 	end
 end
 
-local function drawPageButton()
-	imgui.SameLine(math.max(imgui.GetWindowWidth() - 212, 420))
-	if page == "list" then
-		if imgui.Button(L"suggest".."##page", imgui.ImVec2(200, 24)) then openSubmit() end
-	elseif imgui.Button(L"back".."##page", imgui.ImVec2(200, 24)) then
-		page = "list"
+local function drawSubmit()
+	imgui.BeginChild("##files", imgui.ImVec2(240, 0), true)
+		drawFiles()
+	imgui.EndChild()
+	imgui.SameLine()
+	imgui.BeginChild("##form", imgui.ImVec2(0, 0), true)
+		drawForm()
+	imgui.EndChild()
+end
+
+---- «Настройки», вкладка «Чат»: слева вид строк, справа его параметры
+
+local opened = rules[1]
+
+local function drawRules()
+	for _, rule in ipairs(rules) do
+		local tint = rule.paint and imgui.ImVec4(rule.edit.v[1], rule.edit.v[2], rule.edit.v[3], 1)
+		if row("##rule_"..rule.id, L(rule.id), opened == rule, imgui.GetContentRegionAvailWidth(), tint, not rule.show and L"hidden") then opened = rule end
 	end
+end
+
+-- Строка параметра: подпись слева, draw рисует переключатель у правого края
+local function option(text, about, draw)
+	local pos, width = imgui.GetCursorPos(), imgui.GetContentRegionAvailWidth()
+	textAt(pos.x, pos.y + 4, color.text, text)
+	textAt(pos.x, pos.y + 26, color.muted, about)
+	draw(pos.x + width, pos.y + 12)
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 52))
+	imgui.Separator()
+end
+
+local function drawRule()
+	local rule = opened
+	header(L(rule.id))
+	colored(color.muted, L(rule.id.."_about"))
+	imgui.Separator()
+	option(L"show", L"show_about", function(right, y)
+		imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+		if toggle("##show_"..rule.id, rule.show) then rule.show = not rule.show settings.changed() end
+	end)
+	option(L"paint", L"paint_about", function(right, y)
+		imgui.SetCursorPos(imgui.ImVec2(right - 84, y - 3))
+		if imgui.ColorEdit3("##color_"..rule.id, rule.edit, imgui.ColorEditFlags.NoInputs) then
+			rule.color, rule.paint = fromFloat3(rule.edit), true
+			settings.changed()
+		end
+		imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+		if toggle("##paint_"..rule.id, rule.paint) then rule.paint = not rule.paint settings.changed() end
+	end)
+	colored(color.muted, L"chatnew")
+end
+
+local function drawChat()
+	imgui.BeginChild("##rules", imgui.ImVec2(250, 0), true)
+		drawRules()
+	imgui.EndChild()
+	imgui.SameLine()
+	imgui.BeginChild("##rule", imgui.ImVec2(0, 0), true)
+		drawRule()
+	imgui.EndChild()
+end
+
+---- «Настройки», вкладка «Оформление»
+
+local function drawStyleList()
+	for li, list in ipairs({ builtinStyles, customStyles }) do
+		for i, style in ipairs(list) do
+			local p, id = imgui.GetCursorScreenPos(), "##style"..li.."_"..i
+			local width = imgui.GetContentRegionAvailWidth()
+			if row(id, style.name, look.style == style, width) and look.style ~= style then
+				selectStyle(style)
+				settings.changed()
+			end
+			for n, key in ipairs({ "bg", "panel", "accent" }) do
+				local value = toFloat3(style[key]) -- держим сам объект: .v указывает внутрь него
+				local c = value.v
+				local center, draw = imgui.ImVec2(p.x + width - 58 + n * 15, p.y + 17), imgui.GetWindowDrawList()
+				draw:AddCircleFilled(center, 6.5, imgui.GetColorU32(color.track), 20)
+				draw:AddCircleFilled(center, 5.5, imgui.GetColorU32(imgui.ImVec4(c[1], c[2], c[3], 1)), 20)
+			end
+		end
+	end
+	imgui.Spacing()
+	if solidButton(L"newstyle".."##add", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32), color.accent, color.onAccent) then
+		local n, copy = 1, {}
+		while findStyle(L"mystyle".." "..n) do n = n + 1 end
+		for key, value in pairs(look.style) do copy[key] = value end
+		copy.name = L"mystyle".." "..n
+		customStyles[#customStyles + 1] = copy
+		selectStyle(copy)
+		settings.changed()
+	end
+end
+
+local function drawStyleEditor()
+	local index, style = nil, look.style
+	for i, s in ipairs(customStyles) do if s == style then index = i end end
+	header(style.name)
+	if not index then return wrapped(L"ready") end
+
+	local function edited() look.changed = true settings.changed() end
+	colored(color.muted, L"stylename")
+	imgui.PushItemWidth(260)
+	if imgui.InputText("##style_name", look.name) then
+		local name = look.name.v:gsub("[\r\n]", ""):match("^%s*(.-)%s*$")
+		look.badName = name == "" or findStyle(name, style) ~= nil
+		if not look.badName then style.name = name settings.changed() end
+	end
+	imgui.PopItemWidth()
+	if look.badName then colored(color.stopped, L"badname") end
+
+	imgui.Spacing()
+	for _, key in ipairs(styleColors) do
+		if imgui.ColorEdit3("##style_"..key, look[key], imgui.ColorEditFlags.NoInputs) then
+			style[key] = fromFloat3(look[key])
+			edited()
+		end
+		imgui.SameLine(50)
+		imgui.TextUnformatted(L("c_"..key))
+	end
+
+	imgui.Spacing()
+	imgui.PushItemWidth(260)
+	colored(color.muted, L"round")
+	if imgui.SliderFloat("##style_round", look.round, 0, 14, "%.0f") then
+		style.round = math.max(0, math.min(14, math.floor(look.round.v + 0.5)))
+		edited()
+	end
+	colored(color.muted, L"alpha")
+	if imgui.SliderFloat("##style_alpha", look.alpha, 50, 100, "%.0f%%") then
+		style.alpha = math.max(50, math.min(100, look.alpha.v)) / 100
+		edited()
+	end
+	imgui.PopItemWidth()
+
+	imgui.Spacing()
+	if solidButton(L(look.confirm and "sure" or "delstyle").."##style_delete", imgui.ImVec2(170, 32), color.danger, color.white) then
+		if look.confirm then
+			table.remove(customStyles, index)
+			selectStyle(builtinStyles[1])
+			settings.changed()
+		else
+			look.confirm = true
+		end
+	end
+end
+
+local function drawLook()
+	imgui.BeginChild("##styles", imgui.ImVec2(270, 0), true)
+		drawStyleList()
+	imgui.EndChild()
+	imgui.SameLine()
+	imgui.BeginChild("##style", imgui.ImVec2(0, 0), true)
+		drawStyleEditor()
+	imgui.EndChild()
+end
+
+---- Страница «Настройки»
+
+local sections = { { id = "chat", draw = drawChat }, { id = "look", draw = drawLook } }
+local section = sections[1]
+
+local function drawSettings()
+	local width = (imgui.GetContentRegionAvailWidth() - 8 * (#sections - 1)) / #sections
+	for i, v in ipairs(sections) do
+		if i > 1 then imgui.SameLine() end
+		if tab(L(v.id).."##section_"..v.id, section == v, width) then section = v end
+	end
+	section.draw()
+end
+
+---- Страница «О скрипте»
+
+local AUTHOR = "TWIX EMPIRE" -- кто собрал список скриптов
+
+-- Новую версию дописывать сверху
+local changelog = {
+	{ "1.9",
+		ru = { "Версия видна при входе, в заголовке окна и в списке скриптов", "Чат и оформление собраны на странице «Настройки»", "Появилась эта страница с историей изменений", "Проверка новой версии и кнопка обновления", "Недостающие библиотеки скачиваются сами", "Кнопка перезагрузки скрипта" },
+		uk = { "Версію видно при вході, в заголовку вікна й у списку скриптів", "Чат і оформлення зібрані на сторінці «Налаштування»", "З'явилася ця сторінка з історією змін", "Перевірка нової версії та кнопка оновлення", "Відсутні бібліотеки завантажуються самі", "Кнопка перезавантаження скрипта" },
+		en = { "The version is shown on login, in the title bar and in the script list", "Chat and appearance are now on the \"Settings\" page", "Added this page with the list of changes", "Update check and an update button", "Missing libraries are downloaded automatically", "Button to reload the script" } },
+	{ "1.8",
+		ru = { "Новое окно в стиле Windows", "Готовые стили и создание своих", "Скрытие и цвет новостей, объявлений, наказаний, сквада, SMS", "Язык переключается ползунком" },
+		uk = { "Нове вікно в стилі Windows", "Готові стилі та створення своїх", "Приховування й колір новин, оголошень, покарань, скваду, SMS", "Мова перемикається повзунком" },
+		en = { "New Windows-like window", "Built-in styles and your own ones", "Hide or color news, ads, punishments, squad chat, SMS", "Language slider" } },
+	{ "1.7",
+		ru = { "Список обновляется при открытии меню", "Категории и удаленные скрипты берутся из общего списка" },
+		uk = { "Список оновлюється під час відкриття меню", "Категорії та видалені скрипти беруться зі спільного списку" },
+		en = { "The list refreshes when the menu is opened", "Categories and removed scripts come from the shared list" } },
+	{ "1.6",
+		ru = { "Можно предложить свой скрипт прямо из меню" },
+		uk = { "Можна запропонувати свій скрипт просто з меню" },
+		en = { "You can suggest your own script from the menu" } },
+	{ "1.0 - 1.5",
+		ru = { "Меню /open с категориями и тремя языками", "Скачивание и удаление скриптов", "Скрипты для работ от Rubin Mods" },
+		uk = { "Меню /open з категоріями і трьома мовами", "Завантаження та видалення скриптів", "Скрипти для робіт від Rubin Mods" },
+		en = { "The /open menu with categories and three languages", "Downloading and deleting scripts", "Job scripts by Rubin Mods" } },
+}
+
+local function drawUpdate()
+	local function note(tint, text)
+		imgui.PushStyleColor(imgui.Col.Text, tint)
+		wrapped(text)
+		imgui.PopStyleColor()
+	end
+	local state, size = update.state, imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32)
+	if state == "checking" or state == "installing" then return colored(color.muted, L(state)) end
+	if update.data then
+		if state == "available" then note(color.running, L"available":format(update.version)) else note(color.stopped, L(state)) end
+		if solidButton(L"update".."##update", size, color.accent, color.onAccent) then installUpdate() end
+		return
+	end
+	if state then note(state == "current" and color.running or color.stopped, L(state)) end
+	if imgui.Button(L"check".."##check", size) then checkUpdate() end
+end
+
+local function drawAbout()
+	imgui.BeginChild("##about", imgui.ImVec2(250, 0), true)
+		header("Script List")
+		for _, line in ipairs({ { "version", thisScript().version }, { "creator", AUTHOR } }) do
+			colored(color.muted, L(line[1]))
+			colored(color.accent, line[2])
+		end
+		imgui.Spacing()
+		drawUpdate()
+		if imgui.Button(L"restart".."##restart", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32)) then lua_thread.create(restart) end
+		imgui.Spacing()
+		wrapped(L"credits")
+	imgui.EndChild()
+	imgui.SameLine()
+	imgui.BeginChild("##changes", imgui.ImVec2(0, 0), true)
+		header(L"changes")
+		for _, release in ipairs(changelog) do
+			colored(color.accent, release[1])
+			for _, line in ipairs(translated(release)) do wrapped("- "..line) end
+			imgui.Spacing()
+		end
+	imgui.EndChild()
+end
+
+---- Окно
+local pages = {
+	{ id = "list", text = "scripts", draw = drawList },
+	{ id = "submit", text = "suggest", draw = drawSubmit },
+	{ id = "settings", text = "settings", draw = drawSettings },
+	{ id = "about", text = "aboutpage", draw = drawAbout },
+}
+
+local TITLE = 36
+
+-- Заголовок рисуем сами: стандартный из ImGui не похож на Windows. Окно двигается за любое пустое место
+local function drawTitle()
+	imgui.SetCursorPos(imgui.ImVec2(0, 0))
+	local p, width, round = imgui.GetCursorScreenPos(), imgui.GetWindowWidth(), look.style.round
+	rect(p, 0, 0, width, TITLE, color.title, round)
+	rect(p, 0, TITLE / 2, width, TITLE / 2, color.title) -- снизу углы прямые
+	for i = 0, 3 do rect(p, 13 + i % 2 * 8, 11 + math.floor(i / 2) * 8, 7, 7, color.accent, 1) end
+	textAt(38, 8, color.onTitle, L"title".." "..thisScript().version)
+
+	local function button(id, x, tint)
+		imgui.SetCursorPos(imgui.ImVec2(x, 0))
+		local clicked = imgui.InvisibleButton(id, imgui.ImVec2(46, TITLE - 2))
+		local hovered = imgui.IsItemHovered()
+		if hovered then rect(p, x, 0, 46, TITLE, tint, x + 46 >= width and round or 0) end
+		return clicked, hovered
+	end
+	local clicked, hovered = button("##maximize", width - 92, color.titleHover)
+	rect(p, width - 74, 13, 10, 10, color.onTitle)
+	rect(p, width - 73, 14, 8, 8, hovered and color.titleHover or color.title)
+	if clicked then
+		frame.max = not frame.max
+		if frame.max then
+			frame.x, frame.y, frame.w, frame.h = p.x, p.y, width, imgui.GetWindowHeight()
+			local w, h = getScreenResolution()
+			frame.next = { 0, 0, w, h }
+		else
+			frame.next = { frame.x, frame.y, frame.w, frame.h }
+		end
+	end
+	local close, over = button("##close", width - 46, color.danger)
+	textAt(width - 28, 7, over and color.white or color.onTitle, "×")
+	if close then window.v = false end
 end
 
 function imgui.OnDrawFrame()
 	if not window.v then return end
 	if not scannedAt or os.clock() - scannedAt > 1 then scan() end
+	if look.changed then
+		look.changed = false
+		applyStyle()
+	end
+
 	local w, h = getScreenResolution()
-	imgui.SetNextWindowSize(imgui.ImVec2(780, 440), imgui.Cond.FirstUseEver)
-	imgui.SetNextWindowPos(imgui.ImVec2(w / 2, h / 2), imgui.Cond.FirstUseEver, imgui.ImVec2(0.5, 0.5))
+	if frame.next then
+		imgui.SetNextWindowPos(imgui.ImVec2(frame.next[1], frame.next[2]), imgui.Cond.Always, imgui.ImVec2(0, 0))
+		imgui.SetNextWindowSize(imgui.ImVec2(frame.next[3], frame.next[4]), imgui.Cond.Always)
+		frame.next = nil
+	else
+		imgui.SetNextWindowSize(imgui.ImVec2(math.min(940, w), math.min(600, h)), imgui.Cond.FirstUseEver)
+		imgui.SetNextWindowPos(imgui.ImVec2(w / 2, h / 2), imgui.Cond.FirstUseEver, imgui.ImVec2(0.5, 0.5))
+	end
+
+	local style, flags = imgui.GetStyle(), imgui.WindowFlags
+	style.WindowPadding = imgui.ImVec2(0, 0) -- только у главного окна, чтобы заголовок доходил до краев
 	-- после ### стоит постоянное имя: при смене языка окно остается на месте
-	imgui.Begin(L"title".."###scriptlist", window, imgui.WindowFlags.NoCollapse)
-		drawLanguages()
-		drawPageButton()
-		imgui.Spacing()
-		if page == "list" then
-			imgui.BeginChild("##categories", imgui.ImVec2(160, 0), true)
-				drawCategories()
-			imgui.EndChild()
-			imgui.SameLine()
-			imgui.BeginChild("##scripts", imgui.ImVec2(180, 0), true)
-				drawScripts()
-			imgui.EndChild()
-			imgui.SameLine()
-			imgui.BeginChild("##details", imgui.ImVec2(0, 0), true)
-				drawDetails()
-			imgui.EndChild()
-		else
-			imgui.BeginChild("##files", imgui.ImVec2(240, 0), true)
-				drawFiles()
-			imgui.EndChild()
-			imgui.SameLine()
-			imgui.BeginChild("##form", imgui.ImVec2(0, 0), true)
-				drawForm()
-			imgui.EndChild()
-		end
+	imgui.Begin(L"title".."###scriptlist18", window, flags.NoTitleBar + flags.NoCollapse + flags.NoScrollbar + flags.NoScrollWithMouse)
+		style.WindowPadding = imgui.ImVec2(12, 12)
+		drawTitle()
+		local bottom = -12
+
+		imgui.PushStyleColor(imgui.Col.ChildWindowBg, color.none)
+		imgui.SetCursorPos(imgui.ImVec2(10, TITLE + 12))
+		imgui.BeginChild("##nav", imgui.ImVec2(196, bottom - 40), false)
+			for _, v in ipairs(pages) do
+				if row("##nav_"..v.id, L(v.text), page == v.id, 190, nil, v.id == "about" and update.version) then
+					if v.id == "submit" then openSubmit() else page = v.id end
+				end
+			end
+		imgui.EndChild()
+		imgui.SetCursorPos(imgui.ImVec2(10, imgui.GetWindowHeight() - 44))
+		languageSlider(190)
+
+		imgui.SetCursorPos(imgui.ImVec2(218, TITLE + 12))
+		imgui.BeginChild("##content", imgui.ImVec2(-12, bottom), false)
+			-- стек цветов внутри окна обязан вернуться к исходному до EndChild, иначе ImGui закрывает игру
+			imgui.PushStyleColor(imgui.Col.ChildWindowBg, color.panel)
+			for _, v in ipairs(pages) do
+				if page == v.id then
+					header(L(v.text))
+					v.draw()
+					break
+				end
+			end
+			imgui.PopStyleColor()
+		imgui.EndChild()
+		imgui.PopStyleColor()
 	imgui.End()
 end
 
@@ -973,17 +1644,21 @@ function onWindowMessage(message, key)
 	end
 end
 
+settings.load()
+
 function main()
 	if not isSampLoaded() or not isSampfuncsLoaded() then return end
 	while not isSampAvailable() do wait(100) end
-	applyStyle()
 	sampRegisterChatCommand(COMMAND, function()
 		window.v = not window.v
 		if window.v then loadList() end
 	end)
-	chat(L"loaded":format(COMMAND))
+	chat(L"loaded":format(thisScript().version, COMMAND))
+	checkUpdate(true)
 	while true do
 		wait(0)
 		imgui.Process = window.v
+		-- пока ползунок двигают, файл не трогаем
+		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then settings.save() end
 	end
 end
