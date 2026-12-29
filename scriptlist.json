@@ -8,16 +8,6 @@
     {
       "name": "CorrectionWords",
       "file": "correct.lua"
-    },
-    {
-      "name": "KitchenHelper",
-      "file": "kitchen-helper.lua",
-      "category": "other",
-      "about": {
-        "ru": "123",
-        "uk": "123",
-        "en": "123"
-      }
     }
   ]
 }
