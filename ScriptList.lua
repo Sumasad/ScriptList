@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.0")
+script_version("2.1")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -184,7 +184,7 @@ local texts = {
 		ready = "Это готовый стиль. Нажмите «Создать свой стиль»: появится копия, в которой можно изменить каждый цвет.",
 		badname = "Название пустое или уже занято.",
 		c_accent = "Выделение и кнопки", c_title = "Заголовок окна", c_bg = "Фон окна", c_panel = "Плитки и списки", c_text = "Текст",
-		round = "Скругление углов", alpha = "Непрозрачность", delstyle = "Удалить стиль", sure = "Точно удалить?",
+		round = "Скругление углов", clear = "Прозрачность", clear_about = "Действует на все стили. Надписи и кнопки остаются четкими.", delstyle = "Удалить стиль", sure = "Точно удалить?",
 		title = "Список скриптов", categories = "Категории", scripts = "Скрипты",
 		job = "Работы", org = "Организация", other = "Другое",
 		purpose = "Для чего нужен", commands = "Команды и клавиши", version = "Версия", author = "Автор", file = "Файл",
@@ -208,6 +208,15 @@ local texts = {
 		unreadable = "Не удалось прочитать файл.", big = "Файл слишком большой, можно до 512 КБ.",
 		compiled = "Скомпилированные скрипты не принимаются.", limit = "На сегодня лимит заявок исчерпан.",
 		unsent = "Не удалось отправить. Попробуйте позже.",
+		facescript = "Скрипт", face = "Аватар автора", pictures = "Картинки в папке moonloader", nopictures = "Положите свою картинку (PNG или JPG) в папку moonloader и откройте эту страницу снова.",
+		facehint = "Аватар виден в карточке ваших скриптов у всех игроков.", facename = "Имя автора, как оно указано у ваших скриптов:", pickpicture = "Выберите картинку слева.",
+		facesends = "Администратору уйдут картинка, имя автора и ваш ник.", facesent = "Аватар отправлен. После проверки он появится у всех.", badpicture = "Не подходит: нужна PNG или JPG от 16 до 1024 точек по стороне и до 512 КБ.",
+		disabled = "Выключен", deleted = "Удален, есть копия", hasupdate = "обновить", isnew = "новое", haserror = "ошибка",
+		updateall = "Обновить все скрипты (%d)", updateto = "Есть новая версия: %s", updated = "%s обновлен до версии %s.",
+		start = "Запустить", again = "Перезапустить", restore = "Восстановить", restored = "%s восстановлен.", copyversion = "Удаленная копия, версия",
+		purge = "Удалить копию", purgeask = "Удалить копию навсегда?", unmoved = "Не удалось перенести файл.",
+		crashed = "Скрипт остановился из-за ошибки", errlib = "Не хватает библиотеки «%s». Ее нужно положить в папку moonloader\\lib.",
+		errfile = "Файл скрипта поврежден или в нем опечатка. Скачайте его заново.", errcode = "Ошибка в самом скрипте. Перезапустите его, а если повторится, напишите его автору.",
 		network = "Файл не скачался. Проверьте интернет.", broken = "Скачанный файл поврежден.", denied = "Не удалось записать файл в папку moonloader.",
 	},
 	uk = {
@@ -230,7 +239,7 @@ local texts = {
 		ready = "Це готовий стиль. Натисніть «Створити свій стиль»: з'явиться копія, в якій можна змінити кожен колір.",
 		badname = "Назва порожня або вже зайнята.",
 		c_accent = "Виділення та кнопки", c_title = "Заголовок вікна", c_bg = "Фон вікна", c_panel = "Плитки та списки", c_text = "Текст",
-		round = "Заокруглення кутів", alpha = "Непрозорість", delstyle = "Видалити стиль", sure = "Точно видалити?",
+		round = "Заокруглення кутів", clear = "Прозорість", clear_about = "Діє на всі стилі. Написи й кнопки лишаються чіткими.", delstyle = "Видалити стиль", sure = "Точно видалити?",
 		title = "Список скриптів", categories = "Категорії", scripts = "Скрипти",
 		job = "Роботи", org = "Організація", other = "Інше",
 		purpose = "Для чого потрібен", commands = "Команди та клавіші", version = "Версія", author = "Автор", file = "Файл",
@@ -254,6 +263,15 @@ local texts = {
 		unreadable = "Не вдалося прочитати файл.", big = "Файл завеликий, можна до 512 КБ.",
 		compiled = "Скомпільовані скрипти не приймаються.", limit = "На сьогодні ліміт заявок вичерпано.",
 		unsent = "Не вдалося надіслати. Спробуйте пізніше.",
+		facescript = "Скрипт", face = "Аватар автора", pictures = "Картинки в папці moonloader", nopictures = "Покладіть свою картинку (PNG або JPG) у папку moonloader і відкрийте цю сторінку знову.",
+		facehint = "Аватар видно в картці ваших скриптів у всіх гравців.", facename = "Ім'я автора, як воно вказане у ваших скриптів:", pickpicture = "Виберіть картинку ліворуч.",
+		facesends = "Адміністратору надішлеться картинка, ім'я автора та ваш нік.", facesent = "Аватар надіслано. Після перевірки він з'явиться у всіх.", badpicture = "Не підходить: потрібна PNG або JPG від 16 до 1024 точок по стороні й до 512 КБ.",
+		disabled = "Вимкнено", deleted = "Видалено, є копія", hasupdate = "оновити", isnew = "нове", haserror = "помилка",
+		updateall = "Оновити всі скрипти (%d)", updateto = "Є нова версія: %s", updated = "%s оновлено до версії %s.",
+		start = "Запустити", again = "Перезапустити", restore = "Відновити", restored = "%s відновлено.", copyversion = "Видалена копія, версія",
+		purge = "Видалити копію", purgeask = "Видалити копію назавжди?", unmoved = "Не вдалося перенести файл.",
+		crashed = "Скрипт зупинився через помилку", errlib = "Не вистачає бібліотеки «%s». Її треба покласти в папку moonloader\\lib.",
+		errfile = "Файл скрипта пошкоджений або в ньому описка. Завантажте його знову.", errcode = "Помилка в самому скрипті. Перезапустіть його, а якщо повториться, напишіть його автору.",
 		network = "Файл не завантажився. Перевірте інтернет.", broken = "Завантажений файл пошкоджено.", denied = "Не вдалося записати файл у папку moonloader.",
 	},
 	en = {
@@ -276,7 +294,7 @@ local texts = {
 		ready = "This is a built-in style. Press \"Create your own style\" to get a copy where you can change every color.",
 		badname = "The name is empty or already taken.",
 		c_accent = "Highlight and buttons", c_title = "Title bar", c_bg = "Window background", c_panel = "Tiles and lists", c_text = "Text",
-		round = "Corner rounding", alpha = "Opacity", delstyle = "Delete style", sure = "Really delete?",
+		round = "Corner rounding", clear = "Transparency", clear_about = "Works for every style. Text and buttons stay solid.", delstyle = "Delete style", sure = "Really delete?",
 		title = "Script list", categories = "Categories", scripts = "Scripts",
 		job = "Jobs", org = "Organization", other = "Other",
 		purpose = "What it is for", commands = "Commands and keys", version = "Version", author = "Author", file = "File",
@@ -300,6 +318,15 @@ local texts = {
 		unreadable = "Could not read the file.", big = "The file is too big, the limit is 512 KB.",
 		compiled = "Compiled scripts are not accepted.", limit = "The limit of submissions for today is reached.",
 		unsent = "Could not send. Try again later.",
+		facescript = "Script", face = "Author avatar", pictures = "Pictures in the moonloader folder", nopictures = "Put your picture (PNG or JPG) into the moonloader folder and open this page again.",
+		facehint = "All players see the avatar on the cards of your scripts.", facename = "Author name, exactly as your scripts show it:", pickpicture = "Choose a picture on the left.",
+		facesends = "The picture, the author name and your nickname will be sent to the admin.", facesent = "The avatar is sent. Everyone will see it after a check.", badpicture = "Does not fit: use a PNG or JPG, 16 to 1024 pixels per side, up to 512 KB.",
+		disabled = "Turned off", deleted = "Deleted, there is a copy", hasupdate = "update", isnew = "new", haserror = "error",
+		updateall = "Update all scripts (%d)", updateto = "New version: %s", updated = "%s is updated to version %s.",
+		start = "Start", again = "Restart", restore = "Restore", restored = "%s is restored.", copyversion = "Deleted copy, version",
+		purge = "Delete the copy", purgeask = "Delete the copy forever?", unmoved = "Could not move the file.",
+		crashed = "The script stopped because of an error", errlib = "The library \"%s\" is missing. Put it into the moonloader\\lib folder.",
+		errfile = "The script file is damaged or has a typo. Download it again.", errcode = "An error in the script itself. Restart it, and if it happens again, write to its author.",
 		network = "The file was not downloaded. Check your internet connection.", broken = "The downloaded file is damaged.", denied = "Could not write the file to the moonloader folder.",
 	},
 }
@@ -420,6 +447,12 @@ local window = imgui.ImBool(false)
 local category, selected = "job", nil
 local items, scannedAt = {}, nil -- то, что показано в меню
 
+local favorites = {}                     -- по имени скрипта
+local seen = { names = {}, ready = false } -- что игрок уже видел в списке. ready = false: первый запуск, «новое» не показываем
+local settings = { path = getWorkingDirectory().."\\config\\ScriptList.cfg", changedAt = nil }
+
+function settings.changed() settings.changedAt = os.clock() end
+
 local function L(key) return texts[cfg.main.lang][key] end
 
 local function configFolder()
@@ -447,47 +480,172 @@ local function authorOf(s)
 	return #names > 0 and table.concat(names, ", ") or nil
 end
 
--- Собирает список: каталог плюс запущенные скрипты, которых в нем нет
+local function readFile(path)
+	local f = io.open(path, "rb")
+	if not f then return nil end
+	local data = f:read("*a")
+	f:close()
+	return data
+end
+
+-- Версия, записанная в коде скрипта: script_version("1.0"). script_version_number сюда не попадает
+local function versionOf(code)
+	return code and code:match("script_version%s*[%(\"']%s*[\"']?([^\"'%)\r\n]+)")
+end
+
+local fileInfo = {} -- по пути: что написано в файле. Очищается, когда файлы меняются
+
+-- Скрипты в папке: по имени из script_name и по имени файла. Файл читается один раз
+local function filesIn(folder)
+	local result = { list = {}, names = {}, files = {} }
+	local handle, file = findFirstFile(folder.."\\*.lua*") -- папки может не быть, тогда оба значения nil
+	if not file then return result end
+	while file do
+		if file:lower():find("%.luac?$") then
+			local path = folder.."\\"..file
+			local info = fileInfo[path]
+			if not info then
+				local code = readFile(path)
+				local name = code and code:match("script_name%s*[%(\"']%s*[\"']?([^\"'%)\r\n]+)") or file
+				local about = code and code:match("script_description%s*%(?%s*[\"']([^\"'\r\n]+)")
+				info = { path = path, name = toUtf8(name), file = toUtf8(file), version = toUtf8(versionOf(code) or ""), about = about and toUtf8(about) }
+				fileInfo[path] = info
+			end
+			result.list[#result.list + 1] = info
+			result.names[info.name], result.files[info.file:lower()] = info, info
+		end
+		file = findNextFile(handle)
+	end
+	findClose(handle)
+	return result
+end
+
+---- Ошибки скриптов: о падении сообщает MoonLoader, а то, что было до нашего запуска, читаем из его лога
+
+local errors = {} -- по имени скрипта или файла: текст ошибки
+
+local function noteMessage(kind, name, text)
+	if kind == "system" then
+		if name and text:find("^Loaded successfully") then errors[name] = nil end
+		return
+	end
+	if kind ~= "error" and kind ~= "exception" and kind ~= "fatal" then return end
+	-- у скрипта, который не удалось прочитать, имени еще нет, берем имя файла из текста
+	if not name or name:find("\\", 1, true) then name = ((name or "")..": "..text):match("([^\\/:]+%.luac?):%d+") end
+	if not name then return end
+	text = text:match("^[^\r\n]*")
+	if text:find("^Script died") then text = errors[name] or "" end
+	errors[name] = text
+end
+
+function onSystemMessage(text, kind, sender)
+	local kinds = { [3] = "error", [5] = "system", [6] = "fatal", [7] = "exception" }
+	if not kinds[kind] or sender and sender.id == thisScript().id then return end
+	noteMessage(kinds[kind], sender and toUtf8(tostring(sender.name)), toUtf8(tostring(text)))
+end
+
+local function readLog()
+	local f = io.open(getWorkingDirectory().."\\moonloader.log", "rb")
+	if not f then return end
+	if f:seek("end") > 300000 then f:seek("end", -300000) else f:seek("set") end
+	local text = f:read("*a") or ""
+	f:close()
+	for line in text:gmatch("[^\r\n]+") do
+		local kind, rest = line:match("^%[[%d:%.]+%] %((%w+)%)%s+(.*)$")
+		if kind == "system" or kind == "error" or kind == "exception" or kind == "fatal" then
+			rest = toUtf8(rest)
+			local name, message = rest:match("^(.-): (.*)$")
+			noteMessage(kind, name, message or rest)
+		end
+	end
+	errors[thisScript().name or ""] = nil
+end
+
+-- Собирает список: каталог, а за ним остальные скрипты: запущенные, остановленные, выключенные и удаленные
 local function scan()
 	scannedAt = os.clock()
-	local running = {}
+	local dir, running, used, taken = getWorkingDirectory(), {}, {}, {}
 	for _, s in ipairs(script.list()) do
-		if not s.dead and s.id ~= thisScript().id and not hidden[s.name] then running[s.name] = s end
+		if not s.dead then
+			used[toUtf8(s.filename):lower()] = true
+			if s.id ~= thisScript().id and not hidden[s.name] then running[toUtf8(s.name)] = s end
+		end
 	end
+	local present, disabled, removed = filesIn(dir), filesIn(dir.."\\disabled"), filesIn(dir.."\\removed")
 	items = {}
 	for _, entry in ipairs(catalog) do
-		local s = running[entry.name]
-		running[entry.name] = nil
-		local status = s and "running" or doesFileExist(getWorkingDirectory().."\\"..entry.file) and "stopped" or "missing"
+		local function find(group) return group.names[entry.name] or group.files[entry.file:lower()] end
+		local s, status, info, copy = running[entry.name], nil, nil, nil
+		if s then
+			status = "running"
+		else
+			info = find(present)
+			if info or doesFileExist(dir.."\\"..entry.file) then
+				status = "stopped"
+			else
+				info = find(disabled)
+				status = info and "disabled" or "missing"
+				copy = not info and find(removed) or nil
+			end
+		end
+		taken[entry.name] = true
+		for _, v in ipairs({ info or false, copy or false }) do if v then used[v.path] = true end end
 		-- удаленный из списка скрипт видит только тот, у кого он уже установлен
-		if status ~= "missing" or not entry.gone then
+		if status ~= "missing" or copy or not entry.gone then
 			items[#items + 1] = {
 				entry = entry, note = entry.note, author = entry.author or authorOf(s), name = entry.name, category = entry.category, about = entry.about, commands = entry.commands,
-				script = s, path = s and s.path or getWorkingDirectory().."\\"..entry.file,
-				file = s and toUtf8(s.filename) or entry.file, version = s and toUtf8(tostring(s.version or "")) or "", status = status,
+				script = s, path = s and s.path or info and info.path or dir.."\\"..entry.file, copy = copy,
+				file = s and toUtf8(s.filename) or info and info.file or entry.file, version = s and toUtf8(tostring(s.version or "")) or info and info.version or "", status = status,
+				isNew = status == "missing" and seen.ready and not seen.names[entry.name],
 			}
 		end
 	end
+
 	local found = {}
 	for name, s in pairs(running) do
-		local about = toUtf8(s.description or "")
-		found[#found + 1] = {
-			name = toUtf8(name), author = authorOf(s), category = "other", commands = {}, status = "running", script = s, path = s.path,
-			about = about ~= "" and { ru = about, uk = about, en = about } or nil,
-			file = toUtf8(s.filename), version = toUtf8(tostring(s.version or "")),
-		}
+		if not taken[name] then
+			taken[name] = true
+			local about = toUtf8(s.description or "")
+			found[#found + 1] = {
+				name = name, author = authorOf(s), category = "other", commands = {}, status = "running", script = s, path = s.path,
+				about = about ~= "" and { ru = about, uk = about, en = about } or nil,
+				file = toUtf8(s.filename), version = toUtf8(tostring(s.version or "")),
+			}
+		end
+	end
+	for _, group in ipairs({ { present, "stopped" }, { disabled, "disabled" }, { removed, "deleted" } }) do
+		for _, info in ipairs(group[1].list) do
+			local ours = info.name == "Script List" or hidden[info.name] or group[2] ~= "disabled" and used[info.file:lower()]
+			if not ours and not taken[info.name] and not used[info.path] then
+				taken[info.name] = true
+				found[#found + 1] = {
+					name = info.name, category = "other", commands = {}, status = group[2], path = info.path, copy = group[2] == "deleted" and info or nil,
+					about = info.about and { ru = info.about, uk = info.about, en = info.about } or nil, file = info.file, version = info.version,
+				}
+			end
+		end
 	end
 	table.sort(found, function(a, b) return a.name < b.name end)
 	for _, item in ipairs(found) do items[#items + 1] = item end
-end
 
+	-- избранные вверху, удаленные внизу, внутри групп порядок прежний
+	local order = { {}, {}, {} }
+	for _, item in ipairs(items) do
+		if item.status == "stopped" then item.problem = errors[item.name] or errors[item.file] end
+		table.insert(order[item.status == "deleted" and 3 or favorites[item.name] and 1 or 2], item)
+	end
+	items = order[1]
+	for i = 2, 3 do for _, item in ipairs(order[i]) do items[#items + 1] = item end end
+end
 --------------------------------------------- Загрузка ---------------------------------------------
 -- Что можно скачать, написано в scriptlist.json в репозитории. Новый скрипт добавляется туда,
 -- и он появляется в меню у всех без обновления Script List.
 
 local SOURCE = "https://raw.githubusercontent.com/Sumasad/ScriptList/main/"
 local listState = nil -- nil, "loading", "ready", "offline"
-local jobs = {}       -- по имени скрипта: "downloading", "removing" или ключ текста ошибки
+-- Аватары авторов: имя автора маленькими буквами - путь в репозитории. Дополняется из scriptlist.json
+local avatars = { ["serhiy_rubin (rubin mods)"] = "avatars/rubin-mods.png", ["twix empires"] = "avatars/twix-empires.png" }
+local jobs = {}       -- по имени скрипта: "downloading", "working" или ключ текста ошибки
 local tempCount = 0
 
 -- Возвращает содержимое файла или nil. Вызывать только внутри lua_thread
@@ -610,6 +768,8 @@ local function base64(data)
 	return table.concat(out)
 end
 
+local face = { open = false, files = {}, file = nil, author = imgui.ImBuffer(60), state = nil, sentAt = nil } -- отправка аватара, state как у form
+
 -- Скрипты из папки moonloader, которых еще нет в нашем списке
 local function openSubmit()
 	page = "submit"
@@ -631,6 +791,19 @@ local function openSubmit()
 	local found = false
 	for _, v in ipairs(form.files) do found = found or v == form.file end
 	if not found then form.file = nil end
+
+	if face.state ~= "sending" then face.state = nil end
+	face.files, found = {}, false
+	for _, mask in ipairs({ "*.png", "*.jpg", "*.jpeg" }) do
+		local handle, name = findFirstFile(getWorkingDirectory().."\\"..mask)
+		while name do
+			face.files[#face.files + 1] = name
+			found = found or name == face.file
+			name = findNextFile(handle)
+		end
+		if handle then findClose(handle) end
+	end
+	if not found then face.file = nil end
 end
 
 -- Возвращает ключ текста: "sent" или ошибку
@@ -697,6 +870,7 @@ local function addRemote(r)
 end
 
 local loadedAt = nil -- когда список был получен в последний раз
+local checkScripts   -- ищет новые версии установленных скриптов, см. ниже
 
 -- Список обновляется при открытии меню, но не чаще раза в минуту
 local function loadList()
@@ -714,9 +888,22 @@ local function loadList()
 		for _, entry in ipairs(catalog) do entry.path = nil end
 		for _, r in ipairs(data.scripts) do addRemote(r) end
 		for _, entry in ipairs(catalog) do entry.gone = not entry.url and not entry.path end
+		-- удаленный через Discord аватар пропадает и здесь. Вшитый в код действует, пока в списке нет поля avatars
+		if type(data.avatars) == "table" then avatars = {} end
+		for author, path in pairs(type(data.avatars) == "table" and data.avatars or {}) do
+			if type(author) == "string" and type(path) == "string" and (path:find("^avatars/[%w_%-]+%.png$") or path:find("^avatars/[%w_%-]+%.jpg$")) then
+				avatars[author:lower()] = path
+			end
+		end
 		setSubmitUrl(data.submit)
 		listState, loadedAt = "ready", os.clock()
+		if not seen.ready then
+			for _, entry in ipairs(catalog) do seen.names[entry.name] = true end
+			seen.ready = true
+			settings.changed()
+		end
 		scan()
+		checkScripts()
 	end)
 end
 
@@ -740,39 +927,93 @@ local function install(entry)
 	chat(L"installed":format(entry.name))
 end
 
--- Останавливает скрипт и переносит файл в moonloader\removed, чтобы его можно было вернуть
-local function startRemoval(item)
-	if jobs[item.name] == "removing" then return end
-	jobs[item.name] = "removing"
+local function isBusy(name) return jobs[name] == "downloading" or jobs[name] == "working" end
+
+-- Выполняет work в отдельном потоке, когда кадр меню уже закончен. work возвращает ключ ошибки или nil
+local function startJob(name, work, state)
+	if isBusy(name) then return end
+	jobs[name] = state or "working"
 	lua_thread.create(function()
-		if item.script and not item.script.dead then
-			item.script:unload()
-			wait(300)
-		end
-		local folder = getWorkingDirectory().."\\removed"
-		if not doesDirectoryExist(folder) then createDirectory(folder) end
-		local target = folder.."\\"..item.path:match("[^\\/]+$")
-		os.remove(target) -- прошлая копия этого же скрипта
-		if os.rename(item.path, target) then
-			jobs[item.name] = nil
-			chat(L"removed":format(item.name))
-		else
-			jobs[item.name] = "locked"
-			if doesFileExist(item.path) then script.load(item.path) end
-		end
+		wait(0)
+		jobs[name] = work()
+		fileInfo = {}
 		scan()
+	end)
+end
+
+local function stopScript(item)
+	if item.script and not item.script.dead then
+		item.script:unload()
+		wait(300)
+	end
+end
+
+local function runFile(item, path)
+	errors[item.name], errors[item.file] = nil, nil
+	script.load(path)
+end
+
+-- Переносит файл скрипта в папку внутри moonloader, "" - в саму moonloader. Возвращает новый путь или nil
+local function moveFile(path, folder)
+	local target = getWorkingDirectory()..(folder ~= "" and "\\"..folder or "")
+	if not doesDirectoryExist(target) then createDirectory(target) end
+	target = target.."\\"..path:match("[^\\/]+$")
+	if folder ~= "" then os.remove(target) end -- прошлая копия этого же скрипта
+	return os.rename(path, target) and target or nil
+end
+
+-- Файл уходит в moonloader\removed, чтобы его можно было вернуть
+local function startRemoval(item)
+	startJob(item.name, function()
+		stopScript(item)
+		if not moveFile(item.path, "removed") then
+			if item.script then runFile(item, item.path) end
+			return "locked"
+		end
+		chat(L"removed":format(item.name))
+	end)
+end
+
+local function startRestore(item)
+	startJob(item.name, function()
+		local path = moveFile(item.copy.path, "")
+		if not path then return "unmoved" end
+		runFile(item, path)
+		chat(L"restored":format(item.name))
+	end)
+end
+
+local function startPurge(item)
+	startJob(item.name, function() os.remove(item.copy.path) end)
+end
+
+-- Выключенный скрипт лежит в moonloader\disabled, поэтому не запускается и при следующем входе в игру
+local function startSwitch(item)
+	startJob(item.name, function()
+		if item.status == "disabled" then
+			local path = moveFile(item.path, "")
+			if not path then return "unmoved" end
+			runFile(item, path)
+			return
+		end
+		stopScript(item)
+		if not moveFile(item.path, "disabled") then
+			if item.script then runFile(item, item.path) end
+			return "unmoved"
+		end
+	end)
+end
+
+local function startAgain(item)
+	startJob(item.name, function()
+		runFile(item, item.path)
+		wait(500) -- за это время станет видно, что скрипт снова упал
 	end)
 end
 
 local function startDownload(entry)
-	if jobs[entry.name] == "downloading" then return end
-	jobs[entry.name] = "downloading"
-	lua_thread.create(function()
-		jobs[entry.name] = install(entry)
-		scan()
-	end)
+	startJob(entry.name, function() return install(entry) end, "downloading")
 end
-
 ---------------------------------------------- Настройки ----------------------------------------------
 -- Лежат в config\ScriptList.cfg, по одной на строку: имя=значение. Язык по-прежнему в ScriptList.ini.
 
@@ -794,16 +1035,16 @@ end
 -- Цвета стиля: accent - выделение, title - заголовок окна, bg - фон, panel - плитки и поля, text - надписи
 local styleColors = { "accent", "title", "bg", "panel", "text" }
 local builtinStyles = {
-	{ name = "Windows 11 Dark", accent = 0x4CC2FF, title = 0x1A1A1A, bg = 0x202020, panel = 0x2D2D2D, text = 0xFFFFFF, round = 8, alpha = 0.98 },
-	{ name = "Windows 11 Light", accent = 0x0067C0, title = 0xE9EEF5, bg = 0xF3F3F3, panel = 0xFFFFFF, text = 0x1B1B1B, round = 8, alpha = 0.98 },
-	{ name = "Windows 7", accent = 0x2F7DC1, title = 0xB9D1EA, bg = 0xE8F0F9, panel = 0xFFFFFF, text = 0x1E2F45, round = 6, alpha = 0.95 },
-	{ name = "Windows XP", accent = 0x316AC5, title = 0x0054E3, bg = 0xECE9D8, panel = 0xFFFFFF, text = 0x101010, round = 3, alpha = 1 },
-	{ name = "Script List", accent = 0x6AB1FF, title = 0x263857, bg = 0x171A21, panel = 0x21242E, text = 0xEBF0F7, round = 6, alpha = 0.97 },
+	{ name = "Windows 11 Dark", accent = 0x4CC2FF, title = 0x1A1A1A, bg = 0x202020, panel = 0x2D2D2D, text = 0xFFFFFF, round = 8 },
+	{ name = "Windows 11 Light", accent = 0x0067C0, title = 0xE9EEF5, bg = 0xF3F3F3, panel = 0xFFFFFF, text = 0x1B1B1B, round = 8 },
+	{ name = "Windows 7", accent = 0x2F7DC1, title = 0xB9D1EA, bg = 0xE8F0F9, panel = 0xFFFFFF, text = 0x1E2F45, round = 6 },
+	{ name = "Windows XP", accent = 0x316AC5, title = 0x0054E3, bg = 0xECE9D8, panel = 0xFFFFFF, text = 0x101010, round = 3 },
+	{ name = "Script List", accent = 0x6AB1FF, title = 0x263857, bg = 0x171A21, panel = 0x21242E, text = 0xEBF0F7, round = 6 },
 }
 local customStyles = {}
 local look = {
-	style = builtinStyles[1], changed = true, -- changed: применить в начале следующего кадра
-	name = imgui.ImBuffer(60), round = imgui.ImFloat(8), alpha = imgui.ImFloat(98), confirm = false, badName = false,
+	style = builtinStyles[1], changed = true, -- changed: применить в начале следующего кадра; clear - прозрачность окна в процентах
+	name = imgui.ImBuffer(60), round = imgui.ImFloat(8), clear = imgui.ImFloat(2), confirm = false, badName = false,
 }
 
 local function toFloat3(rgb)
@@ -817,7 +1058,7 @@ end
 
 local function selectStyle(style)
 	look.style, look.changed, look.confirm, look.badName = style, true, false, false
-	look.name.v, look.round.v, look.alpha.v = style.name, style.round, style.alpha * 100
+	look.name.v, look.round.v = style.name, style.round
 	for _, key in ipairs(styleColors) do look[key] = toFloat3(style[key]) end
 end
 
@@ -827,18 +1068,17 @@ local function findStyle(name, except)
 	end
 end
 
-local settings = { path = getWorkingDirectory().."\\config\\ScriptList.cfg", changedAt = nil }
-
-function settings.changed() settings.changedAt = os.clock() end
-
 function settings.save()
 	settings.changedAt = nil
-	local lines = { "style="..look.style.name }
+	local lines = { "style="..look.style.name, ("clear=%d"):format(look.clear.v + 0.5) }
 	for _, rule in ipairs(rules) do
 		lines[#lines + 1] = ("chat.%s=%d,%d,%06X"):format(rule.id, rule.show and 1 or 0, rule.paint and 1 or 0, rule.color)
 	end
 	for _, s in ipairs(customStyles) do
-		lines[#lines + 1] = ("custom=%06X,%06X,%06X,%06X,%06X,%d,%d,%s"):format(s.accent, s.title, s.bg, s.panel, s.text, s.round, s.alpha * 100 + 0.5, s.name)
+		lines[#lines + 1] = ("custom=%06X,%06X,%06X,%06X,%06X,%d,%d,%s"):format(s.accent, s.title, s.bg, s.panel, s.text, s.round, 100, s.name) -- 100: место непрозрачности из версий до 2.1
+	end
+	for key, names in pairs({ fav = favorites, seen = seen.names }) do
+		for name in pairs(names) do lines[#lines + 1] = key.."="..name:gsub("[\r\n]", "") end
 	end
 	configFolder()
 	local f = io.open(settings.path, "wb")
@@ -851,16 +1091,19 @@ function settings.load()
 	local f = io.open(settings.path, "rb")
 	local text = f and f:read("*a") or ""
 	if f then f:close() end
-	local active
+	local active, clear
 	for line in text:gmatch("[^\r\n]+") do
 		local key, value = line:match("^([%w%.]+)=(.+)$")
 		if key == "style" then active = value end
+		if key == "clear" then clear = tonumber(value) end
+		if key == "fav" then favorites[value] = true end
+		if key == "seen" then seen.names[value], seen.ready = true, true end
 		if key == "custom" then
 			local hex, result = "(%x%x%x%x%x%x),", {}
 			local a, t, b, p, x, round, alpha, name = value:match("^"..hex:rep(5).."(%d+),(%d+),(.+)$")
 			if name then
 				result = { name = name, accent = tonumber(a, 16), title = tonumber(t, 16), bg = tonumber(b, 16), panel = tonumber(p, 16), text = tonumber(x, 16),
-					round = math.min(tonumber(round), 14), alpha = math.max(50, math.min(tonumber(alpha), 100)) / 100 }
+					round = math.min(tonumber(round), 14), oldAlpha = tonumber(alpha) }
 				customStyles[#customStyles + 1] = result
 			end
 		end
@@ -873,6 +1116,9 @@ function settings.load()
 	end
 	for _, rule in ipairs(rules) do rule.edit = toFloat3(rule.color) end
 	selectStyle(active and findStyle(active) or builtinStyles[1])
+	-- до версии 2.1 непрозрачность хранилась у каждого своего стиля
+	clear = clear or look.style.oldAlpha and 100 - look.style.oldAlpha or look.clear.v
+	look.clear.v = math.max(0, math.min(80, clear))
 end
 
 ---------------------------------------- Обновление Script List ----------------------------------------
@@ -881,7 +1127,9 @@ end
 local update = { state = nil, version = nil, data = nil } -- state: "checking", "current", "available", "installing" или ключ ошибки
 
 local function isNewer(version, current)
-	local a, b = version:gmatch("%d+"), current:gmatch("%d+")
+	-- версия бывает датой 27.07.2026, сравнивать ее нужно с года
+	local function key(v) return (v:gsub("^%s*(%d%d?)%.(%d%d?)%.(%d%d%d%d)%s*$", "%3.%2.%1")) end
+	local a, b = key(version):gmatch("%d+"), key(current):gmatch("%d+")
 	while true do
 		local x, y = tonumber((a())), tonumber((b())) -- скобки: в конце строки gmatch не возвращает ничего
 		if not x and not y then return false end
@@ -944,6 +1192,149 @@ local function installUpdate()
 	end)
 end
 
+---- Обновление остальных скриптов. Версия - та, что указана в script_version файла у автора
+
+local fresh = { found = {}, checking = false, checkedAt = nil } -- found - по имени скрипта: { version, data }
+
+-- Работает в потоке, который ее вызвал. Новый поток внутри короткого потока создавать нельзя: когда внешний закончится,
+-- сборщик мусора закроет игру (ошибка MoonLoader в luaL_unref)
+function checkScripts()
+	if fresh.checking or fresh.checkedAt and os.clock() - fresh.checkedAt < 1800 then return end
+	fresh.checking = true
+	for _, item in ipairs(items) do
+		local entry = item.entry
+		local url = entry and (entry.url or entry.path and SOURCE..entry.path)
+		local installed = item.status == "running" or item.status == "stopped" or item.status == "disabled"
+		local current = url and installed and versionOf(readFile(item.path))
+		local data = current and fetch(url, 60)
+		local version = versionOf(data)
+		-- вместо скрипта могла прийти страница ошибки или обрывок
+		if version and isNewer(version, current) and data:find(entry.name, 1, true) and loadstring(data) then
+			fresh.found[item.name] = { version = toUtf8(version), data = data }
+		end
+	end
+	fresh.checking, fresh.checkedAt = false, os.clock()
+end
+
+-- Прежняя версия остается в moonloader\removed\old. Возвращает ключ ошибки или nil
+local function updateScript(item)
+	local new, old = fresh.found[item.name], readFile(item.path)
+	local folder = getWorkingDirectory().."\\removed"
+	for _, path in ipairs({ folder, folder.."\\old" }) do if not doesDirectoryExist(path) then createDirectory(path) end end
+	-- без копии прежней версии файл не трогаем
+	if not old or not writeFile(folder.."\\old\\"..item.path:match("[^\\/]+$"), old) then return "denied" end
+	stopScript(item)
+	local written = writeFile(item.path, new.data)
+	if not written then writeFile(item.path, old) end
+	if item.status ~= "disabled" then runFile(item, item.path) end
+	if not written then return "denied" end
+	fresh.found[item.name] = nil
+	chat(L"updated":format(item.name, new.version))
+end
+
+-- Скрипты, для которых есть обновление и которые сейчас ничем не заняты
+local function outdated()
+	local list = {}
+	for _, item in ipairs(items) do
+		if fresh.found[item.name] and not isBusy(item.name) and item.status ~= "missing" and item.status ~= "deleted" then list[#list + 1] = item end
+	end
+	return list
+end
+
+local function updateAll()
+	local list = outdated()
+	for _, item in ipairs(list) do jobs[item.name] = "working" end
+	lua_thread.create(function()
+		wait(0)
+		for _, item in ipairs(list) do
+			jobs[item.name] = updateScript(item)
+			fileInfo = {}
+			scan()
+		end
+	end)
+end
+
+---------------------------------------------- Аватары ----------------------------------------------
+
+-- Ширина и высота PNG или JPEG, nil если картинка не подходит
+local function imageSize(data)
+	if not data or #data < 30 or #data > MAX_FILE then return nil end
+	local function number(at, count)
+		local n = 0
+		for i = at, at + count - 1 do n = n * 256 + data:byte(i) end
+		return n
+	end
+	local w, h
+	if data:sub(1, 8) == "\137PNG\r\n\26\n" and data:sub(13, 16) == "IHDR" then
+		w, h = number(17, 4), number(21, 4)
+	elseif data:sub(1, 2) == "\255\216" then
+		local at = 3
+		while at + 8 <= #data and data:byte(at) == 255 do
+			local marker = data:byte(at + 1)
+			if marker == 255 then
+				at = at + 1
+			elseif marker >= 0xC0 and marker <= 0xCF and marker ~= 0xC4 and marker ~= 0xC8 and marker ~= 0xCC then
+				h, w = number(at + 5, 2), number(at + 7, 2)
+				break
+			else
+				at = at + 2 + number(at + 2, 2)
+			end
+		end
+	end
+	if w and math.min(w, h) >= 16 and math.max(w, h) <= 1024 then return w, h end
+end
+
+local pictures = {} -- по источнику: { texture, u, v } или { failed = время }. u и v - поля, которые обрезаем до квадрата
+
+-- Загружает картинку в фоне, пока она не готова, возвращает пустую таблицу. remote: из репозитория, иначе из папки moonloader
+local function getPicture(source, remote)
+	local picture = pictures[source]
+	if picture and not (remote and picture.failed and os.clock() - picture.failed > 60) then return picture end
+	picture = {}
+	pictures[source] = picture
+	lua_thread.create(function()
+		wait(0)
+		local file = getWorkingDirectory().."\\"..source
+		if remote then
+			-- у нового аватара новое имя файла, поэтому скачанный уже не устареет
+			local folder = configFolder().."\\ScriptList"
+			if not doesDirectoryExist(folder) then createDirectory(folder) end
+			file = folder.."\\"..source:match("[^/]+$")
+			if not imageSize(readFile(file)) then
+				local data = fetch(SOURCE..source, 30)
+				if imageSize(data) then writeFile(file, data) end
+			end
+		end
+		local w, h = imageSize(readFile(file))
+		local texture = w and imgui.CreateTextureFromFile(file)
+		if not texture or ffi.cast("void*", texture) == nil then -- при ошибке библиотека возвращает пустой указатель, а не nil
+			picture.failed = os.clock()
+			return
+		end
+		local side = math.min(w, h)
+		picture.u, picture.v, picture.texture = (1 - side / w) / 2, (1 - side / h) / 2, texture
+	end)
+	return picture
+end
+
+local function sendFace()
+	face.state = "sending"
+	lua_thread.create(function()
+		local ok, code = pcall(function()
+			local data = readFile(getWorkingDirectory().."\\"..face.file)
+			if not imageSize(data) then return 415 end
+			local _, id = sampGetPlayerIdByCharHandle(PLAYER_PED)
+			return post(submitUrl, ('{"avatar":"%s","author":"%s","nick":"%s"}'):format(base64(data), base64(face.author.v), base64(sampGetPlayerNickname(id) or "")))
+		end)
+		if not ok then log("Ошибка отправки: "..tostring(code)) end
+		face.state = ok and ({ [200] = "facesent", [413] = "badpicture", [415] = "badpicture", [429] = "limit" })[code] or "unsent"
+		if face.state == "facesent" then
+			face.sentAt = os.clock()
+			chat(L"facesent")
+		end
+	end)
+end
+
 ------------------------------------------------ Чат ------------------------------------------------
 local function findRule(text)
 	local clean = text:gsub("{%x%x%x%x%x%x}", "")
@@ -994,14 +1385,15 @@ local function applyStyle()
 	local function light(c) return c[1] * 0.3 + c[2] * 0.59 + c[3] * 0.11 > 0.55 end
 	local function over(c) return light(c) and imgui.ImVec4(0.07, 0.07, 0.07, 1) or imgui.ImVec4(1, 1, 1, 1) end
 	local accent, title, bg, panel, text = split(s.accent), split(s.title), split(s.bg), split(s.panel), split(s.text)
-	local bright = light(panel)
+	local bright, solid = light(panel), 1 - look.clear.v / 100
 
 	color.accent, color.onAccent = vec(accent), over(accent)
-	color.title, color.onTitle = vec(title), over(title)
+	color.title, color.onTitle = vec(title, solid), over(title)
 	color.titleHover = vec(mix(title, light(title) and { 0, 0, 0 } or { 1, 1, 1 }, 0.15))
 	color.text, color.muted, color.missing = vec(text), vec(mix(text, panel, 0.38)), vec(mix(text, panel, 0.38))
-	color.panel, color.hover, color.selected = vec(panel, s.alpha), vec(mix(panel, text, 0.07)), vec(mix(panel, accent, 0.22))
+	color.panel, color.hover, color.selected = vec(panel, solid), vec(mix(panel, text, 0.07)), vec(mix(panel, accent, 0.22))
 	color.track, color.border = vec(mix(panel, text, 0.35)), vec(mix(panel, text, 0.16))
+	color.disabled, color.deleted = color.muted, color.muted
 	color.running = bright and imgui.ImVec4(0.06, 0.48, 0.10, 1) or imgui.ImVec4(0.42, 0.80, 0.37, 1)
 	color.stopped = bright and imgui.ImVec4(0.62, 0.36, 0.00, 1) or imgui.ImVec4(0.99, 0.80, 0.30, 1)
 	color.danger, color.white, color.none = imgui.ImVec4(0.77, 0.17, 0.11, 1), imgui.ImVec4(1, 1, 1, 1), imgui.ImVec4(0, 0, 0, 0)
@@ -1013,7 +1405,7 @@ local function applyStyle()
 	style.WindowPadding, style.FramePadding, style.ItemSpacing = imgui.ImVec2(12, 12), imgui.ImVec2(8, 5), imgui.ImVec2(8, 7)
 	style.ScrollbarSize = 10
 	colors[clr.Text], colors[clr.TextDisabled] = vec(text), color.muted
-	colors[clr.WindowBg], colors[clr.ChildWindowBg] = vec(bg, s.alpha), color.panel
+	colors[clr.WindowBg], colors[clr.ChildWindowBg] = vec(bg, solid), color.panel
 	colors[clr.PopupBg], colors[clr.ComboBg], colors[clr.Border] = vec(panel), vec(panel), color.border
 	colors[clr.FrameBg], colors[clr.FrameBgHovered], colors[clr.FrameBgActive] = vec(mix(panel, text, 0.08)), vec(mix(panel, text, 0.12)), vec(mix(panel, text, 0.16))
 	colors[clr.Button], colors[clr.ButtonHovered], colors[clr.ButtonActive] = vec(mix(panel, text, 0.10)), vec(mix(panel, accent, 0.30)), vec(mix(panel, accent, 0.45))
@@ -1068,6 +1460,34 @@ local function rect(p, x, y, w, h, tint, round)
 	imgui.GetWindowDrawList():AddRectFilled(imgui.ImVec2(p.x + x, p.y + y), imgui.ImVec2(p.x + x + w, p.y + y + h), imgui.GetColorU32(tint), round or 0)
 end
 
+-- Картинка со скругленными углами: углы складываем из полосок высотой в одну точку
+local function drawPicture(p, size, picture)
+	local draw, tint, round = imgui.GetWindowDrawList(), imgui.GetColorU32(color.white), look.style.round
+	local function part(inset, top, bottom)
+		local function uv(x, y) return imgui.ImVec2(picture.u + x / size * (1 - picture.u * 2), picture.v + y / size * (1 - picture.v * 2)) end
+		draw:AddImage(picture.texture, imgui.ImVec2(p.x + inset, p.y + top), imgui.ImVec2(p.x + size - inset, p.y + bottom), uv(inset, top), uv(size - inset, bottom), tint)
+	end
+	for y = 0, round - 1 do
+		local inset = round - math.sqrt(round ^ 2 - (round - y - 0.5) ^ 2)
+		part(inset, y, y + 1)
+		part(inset, size - y - 1, size - y)
+	end
+	part(0, round, size - round)
+end
+
+-- Аватар автора, а если его нет - плитка с первой буквой имени
+local function drawAvatar(author, size)
+	local pos, p, path = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), avatars[author:lower()]
+	local picture = path and getPicture(path, true)
+	if picture and picture.texture then return drawPicture(p, size, picture) end
+	rect(p, 0, 0, size, size, color.accent, look.style.round)
+	imgui.PushFont(fonts.header)
+	local letter = author:match("^[%z\1-\127\194-\244][\128-\191]*") or "?"
+	local area = imgui.CalcTextSize(letter)
+	textAt(pos.x + (size - area.x) / 2, pos.y + (size - area.y) / 2, color.onAccent, letter)
+	imgui.PopFont()
+end
+
 -- Кнопка главного действия (accent) или удаления (danger)
 local function solidButton(text, size, tint, textTint)
 	imgui.PushStyleColor(imgui.Col.Button, tint)
@@ -1086,18 +1506,33 @@ local function tab(text, active, width)
 	return imgui.Button(text, size)
 end
 
+-- Звезды в шрифте нет. Каждый треугольник закрывает два луча, вместе получается вся звезда
+local function drawStar(center, radius, tint)
+	local draw, fill = imgui.GetWindowDrawList(), imgui.GetColorU32(tint)
+	local function point(degrees, r)
+		local a = math.rad(degrees)
+		return imgui.ImVec2(center.x + math.cos(a) * r, center.y + math.sin(a) * r)
+	end
+	for i = 0, 4 do
+		local a = i * 72 - 90
+		draw:AddTriangleFilled(point(a - 72, radius), point(a + 72, radius), point(a + 180, radius * 0.382), fill)
+	end
+end
+
 -- Строка, как в меню параметров Windows: выбранная подсвечена и отмечена полоской слева.
--- note - серая пометка справа, показываем, только если она помещается
-local function row(id, text, active, width, tint, note)
+-- note - пометка справа, показываем, только если она помещается. star - звездочка избранного перед текстом
+local function row(id, text, active, width, tint, note, noteTint, star)
 	local pos, p, height = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), 34
 	local clicked = imgui.InvisibleButton(id, imgui.ImVec2(width, height))
 	local hovered, after = imgui.IsItemHovered(), imgui.GetCursorPos()
 	if active or hovered then rect(p, 0, 0, width, height, active and color.selected or color.hover, look.style.round / 2) end
 	if active then rect(p, 0, 9, 3, height - 18, color.accent, 1.5) end
-	textAt(pos.x + 12, pos.y + 7, tint or color.text, text)
+	local left = star and 30 or 12
+	if star then drawStar(imgui.ImVec2(p.x + 18, p.y + height / 2), 7, color.accent) end
+	textAt(pos.x + left, pos.y + 7, tint or color.text, text)
 	if note and note ~= "" then
 		local size = imgui.CalcTextSize(note).x
-		if imgui.CalcTextSize(text).x + size + 30 <= width then textAt(pos.x + width - size - 8, pos.y + 7, color.muted, note) end
+		if imgui.CalcTextSize(text).x + size + left + 16 <= width then textAt(pos.x + width - size - 8, pos.y + 7, noteTint or color.muted, note) end
 	end
 	imgui.SetCursorPos(after)
 	return clicked
@@ -1188,7 +1623,7 @@ local function drawCategories(searching)
 	local width = (imgui.GetContentRegionAvailWidth() - 16) / 3
 	for i, id in ipairs(categories) do
 		local count = 0
-		for _, item in ipairs(items) do if item.category == id then count = count + 1 end end
+		for _, item in ipairs(items) do if item.category == id and item.status ~= "deleted" then count = count + 1 end end
 		if i > 1 then imgui.SameLine() end
 		if tab(("%s (%d)##%s"):format(L(id), count, id), category == id and not searching, width) then category, selected, search.v = id, nil, "" end
 	end
@@ -1202,8 +1637,17 @@ local function drawScripts(found)
 		if found then visible = found[item] end
 		if visible then
 			empty = false
-			if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), item.status == "missing" and color.missing, item.version) then
+			local idle = item.status == "missing" or item.status == "disabled" or item.status == "deleted"
+			local note, noteTint = item.version, nil
+			if item.problem then note, noteTint = L"haserror", color.stopped
+			elseif fresh.found[item.name] and item.status ~= "missing" then note, noteTint = L"hasupdate", color.accent
+			elseif item.isNew then note, noteTint = L"isnew", color.accent end
+			if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), idle and color.muted, note, noteTint, favorites[item.name]) then
 				selected, confirming = item.name, nil
+				if item.isNew then
+					item.isNew, seen.names[item.name] = false, true
+					settings.changed()
+				end
 			end
 		end
 	end
@@ -1222,7 +1666,7 @@ local function drawDownload(entry)
 		colored(color.accent, L"downloading")
 	elseif entry.url or entry.path then
 		if job then colored(color.stopped, L(job)) end
-		if solidButton(L(job and "retry" or "download").."##download", imgui.ImVec2(170, 32), color.accent, color.onAccent) then startDownload(entry) end
+		if solidButton(L(job and job ~= "unmoved" and "retry" or "download").."##download", imgui.ImVec2(170, 32), color.accent, color.onAccent) then startDownload(entry) end
 	elseif listState == "offline" then
 		colored(color.stopped, L"offline")
 		if imgui.Button(L"retry".."##list", imgui.ImVec2(170, 32)) then loadList() end
@@ -1231,31 +1675,112 @@ local function drawDownload(entry)
 	end
 end
 
-local function drawRemove(item)
-	local job = jobs[item.name]
-	imgui.Spacing()
-	if job == "removing" then return colored(color.muted, "...") end
-	if job then colored(color.stopped, L(job)) end
+-- Кнопка, которая сначала переспрашивает. Возвращает true после подтверждения
+local function askButton(item, id, text, question)
 	if confirming == item.name then
-		colored(color.stopped, L"confirm")
-		local yes = solidButton(L"yes".."##remove", imgui.ImVec2(130, 32), color.danger, color.white)
+		colored(color.stopped, L(question))
+		local yes = solidButton(L"yes".."##"..id, imgui.ImVec2(130, 32), color.danger, color.white)
 		imgui.SameLine()
-		local cancel = imgui.Button(L"cancel".."##remove", imgui.ImVec2(130, 32))
+		local cancel = imgui.Button(L"cancel".."##"..id, imgui.ImVec2(130, 32))
 		if yes or cancel then confirming = nil end
-		if yes then startRemoval(item) end
-	elseif solidButton(L"remove".."##ask", imgui.ImVec2(170, 32), color.danger, color.white) then
-		confirming = item.name
+		return yes
 	end
+	if solidButton(L(text).."##ask", imgui.ImVec2(170, 32), color.danger, color.white) then confirming = item.name end
 end
 
+-- Удаленная копия: вернуть или стереть
+local function drawCopy(item)
+	imgui.Spacing()
+	if item.copy.version ~= "" then colored(color.muted, L"copyversion".." "..item.copy.version) end
+	if confirming ~= item.name then
+		if solidButton(L"restore".."##restore", imgui.ImVec2(170, 32), color.accent, color.onAccent) then startRestore(item) end
+		imgui.SameLine()
+	end
+	if askButton(item, "purge", "purge", "purgeask") then startPurge(item) end
+end
+
+-- Причина остановки простыми словами, под ней строка из лога для автора скрипта
+local function drawProblem(item)
+	local text = item.problem
+	if text then
+		local lib = text:match("module '(.-)' not found")
+		local broken = text:find("near '", 1, true) or text:find("near <", 1, true) or text:find("unfinished", 1, true) or text:find("cannot load incompatible bytecode", 1, true)
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L"crashed")
+		imgui.PopStyleColor()
+		wrapped(lib and L"errlib":format(lib) or L(broken and "errfile" or "errcode"))
+		if text ~= "" then
+			imgui.PushStyleColor(imgui.Col.Text, color.muted)
+			wrapped(text:match("([^\\/]+%.luac?:%d+:.*)$") or text)
+			imgui.PopStyleColor()
+		end
+	end
+	if solidButton(L(text and "again" or "start").."##again", imgui.ImVec2(170, 32), color.accent, color.onAccent) then startAgain(item) end
+	imgui.Separator()
+end
+
+local function drawUpdateScript(item)
+	colored(color.accent, L"updateto":format(fresh.found[item.name].version))
+	if solidButton(L"update".."##updatescript", imgui.ImVec2(170, 32), color.accent, color.onAccent) then
+		startJob(item.name, function() return updateScript(item) end)
+	end
+	imgui.Separator()
+end
+
+-- Все, что можно сделать со скриптом
+local function drawActions(item)
+	if item.status == "missing" then
+		drawDownload(item.entry)
+		if item.copy and not isBusy(item.name) then drawCopy(item) end
+	elseif item.status == "deleted" then
+		if jobs[item.name] then colored(color.stopped, L(jobs[item.name])) end
+		drawCopy(item)
+	else
+		imgui.Spacing()
+		if jobs[item.name] then colored(color.stopped, L(jobs[item.name])) end
+		if askButton(item, "remove", "remove", "confirm") then startRemoval(item) end
+	end
+end
 local function drawDetails()
 	local item
 	for _, v in ipairs(items) do if v.name == selected then item = v end end
 	if not item then return wrapped(L"choose") end
 
-	header(item.name)
-	colored(color[item.status], L(item.status))
+	local pos, right, busy = imgui.GetCursorPos(), nil, isBusy(item.name)
+	right = pos.x + imgui.GetContentRegionAvailWidth()
+	local line
+	if item.author then
+		drawAvatar(item.author, 60)
+		imgui.PushFont(fonts.header)
+		textAt(pos.x + 72, pos.y + 2, color.text, item.name)
+		imgui.PopFont()
+		textAt(pos.x + 72, pos.y + 34, color.muted, item.author)
+		line = imgui.ImVec2(pos.x, pos.y + 70)
+	else
+		header(item.name)
+		line = imgui.GetCursorPos()
+	end
+	-- звездочка избранного в углу
+	imgui.SetCursorPos(imgui.ImVec2(right - 32, pos.y))
+	local star = imgui.GetCursorScreenPos()
+	if imgui.InvisibleButton("##favorite", imgui.ImVec2(32, 32)) then
+		favorites[item.name] = not favorites[item.name] or nil
+		settings.changed()
+		scannedAt = nil -- порядок в списке обновится в следующем кадре
+	end
+	drawStar(imgui.ImVec2(star.x + 16, star.y + 16), imgui.IsItemHovered() and 12 or 10, favorites[item.name] and color.accent or color.track)
+	-- состояние и выключатель
+	textAt(pos.x, line.y + 2, color[item.status], L(item.status))
+	if item.status ~= "missing" and item.status ~= "deleted" and not busy then
+		imgui.SetCursorPos(imgui.ImVec2(right - 42, line.y))
+		if toggle("##power_"..item.name, item.status ~= "disabled") then startSwitch(item) end
+	end
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, line.y + 28))
 	imgui.Separator()
+	if not busy then
+		if item.status == "stopped" then drawProblem(item) end
+		if fresh.found[item.name] and item.status ~= "missing" and item.status ~= "deleted" then drawUpdateScript(item) end
+	end
 
 	colored(color.muted, L"purpose")
 	wrapped(translated(item.about) or L"unknown")
@@ -1264,10 +1789,11 @@ local function drawDetails()
 		wrapped(translated(item.note))
 		imgui.PopStyleColor()
 	end
-	if item.status == "missing" then
-		drawDownload(item.entry)
+	if jobs[item.name] == "working" then
+		imgui.Spacing()
+		colored(color.muted, "...")
 	else
-		drawRemove(item)
+		drawActions(item)
 	end
 
 	if #item.commands > 0 then
@@ -1282,7 +1808,7 @@ local function drawDetails()
 
 	imgui.Spacing()
 	imgui.Separator()
-	for _, line in ipairs({ { "version", item.version }, { "author", item.author or "" }, { "file", item.file } }) do
+	for _, line in ipairs({ { "version", item.version }, { "file", item.file } }) do
 		if line[2] ~= "" then
 			colored(color.muted, L(line[1])..":")
 			imgui.SameLine()
@@ -1295,6 +1821,8 @@ local function drawList()
 	drawSearch()
 	local found = findScripts()
 	drawCategories(found)
+	local count = #outdated()
+	if count > 0 and solidButton(L"updateall":format(count).."##updateall", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32), color.accent, color.onAccent) then updateAll() end
 	imgui.BeginChild("##scripts", imgui.ImVec2(250, 0), true)
 		drawScripts(found)
 	imgui.EndChild()
@@ -1354,13 +1882,57 @@ local function drawForm()
 	end
 end
 
+-- Вкладка «Аватар автора»: слева картинки из папки moonloader, справа просмотр и отправка
+local function drawFaceFiles()
+	colored(color.muted, L"pictures")
+	for i, name in ipairs(face.files) do
+		if row("##picture"..i, toUtf8(name), face.file == name, imgui.GetContentRegionAvailWidth()) and face.state ~= "sending" then face.file, face.state = name, nil end
+	end
+	if #face.files == 0 then wrapped(L"nopictures") end
+end
+
+local function drawFaceForm()
+	if not submitUrl then return wrapped(L(listState == "loading" and "checking" or "closed")) end
+	if face.state == "sending" then return colored(color.accent, L"sending") end
+	if face.state == "facesent" then return wrapped(L"facesent") end
+	wrapped(L"facehint")
+	if not face.file then return wrapped(L"pickpicture") end
+
+	local picture = getPicture(face.file)
+	if picture.failed then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L"badpicture")
+		imgui.PopStyleColor()
+		return
+	end
+	if not picture.texture then return colored(color.muted, "...") end
+	local pos = imgui.GetCursorPos()
+	drawPicture(imgui.GetCursorScreenPos(), 96, picture)
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 106))
+	colored(color.muted, L"facename")
+	imgui.PushItemWidth(260)
+	imgui.InputText("##author", face.author)
+	imgui.PopItemWidth()
+	wrapped(L"facesends")
+	if face.state then colored(color.stopped, L(face.state)) end
+	if face.sentAt and os.clock() - face.sentAt < 60 then
+		colored(color.muted, L"ideapause")
+	elseif #face.author.v:gsub("%s", "") >= 2 and solidButton(L"send".."##face", imgui.ImVec2(170, 32), color.accent, color.onAccent) then
+		sendFace()
+	end
+end
+
 local function drawSubmit()
+	local width = (imgui.GetContentRegionAvailWidth() - 8) / 2
+	if tab(L"facescript".."##tab_script", not face.open, width) then face.open = false end
+	imgui.SameLine()
+	if tab(L"face".."##tab_face", face.open, width) then face.open = true end
 	imgui.BeginChild("##files", imgui.ImVec2(240, 0), true)
-		drawFiles()
+		if face.open then drawFaceFiles() else drawFiles() end
 	imgui.EndChild()
 	imgui.SameLine()
 	imgui.BeginChild("##form", imgui.ImVec2(0, 0), true)
-		drawForm()
+		if face.open then drawFaceForm() else drawForm() end
 	imgui.EndChild()
 end
 
@@ -1497,6 +2069,16 @@ local function drawStyleEditor()
 	local index, style = nil, look.style
 	for i, s in ipairs(customStyles) do if s == style then index = i end end
 	header(style.name)
+	colored(color.muted, L"clear")
+	imgui.PushItemWidth(260)
+	if imgui.SliderFloat("##clear", look.clear, 0, 80, "%.0f%%") then
+		look.clear.v = math.max(0, math.min(80, look.clear.v)) -- Ctrl+щелчок позволяет ввести любое число
+		look.changed = true
+		settings.changed()
+	end
+	imgui.PopItemWidth()
+	wrapped(L"clear_about")
+	imgui.Separator()
 	if not index then return wrapped(L"ready") end
 
 	local function edited() look.changed = true settings.changed() end
@@ -1525,11 +2107,6 @@ local function drawStyleEditor()
 	colored(color.muted, L"round")
 	if imgui.SliderFloat("##style_round", look.round, 0, 14, "%.0f") then
 		style.round = math.max(0, math.min(14, math.floor(look.round.v + 0.5)))
-		edited()
-	end
-	colored(color.muted, L"alpha")
-	if imgui.SliderFloat("##style_alpha", look.alpha, 50, 100, "%.0f%%") then
-		style.alpha = math.max(50, math.min(100, look.alpha.v)) / 100
 		edited()
 	end
 	imgui.PopItemWidth()
@@ -1593,6 +2170,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.1",
+		ru = { "Аватар автора в карточке скрипта, свой можно отправить из меню", "Обновление установленных скриптов: по одному или все сразу", "Скрипт можно выключить без удаления", "Удаленный скрипт можно восстановить", "Избранные скрипты вверху списка, новые отмечены", "Видно, почему скрипт остановился, и его можно перезапустить", "Прозрачность окна: «Настройки», вкладка «Оформление»" },
+		uk = { "Аватар автора в картці скрипта, свій можна надіслати з меню", "Оновлення встановлених скриптів: по одному або всі разом", "Скрипт можна вимкнути без видалення", "Видалений скрипт можна відновити", "Обрані скрипти вгорі списку, нові позначені", "Видно, чому скрипт зупинився, і його можна перезапустити", "Прозорість вікна: «Налаштування», вкладка «Оформлення»" },
+		en = { "Author avatars on script cards, send your own from the menu", "Update installed scripts one by one or all at once", "Turn a script off without deleting it", "Restore a deleted script", "Favorite scripts on top of the list, new ones are marked", "See why a script stopped and restart it", "Window transparency: \"Settings\", \"Appearance\" tab" } },
 	{ "2.0",
 		ru = { "Поиск скриптов по названию и автору", "Автор виден у всех скриптов, где он указан", "Логотип в заголовке окна", "Страница «Написать автору» для пожеланий и ошибок" },
 		uk = { "Пошук скриптів за назвою та автором", "Автора видно в усіх скриптів, де він вказаний", "Логотип у заголовку вікна", "Сторінка «Написати автору» для побажань і помилок" },
@@ -1678,8 +2259,12 @@ local TITLE = 36
 local function drawTitle()
 	imgui.SetCursorPos(imgui.ImVec2(0, 0))
 	local p, width, round = imgui.GetCursorScreenPos(), imgui.GetWindowWidth(), look.style.round
-	rect(p, 0, 0, width, TITLE, color.title, round)
-	rect(p, 0, TITLE / 2, width, TITLE / 2, color.title) -- снизу углы прямые
+	-- сверху углы круглые, снизу прямые. Полосы не перекрываются: иначе у прозрачного заголовка видны стыки
+	for y = 0, round - 1 do
+		local inset = round - math.sqrt(round ^ 2 - (round - y - 0.5) ^ 2)
+		rect(p, inset, y, width - inset * 2, 1, color.title)
+	end
+	rect(p, 0, round, width, TITLE - round, color.title)
 	logo(p, 7, 5, 26)
 	textAt(38, 8, color.onTitle, L"title".." "..thisScript().version)
 
@@ -1690,9 +2275,10 @@ local function drawTitle()
 		if hovered then rect(p, x, 0, 46, TITLE, tint, x + 46 >= width and round or 0) end
 		return clicked, hovered
 	end
-	local clicked, hovered = button("##maximize", width - 92, color.titleHover)
-	rect(p, width - 74, 13, 10, 10, color.onTitle)
-	rect(p, width - 73, 14, 8, 8, hovered and color.titleHover or color.title)
+	local clicked = button("##maximize", width - 92, color.titleHover)
+	for _, side in ipairs({ { 0, 0, 10, 1 }, { 0, 9, 10, 1 }, { 0, 1, 1, 8 }, { 9, 1, 1, 8 } }) do
+		rect(p, width - 74 + side[1], 13 + side[2], side[3], side[4], color.onTitle)
+	end
 	if clicked then
 		frame.max = not frame.max
 		if frame.max then
@@ -1737,8 +2323,9 @@ function imgui.OnDrawFrame()
 		imgui.PushStyleColor(imgui.Col.ChildWindowBg, color.none)
 		imgui.SetCursorPos(imgui.ImVec2(10, TITLE + 12))
 		imgui.BeginChild("##nav", imgui.ImVec2(196, bottom - 40), false)
+			local updates = #outdated()
 			for _, v in ipairs(pages) do
-				if row("##nav_"..v.id, L(v.text), page == v.id, 190, nil, v.id == "about" and update.version) then
+				if row("##nav_"..v.id, L(v.text), page == v.id, 190, nil, v.id == "about" and update.version or v.id == "list" and updates > 0 and tostring(updates)) then
 					if v.id == "submit" then openSubmit() else page = v.id end
 				end
 			end
@@ -1779,9 +2366,13 @@ function main()
 	while not isSampAvailable() do wait(100) end
 	sampRegisterChatCommand(COMMAND, function()
 		window.v = not window.v
-		if window.v then loadList() end
+		if window.v then
+			fileInfo = {}
+			loadList()
+		end
 	end)
 	chat(L"loaded":format(thisScript().version, COMMAND))
+	readLog()
 	checkUpdate(true)
 	while true do
 		wait(0)
