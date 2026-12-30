@@ -1,5 +1,6 @@
 {
   "submit": "https://scriptlist.sumasad.workers.dev",
+"avatars": { "Serhiy_Rubin (Rubin Mods)": "avatars/rubin-mods.png", "TWIX EMPIRES": "avatars/twix-empires.png" },
   "scripts": [
     {
       "name": "AutoEat",
