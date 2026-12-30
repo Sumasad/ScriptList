@@ -26,4 +26,4 @@
 
 ## Папка libs
 
-Копии библиотек, без которых Script List не работает: Moon ImGui 1.1.5 (автор FYP, https://www.blast.hk/threads/19292/) и стандартные библиотеки MoonLoader (BlastHack Team). Файлы нельзя менять, скрипт проверяет их хеш.
+Копии библиотек, без которых не работают Script List и Rubin Jobs: Moon ImGui 1.1.5 (автор FYP, https://www.blast.hk/threads/19292/), SAMP.Lua (папка `samp`, https://github.com/THE-FYP/SAMP.Lua), стандартные библиотеки MoonLoader (BlastHack Team) и шрифт Font Awesome 4.7.0 (https://fontawesome.com). Файлы нельзя менять, скрипт проверяет их хеш.

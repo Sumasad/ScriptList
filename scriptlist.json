@@ -2,7 +2,8 @@
   "submit": "https://scriptlist.sumasad.workers.dev",
   "avatars": {
     "Serhiy_Rubin (Rubin Mods)": "avatars/rubin-mods.png",
-    "TWIX EMPIRES": "avatars/twix-empires.png"
+    "TWIX EMPIRES": "avatars/twix-empires.png",
+    "TWIX EMPIRES, Serhiy_Rubin": "avatars/rubin-jobs.png"
   },
   "scripts": [
     {
@@ -22,6 +23,20 @@
         "uk": "Lua-скрипт для проекта Samp-Rp, который автоматизирует рыбалку и охоту: \nавто-продажа рыбы по ценовому порогу, авто-оснащение удочки,  установка \nсетей,  кликеры для сетей и охоты, маркеры животных на миникарте, \nа также два настраиваемых HUD с информацией о пойманной рыбе и ресурсах \nохоты.\nКоманды:\n/fh - меню скрипта\n/fe - начать рыбалку\n/fn - установить рыболовные сети (на 24 часа)",
         "en": "Lua-скрипт для проекта Samp-Rp, который автоматизирует рыбалку и охоту: \nавто-продажа рыбы по ценовому порогу, авто-оснащение удочки,  установка \nсетей,  кликеры для сетей и охоты, маркеры животных на миникарте, \nа также два настраиваемых HUD с информацией о пойманной рыбе и ресурсах \nохоты.\nКоманды:\n/fh - меню скрипта\n/fe - начать рыбалку\n/fn - установить рыболовные сети (на 24 часа)"
       }
+    },
+    {
+      "name": "Rubin Jobs",
+      "file": "RubinJobs.lua",
+      "category": "job",
+      "author": "TWIX EMPIRES, Serhiy_Rubin",
+      "about": {
+        "ru": "Шесть помощников для работ в одном скрипте: механик, электрик, развозчик продуктов, развозчик зерна, таксист и дальнобойщик. Нужный включается сам по вашей работе. Основан на скриптах Rubin Mods, с разрешения автора.",
+        "uk": "Шість помічників для робіт в одному скрипті: механік, електрик, розвізник продуктів, розвізник зерна, таксист і далекобійник. Потрібний вмикається сам за вашою роботою. Створено на основі скриптів Rubin Mods, з дозволу автора.",
+        "en": "Six job helpers in one script: mechanic, electrician, food delivery, grain delivery, taxi driver and trucker. The right one turns on by your job. Based on the Rubin Mods scripts, with the author's permission."
+      },
+      "commands": [
+        { "key": "/jobs", "ru": "главное меню: работы, настройки и команды", "uk": "головне меню: роботи, налаштування та команди", "en": "main menu: jobs, settings and commands" }
+      ]
     }
   ]
 }
