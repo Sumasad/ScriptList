@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.1")
+script_version("2.2")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -158,9 +158,9 @@ local function chat(text) sampAddChatMessage(u8:decode("[Script List] {FFFFFF}".
 --------------------------------------------- Переводы ---------------------------------------------
 
 local languages = {
-	{ id = "uk", name = "UKR" },
-	{ id = "ru", name = "RU" },
-	{ id = "en", name = "ENG" },
+	{ id = "uk", name = "Українська" },
+	{ id = "ru", name = "Русский" },
+	{ id = "en", name = "English" },
 }
 
 local texts = {
@@ -184,7 +184,8 @@ local texts = {
 		ready = "Это готовый стиль. Нажмите «Создать свой стиль»: появится копия, в которой можно изменить каждый цвет.",
 		badname = "Название пустое или уже занято.",
 		c_accent = "Выделение и кнопки", c_title = "Заголовок окна", c_bg = "Фон окна", c_panel = "Плитки и списки", c_text = "Текст",
-		round = "Скругление углов", clear = "Прозрачность", clear_about = "Действует на все стили. Надписи и кнопки остаются четкими.", delstyle = "Удалить стиль", sure = "Точно удалить?",
+		round = "Скругление углов", clear = "Прозрачность", clear_about = "Действует на все стили. Надписи и кнопки остаются четкими.", delstyle = "Удалить стиль", newyear = "Новый год", winter = "Новогодние анимации", winter_about = "Снег, гирлянда и елка в любом стиле",
+			ny_left = "До Нового года", ny_time = "%d д. %02d:%02d:%02d", ny_happy = "С Новым годом!", sure = "Точно удалить?",
 		title = "Список скриптов", categories = "Категории", scripts = "Скрипты",
 		job = "Работы", org = "Организация", other = "Другое",
 		purpose = "Для чего нужен", commands = "Команды и клавиши", version = "Версия", author = "Автор", file = "Файл",
@@ -239,7 +240,8 @@ local texts = {
 		ready = "Це готовий стиль. Натисніть «Створити свій стиль»: з'явиться копія, в якій можна змінити кожен колір.",
 		badname = "Назва порожня або вже зайнята.",
 		c_accent = "Виділення та кнопки", c_title = "Заголовок вікна", c_bg = "Фон вікна", c_panel = "Плитки та списки", c_text = "Текст",
-		round = "Заокруглення кутів", clear = "Прозорість", clear_about = "Діє на всі стилі. Написи й кнопки лишаються чіткими.", delstyle = "Видалити стиль", sure = "Точно видалити?",
+		round = "Заокруглення кутів", clear = "Прозорість", clear_about = "Діє на всі стилі. Написи й кнопки лишаються чіткими.", delstyle = "Видалити стиль", newyear = "Новий рік", winter = "Новорічні анімації", winter_about = "Сніг, гірлянда та ялинка в будь-якому стилі",
+			ny_left = "До Нового року", ny_time = "%d д. %02d:%02d:%02d", ny_happy = "З Новим роком!", sure = "Точно видалити?",
 		title = "Список скриптів", categories = "Категорії", scripts = "Скрипти",
 		job = "Роботи", org = "Організація", other = "Інше",
 		purpose = "Для чого потрібен", commands = "Команди та клавіші", version = "Версія", author = "Автор", file = "Файл",
@@ -294,7 +296,8 @@ local texts = {
 		ready = "This is a built-in style. Press \"Create your own style\" to get a copy where you can change every color.",
 		badname = "The name is empty or already taken.",
 		c_accent = "Highlight and buttons", c_title = "Title bar", c_bg = "Window background", c_panel = "Tiles and lists", c_text = "Text",
-		round = "Corner rounding", clear = "Transparency", clear_about = "Works for every style. Text and buttons stay solid.", delstyle = "Delete style", sure = "Really delete?",
+		round = "Corner rounding", clear = "Transparency", clear_about = "Works for every style. Text and buttons stay solid.", delstyle = "Delete style", newyear = "New Year", winter = "New Year animations", winter_about = "Snow, lights and a tree in any style",
+			ny_left = "Until New Year", ny_time = "%d d. %02d:%02d:%02d", ny_happy = "Happy New Year!", sure = "Really delete?",
 		title = "Script list", categories = "Categories", scripts = "Scripts",
 		job = "Jobs", org = "Organization", other = "Other",
 		purpose = "What it is for", commands = "Commands and keys", version = "Version", author = "Author", file = "File",
@@ -348,45 +351,6 @@ local catalog = {
 		},
 		commands = {
 			{ "/cook", ru = "настройки и статистика", uk = "налаштування та статистика", en = "settings and statistics" },
-		},
-	},
-	{
-		name = "TruckHUD", file = "TruckHUD.lua", category = "job", author = "Serhiy_Rubin (Rubin Mods)",
-		url = "https://raw.githubusercontent.com/Serhiy-Rubin/truckhud-client/master/TruckHUD.lua",
-		about = {
-			ru = "Для дальнобойщиков: показывает на экране цены на складах и в портах, считает прибыль, скилл и ранг. Есть автозагрузка и разгрузка, доклады в рацию и режим напарников.",
-			uk = "Для далекобійників: показує на екрані ціни на складах і в портах, рахує прибуток, скіл і ранг. Є автозавантаження та розвантаження, доповіді в рацію і режим напарників.",
-			en = "For truckers: shows warehouse and port prices on screen, counts profit, skill and rank. Has auto load and unload, radio reports and a partner mode.",
-		},
-		note = {
-			ru = "Транспондер отправляет ваш ник и координаты на сервер автора. Скрипт сам обновляется, управление: /rubin-mods.",
-			uk = "Транспондер надсилає ваш нік і координати на сервер автора. Скрипт сам оновлюється, керування: /rubin-mods.",
-			en = "The transponder sends your nickname and coordinates to the author's server. The script updates itself, to manage that use /rubin-mods.",
-		},
-		commands = {
-			{ "/truck menu", ru = "меню настроек", uk = "меню налаштувань", en = "settings menu" },
-			{ "/truck hud", ru = "включить или выключить", uk = "увімкнути або вимкнути", en = "turn on or off" },
-			{ "/truck auto", ru = "автозагрузка и разгрузка", uk = "автозавантаження та розвантаження", en = "auto load and unload" },
-			{ "/truck chat", ru = "доклады в рацию", uk = "доповіді в рацію", en = "radio reports" },
-			{ "/truck para", ru = "режим напарников", uk = "режим напарників", en = "partner mode" },
-		},
-	},
-	{
-		name = "TaxiHUD", file = "TaxiHUD.lua", category = "job", author = "Serhiy_Rubin (Rubin Mods)",
-		url = "https://raw.githubusercontent.com/Serhiy-Rubin/TaxiHUD/master/TaxiHUD.lua",
-		about = {
-			ru = "Для таксистов: показывает на экране скилл, ранг, зарплату и чаевые, есть быстрые фразы для пассажиров. Меню на экране: правая кнопка мыши, вне такси вместе с X.",
-			uk = "Для таксистів: показує на екрані скіл, ранг, зарплату й чайові, є швидкі фрази для пасажирів. Меню на екрані: права кнопка миші, поза таксі разом з X.",
-			en = "For taxi drivers: shows skill, rank, salary and tips on screen and has quick phrases for passengers. On-screen menu: right mouse button, together with X when not in a taxi.",
-		},
-		note = {
-			ru = "Последнее обновление было в 2021 году, часть функций может не работать.",
-			uk = "Останнє оновлення було у 2021 році, частина функцій може не працювати.",
-			en = "Last updated in 2021, some features may not work.",
-		},
-		commands = {
-			{ "/taxi", ru = "включить или выключить", uk = "увімкнути або вимкнути", en = "turn on or off" },
-			{ "/taxi up", ru = "список изменений", uk = "список змін", en = "list of changes" },
 		},
 	},
 	{
@@ -444,7 +408,7 @@ local cfg = inicfg.load({ main = { lang = "ru" } }, INI)
 if not texts[cfg.main.lang] then cfg.main.lang = "ru" end
 
 local window = imgui.ImBool(false)
-local category, selected = "job", nil
+local selected = nil
 local items, scannedAt = {}, nil -- то, что показано в меню
 
 local favorites = {}                     -- по имени скрипта
@@ -1006,6 +970,7 @@ end
 
 local function startAgain(item)
 	startJob(item.name, function()
+		stopScript(item)
 		runFile(item, item.path)
 		wait(500) -- за это время станет видно, что скрипт снова упал
 	end)
@@ -1040,8 +1005,15 @@ local builtinStyles = {
 	{ name = "Windows 7", accent = 0x2F7DC1, title = 0xB9D1EA, bg = 0xE8F0F9, panel = 0xFFFFFF, text = 0x1E2F45, round = 6 },
 	{ name = "Windows XP", accent = 0x316AC5, title = 0x0054E3, bg = 0xECE9D8, panel = 0xFFFFFF, text = 0x101010, round = 3 },
 	{ name = "Script List", accent = 0x6AB1FF, title = 0x263857, bg = 0x171A21, panel = 0x21242E, text = 0xEBF0F7, round = 6 },
+	{ name = "New Year", label = "newyear", accent = 0xF2C14E, title = 0x8E1B26, bg = 0x0E1F1A, panel = 0x17302A, text = 0xF4F8F6, round = 10 }, -- label: название на языке меню
 }
 local customStyles = {}
+-- Новогоднее оформление. look.snow: true или false - выбор игрока, nil - включается само с 15 декабря по 14 января
+local winter = { on = false }
+function winter.season()
+	local now = os.date("*t")
+	return now.month == 12 and now.day >= 15 or now.month == 1 and now.day <= 14
+end
 local look = {
 	style = builtinStyles[1], changed = true, -- changed: применить в начале следующего кадра; clear - прозрачность окна в процентах
 	name = imgui.ImBuffer(60), round = imgui.ImFloat(8), clear = imgui.ImFloat(2), confirm = false, badName = false,
@@ -1057,10 +1029,12 @@ local function fromFloat3(value)
 end
 
 local function selectStyle(style)
-	look.style, look.changed, look.confirm, look.badName = style, true, false, false
+	look.style, look.changed, look.confirm, look.badName, look.auto = style, true, false, false, nil
 	look.name.v, look.round.v = style.name, style.round
 	for _, key in ipairs(styleColors) do look[key] = toFloat3(style[key]) end
 end
+
+local function styleName(style) return style.label and L(style.label) or style.name end
 
 local function findStyle(name, except)
 	for _, list in ipairs({ builtinStyles, customStyles }) do
@@ -1070,7 +1044,9 @@ end
 
 function settings.save()
 	settings.changedAt = nil
-	local lines = { "style="..look.style.name, ("clear=%d"):format(look.clear.v + 0.5) }
+	local lines = { "style="..(look.auto or look.style).name, ("clear=%d"):format(look.clear.v + 0.5) }
+	if look.picked then lines[#lines + 1] = "picked=1" end
+	if look.snow ~= nil then lines[#lines + 1] = "snow="..(look.snow and 1 or 0) end
 	for _, rule in ipairs(rules) do
 		lines[#lines + 1] = ("chat.%s=%d,%d,%06X"):format(rule.id, rule.show and 1 or 0, rule.paint and 1 or 0, rule.color)
 	end
@@ -1096,6 +1072,8 @@ function settings.load()
 		local key, value = line:match("^([%w%.]+)=(.+)$")
 		if key == "style" then active = value end
 		if key == "clear" then clear = tonumber(value) end
+		if key == "picked" then look.picked = true end
+		if key == "snow" then look.snow = value == "1" end
 		if key == "fav" then favorites[value] = true end
 		if key == "seen" then seen.names[value], seen.ready = true, true end
 		if key == "custom" then
@@ -1116,6 +1094,11 @@ function settings.load()
 	end
 	for _, rule in ipairs(rules) do rule.edit = toFloat3(rule.color) end
 	selectStyle(active and findStyle(active) or builtinStyles[1])
+	-- кто стиль не выбирал, на праздники видит новогодний, а потом снова обычный. look.auto - стиль, к которому вернемся
+	if look.style == builtinStyles[1] and not look.picked and winter.season() then
+		selectStyle(findStyle("New Year"))
+		look.auto = builtinStyles[1]
+	end
 	-- до версии 2.1 непрозрачность хранилась у каждого своего стиля
 	clear = clear or look.style.oldAlpha and 100 - look.style.oldAlpha or look.clear.v
 	look.clear.v = math.max(0, math.min(80, clear))
@@ -1376,6 +1359,7 @@ end
 local color = {}             -- цвета текущего стиля, заполняет applyStyle
 local fonts = { ready = false }
 local frame = { max = false } -- размер и место окна до разворачивания
+local TITLE, RAIL, LIST = 36, 62, 254 -- высота заголовка, ширина полосы разделов и колонки со списком
 
 local function applyStyle()
 	local s = look.style
@@ -1397,6 +1381,11 @@ local function applyStyle()
 	color.running = bright and imgui.ImVec4(0.06, 0.48, 0.10, 1) or imgui.ImVec4(0.42, 0.80, 0.37, 1)
 	color.stopped = bright and imgui.ImVec4(0.62, 0.36, 0.00, 1) or imgui.ImVec4(0.99, 0.80, 0.30, 1)
 	color.danger, color.white, color.none = imgui.ImVec4(0.77, 0.17, 0.11, 1), imgui.ImVec4(1, 1, 1, 1), imgui.ImVec4(0, 0, 0, 0)
+
+	color.snow = light(bg) and { 0.40, 0.60, 0.86 } or { 1, 1, 1 }
+	color.drift = light(bg) and imgui.ImVec4(0.72, 0.84, 0.97, 0.95) or imgui.ImVec4(0.93, 0.96, 1, 0.92)
+	color.wire = vec(mix(bg, text, 0.45))
+	color.rail = vec(mix(bg, light(bg) and { 0.35, 0.45, 0.6 } or { 0, 0, 0 }, light(bg) and 0.14 or 0.35), solid)
 
 	local style = imgui.GetStyle()
 	local colors, clr = style.Colors, imgui.Col
@@ -1520,14 +1509,15 @@ local function drawStar(center, radius, tint)
 end
 
 -- Строка, как в меню параметров Windows: выбранная подсвечена и отмечена полоской слева.
--- note - пометка справа, показываем, только если она помещается. star - звездочка избранного перед текстом
-local function row(id, text, active, width, tint, note, noteTint, star)
+-- note - пометка справа, показываем, только если она помещается. star - звездочка избранного перед текстом, dot - цвет точки состояния, если звездочки нет
+local function row(id, text, active, width, tint, note, noteTint, star, dot)
 	local pos, p, height = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), 34
 	local clicked = imgui.InvisibleButton(id, imgui.ImVec2(width, height))
 	local hovered, after = imgui.IsItemHovered(), imgui.GetCursorPos()
 	if active or hovered then rect(p, 0, 0, width, height, active and color.selected or color.hover, look.style.round / 2) end
 	if active then rect(p, 0, 9, 3, height - 18, color.accent, 1.5) end
-	local left = star and 30 or 12
+	local left = (star or dot) and 30 or 12
+	if dot and not star then imgui.GetWindowDrawList():AddCircleFilled(imgui.ImVec2(p.x + 17, p.y + height / 2), 3.5, imgui.GetColorU32(dot), 12) end
 	if star then drawStar(imgui.ImVec2(p.x + 18, p.y + height / 2), 7, color.accent) end
 	textAt(pos.x + left, pos.y + 7, tint or color.text, text)
 	if note and note ~= "" then
@@ -1553,27 +1543,161 @@ local function toggle(id, value)
 	return clicked
 end
 
--- Ползунок языка: можно нажать на нужное деление или перетащить бегунок
-local slider = { x = nil, at = 0 }
-local function languageSlider(width)
-	local p, height, step = imgui.GetCursorScreenPos(), 32, width / #languages
-	imgui.InvisibleButton("##language", imgui.ImVec2(width, height))
-	if imgui.IsItemActive() then
-		local language = languages[math.max(1, math.min(#languages, math.floor((imgui.GetMousePos().x - p.x) / step) + 1))]
-		if language.id ~= cfg.main.lang then setLanguage(language.id) end
+-- Флаги рисуем сами: полосы сверху вниз, у английского языка флаг Великобритании
+local flagStripes = { uk = { { 0, 0.34, 0.72 }, { 1, 0.84, 0 } }, ru = { { 1, 1, 1 }, { 0, 0.22, 0.65 }, { 0.84, 0.17, 0.12 } } }
+local function drawFlag(id, x, y, w, h)
+	local draw, stripes = imgui.GetWindowDrawList(), flagStripes[id]
+	local function tint(r, g, b) return imgui.ImVec4(r, g, b, 1) end
+	local p = { x = x, y = y }
+	rect(p, -1, -1, w + 2, h + 2, imgui.ImVec4(0, 0, 0, 0.35), 2) -- рамка, чтобы белая полоса не терялась
+	if stripes then
+		for i, c in ipairs(stripes) do rect(p, 0, (i - 1) * h / #stripes, w, h / #stripes, tint(c[1], c[2], c[3])) end
+		return
 	end
+	local blue, white, red = tint(0, 0.13, 0.41), tint(1, 1, 1), tint(0.78, 0.06, 0.18)
+	rect(p, 0, 0, w, h, blue)
+	imgui.PushClipRect(imgui.ImVec2(x, y), imgui.ImVec2(x + w, y + h), true)
+	for _, line in ipairs({ { white, 4 }, { red, 1.5 } }) do
+		local c = imgui.GetColorU32(line[1])
+		draw:AddLine(imgui.ImVec2(x - 3, y - 3 * h / w), imgui.ImVec2(x + w + 3, y + h + 3 * h / w), c, line[2])
+		draw:AddLine(imgui.ImVec2(x - 3, y + h + 3 * h / w), imgui.ImVec2(x + w + 3, y - 3 * h / w), c, line[2])
+	end
+	imgui.PopClipRect()
+	for _, cross in ipairs({ { white, 6 }, { red, 4 } }) do
+		rect(p, 0, (h - cross[2]) / 2, w, cross[2], cross[1])
+		rect(p, (w - cross[2]) / 2, 0, cross[2], h, cross[1])
+	end
+end
+
+-- Ползунок языка: можно нажать на нужный флаг или перетащить бегунок
+local slider = { y = nil, at = 0 }
+local function languageSlider(width)
+	local p, step = imgui.GetCursorScreenPos(), 28
+	imgui.InvisibleButton("##language", imgui.ImVec2(width, step * #languages))
+	local under = languages[math.max(1, math.min(#languages, math.floor((imgui.GetMousePos().y - p.y) / step) + 1))]
+	if imgui.IsItemActive() and under.id ~= cfg.main.lang then setLanguage(under.id) end
+	if imgui.IsItemHovered() then imgui.SetTooltip(under.name) end
 	local target = 0
 	for i, language in ipairs(languages) do if language.id == cfg.main.lang then target = (i - 1) * step end end
 	local now = os.clock()
-	slider.x = slider.x and slider.x + (target - slider.x) * math.min(1, (now - slider.at) * 16) or target
+	slider.y = slider.y and slider.y + (target - slider.y) * math.min(1, (now - slider.at) * 16) or target
 	slider.at = now
-	rect(p, 0, 0, width, height, color.track, height / 2)
-	rect(p, slider.x + 3, 3, step - 6, height - 6, color.accent, height / 2 - 3)
-	for i, language in ipairs(languages) do
-		local size = imgui.CalcTextSize(language.name)
-		imgui.SetCursorScreenPos(imgui.ImVec2(p.x + (i - 0.5) * step - size.x / 2, p.y + (height - size.y) / 2))
-		colored(language.id == cfg.main.lang and color.onAccent or color.white, language.name)
+	rect(p, 0, 0, width, step * #languages, color.track, 9)
+	rect(p, 2, slider.y + 2, width - 4, step - 4, color.accent, 7)
+	for i, language in ipairs(languages) do drawFlag(language.id, math.floor(p.x + width / 2) - 12, math.floor(p.y + (i - 0.5) * step) - 7, 24, 15) end
+end
+
+---- Новогоднее оформление: снег, гирлянда, сугроб и елка. Все рисуем под надписями, нажатиям оно не мешает
+
+winter.lights = { { 1, 0.27, 0.27 }, { 1, 0.80, 0.25 }, { 0.30, 0.85, 0.45 }, { 0.35, 0.68, 1 } }
+winter.flakes = {}
+for i = 1, 80 do
+	local size = math.random()
+	winter.flakes[i] = { x = math.random(), y = math.random(), size = 1 + size * size * 4, speed = 14 + size * 22, phase = math.random() * 6.28 }
+end
+
+function winter.tint(c, alpha) return imgui.GetColorU32(imgui.ImVec4(c[1], c[2], c[3], alpha)) end
+
+-- Снежинки живут в координатах всего окна, поэтому летят через плитки не прерываясь. Каждая плитка рисует только свои
+function winter.snow(alpha)
+	if not winter.on then return end
+	local draw, now, pos = imgui.GetWindowDrawList(), os.clock(), imgui.GetWindowPos()
+	local right, bottom = pos.x + imgui.GetWindowWidth(), pos.y + imgui.GetWindowHeight()
+	for _, f in ipairs(winter.flakes) do
+		local x = winter.x + f.x * winter.w + math.sin(now * 0.6 + f.phase) * 14
+		local y = winter.y + (f.y * winter.h + now * f.speed) % winter.h
+		if x > pos.x and x < right and y > pos.y and y < bottom then
+			local tint = winter.tint(color.snow, alpha * math.min(1, (winter.y + winter.h - y) / 60)) -- у сугроба тает
+			if f.size < 2.6 then
+				draw:AddCircleFilled(imgui.ImVec2(x, y), f.size, tint, 8)
+			else
+				for i = 0, 2 do
+					local a = now * 0.5 + f.phase + i * math.pi / 3
+					local dx, dy = math.cos(a) * f.size, math.sin(a) * f.size
+					draw:AddLine(imgui.ImVec2(x - dx, y - dy), imgui.ImVec2(x + dx, y + dy), tint, 1.2)
+				end
+			end
+		end
 	end
+end
+
+function winter.bulb(x, y, radius, n)
+	local draw, c = imgui.GetWindowDrawList(), winter.lights[n % #winter.lights + 1]
+	local power = 0.5 + 0.5 * math.sin(os.clock() * 2.6 + n * 1.9)
+	draw:AddCircleFilled(imgui.ImVec2(x, y), radius * 2.2, winter.tint(c, 0.28 * power), 16)
+	draw:AddCircleFilled(imgui.ImVec2(x, y), radius, winter.tint(c, 0.45 + 0.55 * power), 12)
+end
+
+-- Гирлянда под заголовком и сугроб внизу окна
+function winter.decorate()
+	if not winter.on then return end
+	local draw, spans = imgui.GetWindowDrawList(), math.max(1, math.floor((winter.w - RAIL) / 84))
+	local step, wire, n = (winter.w - RAIL - 12) / spans, imgui.GetColorU32(color.wire), 0
+	for i = 0, spans - 1 do
+		local function point(t) return winter.x + RAIL + 6 + (i + t) * step, winter.y + 1 + 24 * t * (1 - t) end
+		for part = 0, 7 do
+			local ax, ay = point(part / 8)
+			local bx, by = point((part + 1) / 8)
+			draw:AddLine(imgui.ImVec2(ax, ay), imgui.ImVec2(bx, by), wire, 1)
+		end
+		for _, t in ipairs({ 1 / 6, 1 / 2, 5 / 6 }) do
+			local x, y = point(t)
+			n = n + 1
+			winter.bulb(x, y + 1, 2.6, n)
+		end
+	end
+
+	local p, round = imgui.ImVec2(winter.x, winter.y), look.style.round
+	for x = 0, winter.w - 1, 4 do
+		local width = math.min(4, winter.w - x)
+		local height = 5.5 + 2.5 * math.sin(x * 0.021 + 1) + 2 * math.sin(x * 0.057)
+		local edge = math.min(x, winter.w - x - width) -- по углам окна сугроб повторяет скругление
+		local cut = edge < round and round - math.sqrt(round ^ 2 - (round - edge) ^ 2) or 0
+		if height > cut then rect(p, x, winter.h - height, width, height - cut, color.drift) end
+	end
+end
+
+-- Сколько осталось до Нового года, а после него поздравление. В другие месяцы - ничего
+function winter.countdown()
+	local now = os.date("*t")
+	if now.month == 1 and now.day <= 14 then return L"ny_happy", tostring(now.year) end
+	if now.month ~= 12 then return end
+	local left = os.time({ year = now.year + 1, month = 1, day = 1, hour = 0 }) - os.time()
+	return L"ny_left", L"ny_time":format(math.floor(left / 86400), math.floor(left / 3600) % 24, math.floor(left / 60) % 60, left % 60)
+end
+
+local TREE = 172
+-- Елка внизу справа, если там хватает места. center - посередине, когда скрипт не выбран
+function winter.tree(center)
+	if not winter.on then return end
+	local pos, p, bottom = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), imgui.GetWindowHeight()
+	if bottom - pos.y < TREE then return end
+	local width = imgui.GetContentRegionAvailWidth()
+	local draw, cx, top = imgui.GetWindowDrawList(), p.x + (center and width / 2 or width - 74), p.y + bottom - TREE - pos.y
+	local function box(x, y, w, h, c) rect({ x = cx, y = top }, x, y, w, h, imgui.ImVec4(c[1], c[2], c[3], 1), 2) end
+
+	box(-8, 146, 16, 18, { 0.42, 0.27, 0.16 })
+	for i, layer in ipairs({ { 80, 148, 66 }, { 44, 104, 50 }, { 14, 62, 34 } }) do
+		local y1, y2, half = unpack(layer)
+		draw:AddTriangleFilled(imgui.ImVec2(cx, top + y1), imgui.ImVec2(cx + half, top + y2), imgui.ImVec2(cx - half, top + y2), winter.tint({ 0.07 + i * 0.02, 0.34 + i * 0.06, 0.20 + i * 0.03 }, 1))
+		for x = -half + 4, half - 4, 9 do draw:AddCircleFilled(imgui.ImVec2(cx + x, top + y2), 3.4, imgui.GetColorU32(color.drift), 10) end
+	end
+	for _, gift in ipairs({ { -66, 24, 1, 2 }, { 40, 20, 4, 1 } }) do
+		local x, size, paper, ribbon = unpack(gift)
+		box(x, 164 - size, size, size, winter.lights[paper])
+		box(x + size / 2 - 2, 164 - size, 4, size, winter.lights[ribbon])
+		box(x, 162 - size / 2, size, 4, winter.lights[ribbon])
+	end
+	for n, ball in ipairs({ { 0, 40 }, { -14, 53 }, { 15, 52 }, { -6, 76 }, { 21, 90 }, { -27, 93 }, { 2, 94 }, { -16, 118 }, { 19, 121 }, { -42, 138 }, { 42, 137 }, { 0, 134 } }) do
+		winter.bulb(cx + ball[1], top + ball[2], 3.2, n)
+	end
+	drawStar(imgui.ImVec2(cx, top + 13), 11 + math.sin(os.clock() * 2), imgui.ImVec4(1, 0.82, 0.30, 1))
+end
+
+-- Плитка с рамкой: снег ложится на ее фон, а надписи остаются сверху
+local function beginPanel(id, size)
+	imgui.BeginChild(id, size, true)
+	winter.snow(0.32)
 end
 
 ---- Страница «Скрипты»
@@ -1607,46 +1731,44 @@ local function findScripts()
 end
 
 local function drawSearch()
-	local pos, width = imgui.GetCursorPos(), imgui.GetContentRegionAvailWidth()
-	imgui.PushItemWidth(width - 40)
+	local pos, width, filled = imgui.GetCursorPos(), imgui.GetContentRegionAvailWidth(), search.v ~= ""
+	imgui.PushItemWidth(filled and width - 40 or width)
 	imgui.InputText("##search", search)
 	imgui.PopItemWidth()
-	imgui.SameLine()
-	if imgui.Button("×##clear", imgui.ImVec2(32, 29)) then search.v = "" end
-	if search.v == "" then
+	if filled then
+		imgui.SameLine()
+		if imgui.Button("×##clear", imgui.ImVec2(32, 29)) then search.v = "" end
+	else
 		local after = imgui.GetCursorPos()
 		textAt(pos.x + 10, pos.y + 5, color.muted, L"search")
 		imgui.SetCursorPos(after)
 	end
 end
-local function drawCategories(searching)
-	local width = (imgui.GetContentRegionAvailWidth() - 16) / 3
-	for i, id in ipairs(categories) do
-		local count = 0
-		for _, item in ipairs(items) do if item.category == id and item.status ~= "deleted" then count = count + 1 end end
-		if i > 1 then imgui.SameLine() end
-		if tab(("%s (%d)##%s"):format(L(id), count, id), category == id and not searching, width) then category, selected, search.v = id, nil, "" end
-	end
-end
 
--- found: что показывать при поиске, иначе показываем выбранную категорию
+-- Скрипты по категориям. found: что показывать при поиске, иначе показываем все
 local function drawScripts(found)
 	local empty = true
-	for i, item in ipairs(items) do
-		local visible = item.category == category
-		if found then visible = found[item] end
-		if visible then
-			empty = false
-			local idle = item.status == "missing" or item.status == "disabled" or item.status == "deleted"
-			local note, noteTint = item.version, nil
-			if item.problem then note, noteTint = L"haserror", color.stopped
-			elseif fresh.found[item.name] and item.status ~= "missing" then note, noteTint = L"hasupdate", color.accent
-			elseif item.isNew then note, noteTint = L"isnew", color.accent end
-			if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), idle and color.muted, note, noteTint, favorites[item.name]) then
-				selected, confirming = item.name, nil
-				if item.isNew then
-					item.isNew, seen.names[item.name] = false, true
-					settings.changed()
+	for _, id in ipairs(categories) do
+		local titled = false
+		for i, item in ipairs(items) do
+			if item.category == id and (not found or found[item]) then
+				if not titled then
+					if not empty then imgui.Spacing() end
+					colored(color.muted, L(id))
+					empty, titled = false, true
+				end
+				local idle = item.status == "missing" or item.status == "disabled" or item.status == "deleted"
+				local note, noteTint = item.version, nil
+				if item.problem then note, noteTint = L"haserror", color.stopped
+				elseif fresh.found[item.name] and item.status ~= "missing" then note, noteTint = L"hasupdate", color.accent
+				elseif item.isNew then note, noteTint = L"isnew", color.accent end
+				local dot = item.status == "running" and color.running or item.status == "stopped" and color.stopped or color.track
+				if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), idle and color.muted, note, noteTint, favorites[item.name], dot) then
+					selected, confirming = item.name, nil
+					if item.isNew then
+						item.isNew, seen.names[item.name] = false, true
+						settings.changed()
+					end
 				end
 			end
 		end
@@ -1685,7 +1807,7 @@ local function askButton(item, id, text, question)
 		if yes or cancel then confirming = nil end
 		return yes
 	end
-	if solidButton(L(text).."##ask", imgui.ImVec2(170, 32), color.danger, color.white) then confirming = item.name end
+	if imgui.Button(L(text).."##ask", imgui.ImVec2(170, 32)) then confirming = item.name end
 end
 
 -- Удаленная копия: вернуть или стереть
@@ -1738,29 +1860,51 @@ local function drawActions(item)
 	else
 		imgui.Spacing()
 		if jobs[item.name] then colored(color.stopped, L(jobs[item.name])) end
+		-- у остановленного скрипта кнопка запуска уже есть выше, вместе с причиной
+		if item.status == "running" and confirming ~= item.name then
+			if solidButton(L"again".."##reload", imgui.ImVec2(170, 32), color.accent, color.onAccent) then startAgain(item) end
+			imgui.SameLine()
+		end
 		if askButton(item, "remove", "remove", "confirm") then startRemoval(item) end
 	end
 end
+
+local boxes = {} -- высота плитки с командами по имени скрипта: фон рисуем раньше текста, поэтому берем ее из прошлого кадра
+local function drawCommands(item)
+	imgui.Spacing()
+	colored(color.muted, L"commands")
+	local pos, p, width = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), imgui.GetContentRegionAvailWidth()
+	if boxes[item.name] then rect(p, 0, 0, width, boxes[item.name], color.panel, look.style.round) end
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 10))
+	for _, command in ipairs(item.commands) do
+		imgui.SetCursorPos(imgui.ImVec2(pos.x + 14, imgui.GetCursorPos().y))
+		colored(color.accent, command[1])
+		imgui.SameLine(140)
+		wrapped(translated(command) or "")
+	end
+	local bottom = imgui.GetCursorPos().y + 3
+	boxes[item.name] = math.max(1, bottom - pos.y)
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, bottom + 8))
+end
+
 local function drawDetails()
 	local item
 	for _, v in ipairs(items) do if v.name == selected then item = v end end
-	if not item then return wrapped(L"choose") end
-
-	local pos, right, busy = imgui.GetCursorPos(), nil, isBusy(item.name)
-	right = pos.x + imgui.GetContentRegionAvailWidth()
-	local line
-	if item.author then
-		drawAvatar(item.author, 60)
-		imgui.PushFont(fonts.header)
-		textAt(pos.x + 72, pos.y + 2, color.text, item.name)
-		imgui.PopFont()
-		textAt(pos.x + 72, pos.y + 34, color.muted, item.author)
-		line = imgui.ImVec2(pos.x, pos.y + 70)
-	else
-		header(item.name)
-		line = imgui.GetCursorPos()
+	if not item then
+		wrapped(L"choose")
+		return winter.tree(true)
 	end
-	-- звездочка избранного в углу
+
+	local pos, busy = imgui.GetCursorPos(), isBusy(item.name)
+	local right = pos.x + imgui.GetContentRegionAvailWidth()
+	drawAvatar(item.author or item.name, 64)
+	imgui.PushFont(fonts.header)
+	textAt(pos.x + 78, pos.y, color.text, item.name)
+	imgui.PopFont()
+	-- состояние, за ним автор
+	textAt(pos.x + 78, pos.y + 36, color[item.status], L(item.status))
+	if item.author then textAt(pos.x + 78 + imgui.CalcTextSize(L(item.status)).x + 12, pos.y + 36, color.muted, item.author) end
+	-- звездочка избранного и выключатель в углу
 	imgui.SetCursorPos(imgui.ImVec2(right - 32, pos.y))
 	local star = imgui.GetCursorScreenPos()
 	if imgui.InvisibleButton("##favorite", imgui.ImVec2(32, 32)) then
@@ -1769,20 +1913,16 @@ local function drawDetails()
 		scannedAt = nil -- порядок в списке обновится в следующем кадре
 	end
 	drawStar(imgui.ImVec2(star.x + 16, star.y + 16), imgui.IsItemHovered() and 12 or 10, favorites[item.name] and color.accent or color.track)
-	-- состояние и выключатель
-	textAt(pos.x, line.y + 2, color[item.status], L(item.status))
 	if item.status ~= "missing" and item.status ~= "deleted" and not busy then
-		imgui.SetCursorPos(imgui.ImVec2(right - 42, line.y))
+		imgui.SetCursorPos(imgui.ImVec2(right - 84, pos.y + 5))
 		if toggle("##power_"..item.name, item.status ~= "disabled") then startSwitch(item) end
 	end
-	imgui.SetCursorPos(imgui.ImVec2(pos.x, line.y + 28))
-	imgui.Separator()
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 80))
 	if not busy then
 		if item.status == "stopped" then drawProblem(item) end
 		if fresh.found[item.name] and item.status ~= "missing" and item.status ~= "deleted" then drawUpdateScript(item) end
 	end
 
-	colored(color.muted, L"purpose")
 	wrapped(translated(item.about) or L"unknown")
 	if item.note then
 		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
@@ -1795,19 +1935,9 @@ local function drawDetails()
 	else
 		drawActions(item)
 	end
-
-	if #item.commands > 0 then
-		imgui.Spacing()
-		colored(color.muted, L"commands")
-		for _, command in ipairs(item.commands) do
-			colored(color.accent, command[1])
-			imgui.SameLine(110)
-			wrapped(translated(command) or "")
-		end
-	end
+	if #item.commands > 0 then drawCommands(item) end
 
 	imgui.Spacing()
-	imgui.Separator()
 	for _, line in ipairs({ { "version", item.version }, { "file", item.file } }) do
 		if line[2] ~= "" then
 			colored(color.muted, L(line[1])..":")
@@ -1815,19 +1945,21 @@ local function drawDetails()
 			imgui.TextUnformatted(line[2])
 		end
 	end
+	winter.tree()
 end
 
+-- Слева список на своей колонке, справа выбранный скрипт прямо на фоне окна
 local function drawList()
-	drawSearch()
-	local found = findScripts()
-	drawCategories(found)
-	local count = #outdated()
-	if count > 0 and solidButton(L"updateall":format(count).."##updateall", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32), color.accent, color.onAccent) then updateAll() end
-	imgui.BeginChild("##scripts", imgui.ImVec2(250, 0), true)
-		drawScripts(found)
+	imgui.SetCursorPos(imgui.ImVec2(RAIL + 10, TITLE + 16))
+	imgui.BeginChild("##scripts", imgui.ImVec2(LIST - 20, -14), false)
+		drawSearch()
+		local count = #outdated()
+		if count > 0 and solidButton(L"updateall":format(count).."##updateall", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32), color.accent, color.onAccent) then updateAll() end
+		imgui.Spacing()
+		drawScripts(findScripts())
 	imgui.EndChild()
-	imgui.SameLine()
-	imgui.BeginChild("##details", imgui.ImVec2(0, 0), true)
+	imgui.SetCursorPos(imgui.ImVec2(RAIL + LIST + 22, TITLE + 22))
+	imgui.BeginChild("##details", imgui.ImVec2(-20, -14), false)
 		drawDetails()
 	imgui.EndChild()
 end
@@ -1927,11 +2059,11 @@ local function drawSubmit()
 	if tab(L"facescript".."##tab_script", not face.open, width) then face.open = false end
 	imgui.SameLine()
 	if tab(L"face".."##tab_face", face.open, width) then face.open = true end
-	imgui.BeginChild("##files", imgui.ImVec2(240, 0), true)
+	beginPanel("##files", imgui.ImVec2(240, 0))
 		if face.open then drawFaceFiles() else drawFiles() end
 	imgui.EndChild()
 	imgui.SameLine()
-	imgui.BeginChild("##form", imgui.ImVec2(0, 0), true)
+	beginPanel("##form", imgui.ImVec2(0, 0))
 		if face.open then drawFaceForm() else drawForm() end
 	imgui.EndChild()
 end
@@ -1957,7 +2089,7 @@ local function sendIdea()
 end
 
 local function drawIdea()
-	imgui.BeginChild("##ideabox", imgui.ImVec2(0, 0), true)
+	beginPanel("##ideabox", imgui.ImVec2(0, 0))
 		wrapped(L"ideahint")
 		imgui.Spacing()
 		if not submitUrl then
@@ -1978,6 +2110,7 @@ local function drawIdea()
 				sendIdea()
 			end
 		end
+		winter.tree()
 	imgui.EndChild()
 end
 
@@ -2024,11 +2157,11 @@ local function drawRule()
 end
 
 local function drawChat()
-	imgui.BeginChild("##rules", imgui.ImVec2(250, 0), true)
+	beginPanel("##rules", imgui.ImVec2(250, 0))
 		drawRules()
 	imgui.EndChild()
 	imgui.SameLine()
-	imgui.BeginChild("##rule", imgui.ImVec2(0, 0), true)
+	beginPanel("##rule", imgui.ImVec2(0, 0))
 		drawRule()
 	imgui.EndChild()
 end
@@ -2040,8 +2173,9 @@ local function drawStyleList()
 		for i, style in ipairs(list) do
 			local p, id = imgui.GetCursorScreenPos(), "##style"..li.."_"..i
 			local width = imgui.GetContentRegionAvailWidth()
-			if row(id, style.name, look.style == style, width) and look.style ~= style then
+			if row(id, styleName(style), look.style == style, width) and look.style ~= style then
 				selectStyle(style)
+				look.picked = true
 				settings.changed()
 			end
 			for n, key in ipairs({ "bg", "panel", "accent" }) do
@@ -2058,7 +2192,7 @@ local function drawStyleList()
 		local n, copy = 1, {}
 		while findStyle(L"mystyle".." "..n) do n = n + 1 end
 		for key, value in pairs(look.style) do copy[key] = value end
-		copy.name = L"mystyle".." "..n
+		copy.name, copy.label, look.picked = L"mystyle".." "..n, nil, true
 		customStyles[#customStyles + 1] = copy
 		selectStyle(copy)
 		settings.changed()
@@ -2068,7 +2202,11 @@ end
 local function drawStyleEditor()
 	local index, style = nil, look.style
 	for i, s in ipairs(customStyles) do if s == style then index = i end end
-	header(style.name)
+	header(styleName(style))
+	option(L"winter", L"winter_about", function(right, y)
+		imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+		if toggle("##winter", winter.on) then look.snow = not winter.on settings.changed() end
+	end)
 	colored(color.muted, L"clear")
 	imgui.PushItemWidth(260)
 	if imgui.SliderFloat("##clear", look.clear, 0, 80, "%.0f%%") then
@@ -2116,6 +2254,7 @@ local function drawStyleEditor()
 		if look.confirm then
 			table.remove(customStyles, index)
 			selectStyle(builtinStyles[1])
+			look.picked = true
 			settings.changed()
 		else
 			look.confirm = true
@@ -2124,11 +2263,11 @@ local function drawStyleEditor()
 end
 
 local function drawLook()
-	imgui.BeginChild("##styles", imgui.ImVec2(270, 0), true)
+	beginPanel("##styles", imgui.ImVec2(270, 0))
 		drawStyleList()
 	imgui.EndChild()
 	imgui.SameLine()
-	imgui.BeginChild("##style", imgui.ImVec2(0, 0), true)
+	beginPanel("##style", imgui.ImVec2(0, 0))
 		drawStyleEditor()
 	imgui.EndChild()
 end
@@ -2170,6 +2309,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.2",
+		ru = { "Новый вид меню: полоса со значками, список по категориям, карточка скрипта", "Кнопка перезапуска у работающих скриптов", "Новогоднее оформление: снег, гирлянда, елка и отсчет до Нового года", "Стиль «Новый год», анимации можно выключить: «Настройки», вкладка «Оформление»", "Флаги в переключателе языка" },
+		uk = { "Новий вигляд меню: смуга зі значками, список за категоріями, картка скрипта", "Кнопка перезапуску для скриптів, що працюють", "Новорічне оформлення: сніг, гірлянда, ялинка та відлік до Нового року", "Стиль «Новий рік», анімації можна вимкнути: «Налаштування», вкладка «Оформлення»", "Прапори в перемикачі мови" },
+		en = { "New menu design: a bar with icons, a list by category, a script card", "Restart button for running scripts", "New Year look: snow, lights, a tree and a countdown to New Year", "The \"New Year\" style, animations can be turned off: \"Settings\", \"Appearance\" tab", "Flags in the language switch" } },
 	{ "2.1",
 		ru = { "Аватар автора в карточке скрипта, свой можно отправить из меню", "Обновление установленных скриптов: по одному или все сразу", "Скрипт можно выключить без удаления", "Удаленный скрипт можно восстановить", "Избранные скрипты вверху списка, новые отмечены", "Видно, почему скрипт остановился, и его можно перезапустить", "Прозрачность окна: «Настройки», вкладка «Оформление»" },
 		uk = { "Аватар автора в картці скрипта, свій можна надіслати з меню", "Оновлення встановлених скриптів: по одному або всі разом", "Скрипт можна вимкнути без видалення", "Видалений скрипт можна відновити", "Обрані скрипти вгорі списку, нові позначені", "Видно, чому скрипт зупинився, і його можна перезапустити", "Прозорість вікна: «Налаштування», вкладка «Оформлення»" },
@@ -2218,7 +2361,7 @@ local function drawUpdate()
 end
 
 local function drawAbout()
-	imgui.BeginChild("##about", imgui.ImVec2(250, 0), true)
+	beginPanel("##about", imgui.ImVec2(250, 0))
 		local corner = imgui.GetCursorPos()
 		logo(imgui.GetCursorScreenPos(), (imgui.GetContentRegionAvailWidth() - 96) / 2, 0, 96)
 		imgui.SetCursorPos(imgui.ImVec2(corner.x, corner.y + 106))
@@ -2234,7 +2377,7 @@ local function drawAbout()
 		wrapped(L"credits")
 	imgui.EndChild()
 	imgui.SameLine()
-	imgui.BeginChild("##changes", imgui.ImVec2(0, 0), true)
+	beginPanel("##changes", imgui.ImVec2(0, 0))
 		header(L"changes")
 		for _, release in ipairs(changelog) do
 			colored(color.accent, release[1])
@@ -2253,20 +2396,30 @@ local pages = {
 	{ id = "about", text = "aboutpage", draw = drawAbout },
 }
 
-local TITLE = 36
+-- Полоса у верхнего края окна, скругленная вместе с ним: left и right - какие углы круглые.
+-- Полоски не перекрываются: иначе у прозрачного фона видны стыки
+local function topBar(p, x, width, height, tint, left, right)
+	local round = look.style.round
+	for y = 0, round - 1 do
+		local inset = round - math.sqrt(round ^ 2 - (round - y - 0.5) ^ 2)
+		rect(p, x + (left and inset or 0), y, width - (left and inset or 0) - (right and inset or 0), 1, tint)
+	end
+	rect(p, x, round, width, height - round, tint)
+end
 
 -- Заголовок рисуем сами: стандартный из ImGui не похож на Windows. Окно двигается за любое пустое место
 local function drawTitle()
 	imgui.SetCursorPos(imgui.ImVec2(0, 0))
 	local p, width, round = imgui.GetCursorScreenPos(), imgui.GetWindowWidth(), look.style.round
-	-- сверху углы круглые, снизу прямые. Полосы не перекрываются: иначе у прозрачного заголовка видны стыки
-	for y = 0, round - 1 do
-		local inset = round - math.sqrt(round ^ 2 - (round - y - 0.5) ^ 2)
-		rect(p, inset, y, width - inset * 2, 1, color.title)
+	topBar(p, RAIL, width - RAIL, TITLE, color.title, false, true)
+	local name = L"title".." "..thisScript().version
+	textAt(RAIL + 14, 8, color.onTitle, name)
+	local left, value = winter.countdown()
+	if winter.on and left then
+		local text = left.." "..value
+		local x = width - 108 - imgui.CalcTextSize(text).x
+		if x > RAIL + 40 + imgui.CalcTextSize(name).x then textAt(x, 8, color.onTitle, text) end
 	end
-	rect(p, 0, round, width, TITLE - round, color.title)
-	logo(p, 7, 5, 26)
-	textAt(38, 8, color.onTitle, L"title".." "..thisScript().version)
 
 	local function button(id, x, tint)
 		imgui.SetCursorPos(imgui.ImVec2(x, 0))
@@ -2294,6 +2447,69 @@ local function drawTitle()
 	if close then window.v = false end
 end
 
+-- Значки разделов. x и y - центр, back - цвет того, на чем нарисован значок
+local icons = {}
+function icons.list(p, tint)
+	for _, c in ipairs({ { -10, -10 }, { 2, -10 }, { -10, 2 }, { 2, 2 } }) do rect(p, c[1], c[2], 8, 8, tint, 2) end
+end
+function icons.submit(p, tint)
+	local draw = imgui.GetWindowDrawList()
+	draw:AddTriangleFilled(imgui.ImVec2(p.x, p.y - 11), imgui.ImVec2(p.x + 7, p.y - 3), imgui.ImVec2(p.x - 7, p.y - 3), imgui.GetColorU32(tint))
+	rect(p, -1.5, -4, 3, 9, tint)
+	for _, side in ipairs({ { -10, 3, 2, 7 }, { 8, 3, 2, 7 }, { -10, 8, 20, 2 } }) do rect(p, side[1], side[2], side[3], side[4], tint) end
+end
+function icons.idea(p, tint, back)
+	local draw = imgui.GetWindowDrawList()
+	rect(p, -11, -9, 22, 15, tint, 4)
+	draw:AddTriangleFilled(imgui.ImVec2(p.x - 6, p.y + 5), imgui.ImVec2(p.x + 2, p.y + 5), imgui.ImVec2(p.x - 6, p.y + 11), imgui.GetColorU32(tint))
+	for x = -5, 5, 5 do draw:AddCircleFilled(imgui.ImVec2(p.x + x, p.y - 1.5), 1.6, imgui.GetColorU32(back), 8) end
+end
+function icons.settings(p, tint, back)
+	local draw = imgui.GetWindowDrawList()
+	for i, knob in ipairs({ 4, -5, 2 }) do
+		local y = (i - 2) * 7.5
+		rect(p, -10, y - 1, 20, 2, tint)
+		draw:AddCircleFilled(imgui.ImVec2(p.x + knob, p.y + y), 4.2, imgui.GetColorU32(back), 14)
+		draw:AddCircleFilled(imgui.ImVec2(p.x + knob, p.y + y), 3, imgui.GetColorU32(tint), 12)
+	end
+end
+function icons.about(p, tint, back)
+	local draw = imgui.GetWindowDrawList()
+	draw:AddCircleFilled(imgui.ImVec2(p.x, p.y), 10.5, imgui.GetColorU32(tint), 24)
+	draw:AddCircleFilled(imgui.ImVec2(p.x, p.y - 4.5), 1.6, imgui.GetColorU32(back), 8)
+	rect(p, -1.2, -1.5, 2.4, 7, back)
+end
+
+-- Узкая полоса слева: разделы и язык. Подложка переезжает к выбранному разделу
+local rail = { y = nil, at = 0 }
+local function drawRail()
+	local corner, size, now = imgui.GetWindowPos(), 42, os.clock()
+	local x = (RAIL - size) / 2
+	logo(corner, (RAIL - 34) / 2, 9, 34)
+	local target = 0
+	for i, v in ipairs(pages) do if page == v.id then target = 58 + (i - 1) * 50 end end
+	rail.y = rail.y and rail.y + (target - rail.y) * math.min(1, (now - rail.at) * 16) or target
+	rail.at = now
+	rect(corner, x, rail.y, size, size, color.accent, math.min(12, look.style.round * 1.2))
+	local marks = { list = #outdated() > 0, about = update.version ~= nil and update.state == "available" }
+	for i, v in ipairs(pages) do
+		local y = 58 + (i - 1) * 50
+		imgui.SetCursorPos(imgui.ImVec2(x, y))
+		local clicked = imgui.InvisibleButton("##nav_"..v.id, imgui.ImVec2(size, size))
+		local hovered, active = imgui.IsItemHovered(), page == v.id
+		if hovered and not active then rect(corner, x, y, size, size, color.hover, math.min(12, look.style.round * 1.2)) end
+		if hovered then imgui.SetTooltip(L(v.text)..(marks.about and v.id == "about" and " "..update.version or "")) end
+		icons[v.id]({ x = corner.x + RAIL / 2, y = corner.y + y + size / 2 }, active and color.onAccent or hovered and color.text or color.muted, active and color.accent or hovered and color.hover or color.rail)
+		-- точка: у раздела есть обновления
+		if marks[v.id] then imgui.GetWindowDrawList():AddCircleFilled(imgui.ImVec2(corner.x + x + size - 5, corner.y + y + 5), 5, imgui.GetColorU32(color.danger), 16) end
+		if clicked then
+			if v.id == "submit" then openSubmit() else page = v.id end
+		end
+	end
+	imgui.SetCursorPos(imgui.ImVec2((RAIL - 38) / 2, math.max(58 + #pages * 50 + 6, imgui.GetWindowHeight() - 104)))
+	languageSlider(38)
+end
+
 function imgui.OnDrawFrame()
 	if not window.v then return end
 	if not scannedAt or os.clock() - scannedAt > 1 then scan() end
@@ -2317,35 +2533,44 @@ function imgui.OnDrawFrame()
 	-- после ### стоит постоянное имя: при смене языка окно остается на месте
 	imgui.Begin(L"title".."###scriptlist18", window, flags.NoTitleBar + flags.NoCollapse + flags.NoScrollbar + flags.NoScrollWithMouse)
 		style.WindowPadding = imgui.ImVec2(12, 12)
+		local corner, width, height, round = imgui.GetWindowPos(), imgui.GetWindowWidth(), imgui.GetWindowHeight(), look.style.round
+		-- фон: полоса разделов и колонка списка, внизу слева угол круглый
+		topBar(corner, 0, RAIL, height - round, color.rail, true, false)
+		for y = 0, round - 1 do
+			local inset = round - math.sqrt(round ^ 2 - (y + 0.5) ^ 2)
+			rect(corner, inset, height - round + y, RAIL - inset, 1, color.rail)
+		end
+		rect(corner, RAIL - 1, TITLE, 1, height - TITLE, color.border)
+		if page == "list" then
+			rect(corner, RAIL, TITLE, LIST, height - TITLE, color.panel)
+			rect(corner, RAIL + LIST, TITLE, 1, height - TITLE, color.border)
+		end
+
+		winter.on = look.snow
+		if winter.on == nil then winter.on = winter.season() end
+		winter.x, winter.y, winter.w, winter.h = corner.x, corner.y + TITLE, width, height - TITLE
+		winter.snow(0.45)
 		drawTitle()
-		local bottom = -12
+		winter.decorate()
+		drawRail()
 
+		-- стек цветов внутри окна обязан вернуться к исходному до EndChild, иначе ImGui закрывает игру
 		imgui.PushStyleColor(imgui.Col.ChildWindowBg, color.none)
-		imgui.SetCursorPos(imgui.ImVec2(10, TITLE + 12))
-		imgui.BeginChild("##nav", imgui.ImVec2(196, bottom - 40), false)
-			local updates = #outdated()
-			for _, v in ipairs(pages) do
-				if row("##nav_"..v.id, L(v.text), page == v.id, 190, nil, v.id == "about" and update.version or v.id == "list" and updates > 0 and tostring(updates)) then
-					if v.id == "submit" then openSubmit() else page = v.id end
-				end
-			end
-		imgui.EndChild()
-		imgui.SetCursorPos(imgui.ImVec2(10, imgui.GetWindowHeight() - 44))
-		languageSlider(190)
-
-		imgui.SetCursorPos(imgui.ImVec2(218, TITLE + 12))
-		imgui.BeginChild("##content", imgui.ImVec2(-12, bottom), false)
-			-- стек цветов внутри окна обязан вернуться к исходному до EndChild, иначе ImGui закрывает игру
-			imgui.PushStyleColor(imgui.Col.ChildWindowBg, color.panel)
-			for _, v in ipairs(pages) do
-				if page == v.id then
+		for _, v in ipairs(pages) do
+			if page == v.id and v.id == "list" then
+				v.draw()
+				break
+			elseif page == v.id then
+				imgui.SetCursorPos(imgui.ImVec2(RAIL + 18, TITLE + 16))
+				imgui.BeginChild("##content", imgui.ImVec2(-18, -16), false)
+					imgui.PushStyleColor(imgui.Col.ChildWindowBg, color.panel)
 					header(L(v.text))
 					v.draw()
-					break
-				end
+					imgui.PopStyleColor()
+				imgui.EndChild()
+				break
 			end
-			imgui.PopStyleColor()
-		imgui.EndChild()
+		end
 		imgui.PopStyleColor()
 	imgui.End()
 end
