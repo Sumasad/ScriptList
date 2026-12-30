@@ -27,5 +27,3 @@
 ## Папка libs
 
 Копии библиотек, без которых Script List не работает: Moon ImGui 1.1.5 (автор FYP, https://www.blast.hk/threads/19292/) и стандартные библиотеки MoonLoader (BlastHack Team). Файлы нельзя менять, скрипт проверяет их хеш.
-
-TruckHUD и TaxiHUD (автор Serhiy_Rubin, Rubin Mods) скачиваются из репозиториев автора.
