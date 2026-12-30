@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.2")
+script_version("2.2.1")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -2309,6 +2309,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.2.1",
+		ru = { "Окно меню больше нельзя вытащить за край экрана" },
+		uk = { "Вікно меню більше не можна витягнути за край екрана" },
+		en = { "The menu window can no longer be dragged off the screen" } },
 	{ "2.2",
 		ru = { "Новый вид меню: полоса со значками, список по категориям, карточка скрипта", "Кнопка перезапуска у работающих скриптов", "Новогоднее оформление: снег, гирлянда, елка и отсчет до Нового года", "Стиль «Новый год», анимации можно выключить: «Настройки», вкладка «Оформление»", "Флаги в переключателе языка" },
 		uk = { "Новий вигляд меню: смуга зі значками, список за категоріями, картка скрипта", "Кнопка перезапуску для скриптів, що працюють", "Новорічне оформлення: сніг, гірлянда, ялинка та відлік до Нового року", "Стиль «Новий рік», анімації можна вимкнути: «Налаштування», вкладка «Оформлення»", "Прапори в перемикачі мови" },
@@ -2510,8 +2514,29 @@ local function drawRail()
 	languageSlider(38)
 end
 
+-- Окно двигаем сами: ImGui дал бы вытащить его за край экрана. frame.last - где окно было в прошлом кадре,
+-- frame.grab - за какую точку окна его держат мышкой
+local function keepOnScreen(w, h)
+	local last = frame.last
+	if not last then return end
+	local x, y, width, height = last.x, last.y, math.min(last.w, w), math.min(last.h, h)
+	if frame.grab and imgui.IsMouseDown(0) then
+		local mouse = imgui.GetMousePos()
+		if mouse.x > -10000 then x, y = mouse.x - frame.grab.x, mouse.y - frame.grab.y end
+	else
+		frame.grab = nil
+	end
+	x = math.floor(math.max(0, math.min(x, w - width)))
+	y = math.floor(math.max(0, math.min(y, h - height)))
+	if x ~= last.x or y ~= last.y then imgui.SetNextWindowPos(imgui.ImVec2(x, y), imgui.Cond.Always, imgui.ImVec2(0, 0)) end
+	if width ~= last.w or height ~= last.h then imgui.SetNextWindowSize(imgui.ImVec2(width, height), imgui.Cond.Always) end
+end
+
 function imgui.OnDrawFrame()
-	if not window.v then return end
+	if not window.v then
+		frame.grab = nil
+		return
+	end
 	if not scannedAt or os.clock() - scannedAt > 1 then scan() end
 	if look.changed then
 		look.changed = false
@@ -2522,18 +2547,20 @@ function imgui.OnDrawFrame()
 	if frame.next then
 		imgui.SetNextWindowPos(imgui.ImVec2(frame.next[1], frame.next[2]), imgui.Cond.Always, imgui.ImVec2(0, 0))
 		imgui.SetNextWindowSize(imgui.ImVec2(frame.next[3], frame.next[4]), imgui.Cond.Always)
-		frame.next = nil
+		frame.next, frame.grab = nil, nil
 	else
 		imgui.SetNextWindowSize(imgui.ImVec2(math.min(940, w), math.min(600, h)), imgui.Cond.FirstUseEver)
 		imgui.SetNextWindowPos(imgui.ImVec2(w / 2, h / 2), imgui.Cond.FirstUseEver, imgui.ImVec2(0.5, 0.5))
+		keepOnScreen(w, h)
 	end
 
 	local style, flags = imgui.GetStyle(), imgui.WindowFlags
 	style.WindowPadding = imgui.ImVec2(0, 0) -- только у главного окна, чтобы заголовок доходил до краев
 	-- после ### стоит постоянное имя: при смене языка окно остается на месте
-	imgui.Begin(L"title".."###scriptlist18", window, flags.NoTitleBar + flags.NoCollapse + flags.NoScrollbar + flags.NoScrollWithMouse)
+	imgui.Begin(L"title".."###scriptlist18", window, flags.NoTitleBar + flags.NoMove + flags.NoCollapse + flags.NoScrollbar + flags.NoScrollWithMouse)
 		style.WindowPadding = imgui.ImVec2(12, 12)
 		local corner, width, height, round = imgui.GetWindowPos(), imgui.GetWindowWidth(), imgui.GetWindowHeight(), look.style.round
+		frame.last = { x = corner.x, y = corner.y, w = width, h = height }
 		-- фон: полоса разделов и колонка списка, внизу слева угол круглый
 		topBar(corner, 0, RAIL, height - round, color.rail, true, false)
 		for y = 0, round - 1 do
@@ -2572,6 +2599,11 @@ function imgui.OnDrawFrame()
 			end
 		end
 		imgui.PopStyleColor()
+		-- окно берут за любое пустое место, но не за кнопку, ползунок или край
+		if imgui.IsMouseClicked(0) and imgui.IsRootWindowOrAnyChildHovered() and not imgui.IsAnyItemHovered() and not imgui.IsAnyItemActive() then
+			local mouse = imgui.GetMousePos()
+			frame.grab = { x = mouse.x - corner.x, y = mouse.y - corner.y }
+		end
 	imgui.End()
 end
 
