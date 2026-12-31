@@ -1,6 +1,6 @@
 script_name('CorrectionWords')
 script_authors('TWIX EMPIRES')
-script_version('2.8.2')
+script_version('2.8.3')
 
 require 'lib.moonloader'
 local hasEvents, sampev = pcall(require, "lib.samp.events")
@@ -164,6 +164,15 @@ end
 local old_message = nil     -- текст до исправления
 local correct_message = nil -- исправленные слова, ждут нажатия
 local correct_command = nil
+local correct_until = 0     -- после этого времени исправление забываем
+local sent_count = 0        -- номер последнего отправленного сообщения
+local KEEP_TIME = 15        -- сколько секунд помнить исправление
+
+-- Исправление относится только к последнему сообщению. Иначе клавиша отправит его позже, например в старое /sms
+local function forget_correction()
+  sent_count = sent_count + 1
+  correct_message = nil
+end
 local own_messages = {}     -- что скрипт отправил сам, второй раз не проверяем
 
 local function msg(text)
@@ -304,8 +313,9 @@ local function handle_message(prefix, command, text)
     end)
     return true
   elseif mode == 2 or mode == 3 then
+    local number = sent_count
     check(text, function(errors)
-      if not errors or #errors == 0 then return end
+      if not errors or #errors == 0 or number ~= sent_count then return end -- пока ждали ответа, ушло другое сообщение
       local list, used = {}, {}
       for _, e in ipairs(errors) do
         if not used[e.fix] then
@@ -313,20 +323,25 @@ local function handle_message(prefix, command, text)
           list[#list + 1] = e.fix
         end
       end
-      correct_message, correct_command = table.concat(list, ', '), prefix
-      msg('Найдены ошибки: {20B802}' .. correct_message .. '{FFFFFF}. Нажмите - "' .. key_name('key_send') .. '" для ' .. (mode == 2 and 'вывода' or 'копирования'))
+      correct_message, correct_command, correct_until = table.concat(list, ', '), prefix, os.clock() + KEEP_TIME
+      local place = prefix == '' and 'в чат' or 'в ' .. trim(prefix)
+      msg('Найдены ошибки: {20B802}' .. correct_message .. '{FFFFFF}. Нажмите - "' .. key_name('key_send') .. '" для ' .. (mode == 2 and 'вывода ' .. place or 'копирования'))
     end)
   end
 end
 
 function sampev.onSendChat(message)
-  if is_own(message) or settings.main.mode == 0 then return end
+  if is_own(message) then return end
+  forget_correction()
+  if settings.main.mode == 0 then return end
   local text = trim(message)
   if text ~= '' and handle_message('', nil, text) then return false end
 end
 
 function sampev.onSendCommand(line)
-  if is_own(line) or settings.main.mode == 0 then return end
+  if is_own(line) then return end
+  forget_correction()
+  if settings.main.mode == 0 then return end
   local command, text = line:match('^/(%a+)%s+(.-)%s*$')
   if not command or text == '' then return end
   command = command:lower()
@@ -338,6 +353,22 @@ function sampev.onSendCommand(line)
     prefix, text = prefix .. id, rest
   end
   if handle_message(prefix, command, text) then return false end
+end
+
+local function use_correction() -- нажата клавиша вывода или копирования
+  if not correct_message then return end
+  if os.clock() > correct_until then
+    correct_message = nil
+    return
+  end
+  if settings.main.mode == 2 then
+    if sampIsChatInputActive() or sampIsDialogActive() then return msg('Сначала закройте чат или окно, потом нажмите ещё раз') end
+    send(correct_command .. 'Кхе.. ' .. correct_message .. '.')
+  elseif settings.main.mode == 3 then
+    setClipboardText(correct_message)
+    msg('Исправленные слова скопированы')
+  end
+  correct_message = nil
 end
 
 local last_input = '' -- строка чата в прошлом кадре: лаунчер по CTRL + X вырезает текст
@@ -1093,14 +1124,6 @@ function main()
       end
     end
     last_input = sampIsChatInputActive() and sampGetChatInputText() or ''
-    if correct_message and action == 'key_send' then
-      if settings.main.mode == 2 then
-        send(correct_command .. 'Кхе.. ' .. correct_message .. '.')
-      elseif settings.main.mode == 3 then
-        setClipboardText(correct_message)
-        msg('Исправленные слова скопированы')
-      end
-      correct_message = nil
-    end
+    if action == 'key_send' then use_correction() end
   end
 end
