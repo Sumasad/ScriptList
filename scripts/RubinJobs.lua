@@ -1,5 +1,5 @@
 script_name("Rubin Jobs")
-script_version("1.2")
+script_version("1.3")
 script_authors("TWIX EMPIRES", "Serhiy_Rubin")
 script_description("Помощники для работ Samp-Rp в одном скрипте. Меню: /jobs")
 
@@ -6734,6 +6734,10 @@ settings.load()
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "1.3",
+		ru = { "Пока открыто меню, клавиши больше не срабатывают в игре, лаунчере и других скриптах" },
+		uk = { "Поки відкрите меню, клавіші більше не спрацьовують у грі, лаунчері та інших скриптах" },
+		en = { "While the menu is open, keys no longer act in the game, the launcher and other scripts" } },
 	{ "1.2",
 		ru = { "Курсор больше не остается на экране, если скрипт обновился или перезапустился при открытом меню" },
 		uk = { "Курсор більше не залишається на екрані, якщо скрипт оновився або перезапустився при відкритому меню" },
@@ -7307,8 +7311,18 @@ local function sandbox(job, run)
 	local env = setmetatable({}, { __index = _G })
 	env._G = env
 	env.panel, env.mover = Panel.new(job.id), mover
-	env.isKeyJustPressed = function(key) return isKeyJustPressed(key) and not (key == 1 and (dialog.open or Panel.covers(getCursorPos()))) end
-	-- окна скрипта вместо диалогов SAMP
+	-- игрок набирает текст: клавиатура не для скриптов. Мышь - коды до 6
+	local function typing(key)
+		if type(key) ~= "number" or key < 8 then return false end
+		if sampIsDialogActive() then
+			local kind = sampGetCurrentDialogType()
+			return kind == 1 or kind == 3
+		end
+		return dialog.open ~= nil and dialog.open.input and true or false
+	end
+	env.isKeyDown = function(key) return isKeyDown(key) and not typing(key) end
+	env.wasKeyPressed = function(key) return wasKeyPressed(key) and not typing(key) end
+	env.isKeyJustPressed = function(key) return isKeyJustPressed(key) and not typing(key) and not (key == 1 and (dialog.open or Panel.covers(getCursorPos()))) end	-- окна скрипта вместо диалогов SAMP
 	env.sampShowDialog = function(...) return dialog.show(run, ...) end
 	env.sampIsDialogActive = function() return dialog.open ~= nil or sampIsDialogActive() end
 	env.sampHasDialogRespond = function(id) return dialog.respond(run, id) end
@@ -8337,6 +8351,65 @@ function onWindowMessage(message, key)
 	end
 end
 
+-- Чат SAMP открывается раньше, чем клавиша доходит до скриптов: лаунчер читает ее первым. Поэтому, пока открыто окно,
+-- закрываем саму функцию открытия чата (CInput::Open, только SA-MP 0.3.7 R1), а потом возвращаем ее первый байт
+do
+	local memory = require "memory"
+	local place, saved
+	function holdChat(open)
+		if place == nil then
+			local base = getModuleHandle("samp.dll") or 0
+			if base == 0 then return end
+			local header = base + memory.getint32(base + 0x3C, true)
+			place = memory.getuint32(header + 0x28, true) == 0x31DF13 and base + 0x657E0
+		end
+		if not place then return end
+		local now = memory.getuint8(place, true)
+		if open then
+			-- 0x83 - обычное начало функции, 0xE9 - перехват лаунчера. 0xC3 значит, что чат уже придержал другой наш скрипт
+			if now == 0x83 or now == 0xE9 then
+				saved = now
+				memory.setuint8(place, 0xC3, true)
+			end
+		elseif saved then
+			if now == 0xC3 then memory.setuint8(place, saved, true) end
+			saved = nil
+		end
+	end
+	addEventHandler("onScriptTerminate", function(s) if s == thisScript() then holdChat(false) end end)
+end
+-- Пока открыто окно, клавиши не доходят до игры, лаунчера и других скриптов, даже если поле ввода потеряло фокус.
+-- isOpen() - открыто ли окно, isFree(key) - клавиши, которые нужны самому скрипту
+function guardKeys(isOpen, isFree)
+	local caught = {} -- нажатия, которые мы забрали: их отпускание тоже никому не нужно
+	addEventHandler("onWindowMessage", function(message, key)
+		if message == 0x008 then caught = {} end -- окно игры потеряло фокус
+		if message < 0x100 or message > 0x109 then return end
+		if message == 0x101 or message == 0x105 then
+			if caught[key] then
+				caught[key] = nil
+				consumeWindowMessage(true, true)
+			end
+			return -- клавишу зажали еще до открытия окна: игра должна узнать, что ее отпустили
+		end
+		if not isOpen() or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() then return end
+		if message == 0x100 or message == 0x104 then
+			-- Esc, Shift, Ctrl, Alt, Win, снимок экрана F8, Alt + Tab и Alt + F4 работают как обычно
+			if key == 0x1B or key >= 0x10 and key <= 0x12 or key == 0x5B or key == 0x5C or key == 0x77 or message == 0x104 and (key == 0x09 or key == 0x73) then return end
+			if isFree and isFree(key) then return end
+			imgui.SwitchContext()
+			if imgui.GetIO().WantCaptureKeyboard then return end -- поле ввода активно, клавишу заберет сама библиотека окон
+			caught[key] = true
+		else
+			imgui.SwitchContext()
+			if imgui.GetIO().WantCaptureKeyboard then return end
+		end
+		consumeWindowMessage(true, true)
+	end)
+end
+-- в окне «нажмите любую клавишу» поля ввода нет, там клавиши нужны
+if addEventHandler then guardKeys(function() return window.v or dialog.open ~= nil and dialog.open.input end) end
+
 -- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
 local freed = { count = 0 }
 function freeCursor(open)
@@ -8374,6 +8447,7 @@ function main()
 			settings.save()
 		end
 		freeCursor(window.v or dialog.open ~= nil)
+		holdChat(window.v or dialog.open ~= nil)
 		who.step()
 		outbox.step()
 		local busy = window.v or dialog.open ~= nil or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive()

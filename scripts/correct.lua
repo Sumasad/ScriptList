@@ -1,6 +1,6 @@
 script_name('CorrectionWords')
 script_authors('TWIX EMPIRES')
-script_version('2.8.1')
+script_version('2.8.2')
 
 require 'lib.moonloader'
 local hasEvents, sampev = pcall(require, "lib.samp.events")
@@ -944,6 +944,64 @@ function onWindowMessage(message, wparam)
   end
 end
 
+-- Чат SAMP открывается раньше, чем клавиша доходит до скриптов: лаунчер читает ее первым. Поэтому, пока открыто окно,
+-- закрываем саму функцию открытия чата (CInput::Open, только SA-MP 0.3.7 R1), а потом возвращаем ее первый байт
+do
+	local memory = require "memory"
+	local place, saved
+	function holdChat(open)
+		if place == nil then
+			local base = getModuleHandle("samp.dll") or 0
+			if base == 0 then return end
+			local header = base + memory.getint32(base + 0x3C, true)
+			place = memory.getuint32(header + 0x28, true) == 0x31DF13 and base + 0x657E0
+		end
+		if not place then return end
+		local now = memory.getuint8(place, true)
+		if open then
+			-- 0x83 - обычное начало функции, 0xE9 - перехват лаунчера. 0xC3 значит, что чат уже придержал другой наш скрипт
+			if now == 0x83 or now == 0xE9 then
+				saved = now
+				memory.setuint8(place, 0xC3, true)
+			end
+		elseif saved then
+			if now == 0xC3 then memory.setuint8(place, saved, true) end
+			saved = nil
+		end
+	end
+	addEventHandler("onScriptTerminate", function(s) if s == thisScript() then holdChat(false) end end)
+end
+-- Пока открыто окно, клавиши не доходят до игры, лаунчера и других скриптов, даже если поле ввода потеряло фокус.
+-- isOpen() - открыто ли окно, isFree(key) - клавиши, которые нужны самому скрипту
+function guardKeys(isOpen, isFree)
+	local caught = {} -- нажатия, которые мы забрали: их отпускание тоже никому не нужно
+	addEventHandler("onWindowMessage", function(message, key)
+		if message == 0x008 then caught = {} end -- окно игры потеряло фокус
+		if message < 0x100 or message > 0x109 then return end
+		if message == 0x101 or message == 0x105 then
+			if caught[key] then
+				caught[key] = nil
+				consumeWindowMessage(true, true)
+			end
+			return -- клавишу зажали еще до открытия окна: игра должна узнать, что ее отпустили
+		end
+		if not isOpen() or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() then return end
+		if message == 0x100 or message == 0x104 then
+			-- Esc, Shift, Ctrl, Alt, Win, снимок экрана F8, Alt + Tab и Alt + F4 работают как обычно
+			if key == 0x1B or key >= 0x10 and key <= 0x12 or key == 0x5B or key == 0x5C or key == 0x77 or message == 0x104 and (key == 0x09 or key == 0x73) then return end
+			if isFree and isFree(key) then return end
+			imgui.SwitchContext()
+			if imgui.GetIO().WantCaptureKeyboard then return end -- поле ввода активно, клавишу заберет сама библиотека окон
+			caught[key] = true
+		else
+			imgui.SwitchContext()
+			if imgui.GetIO().WantCaptureKeyboard then return end
+		end
+		consumeWindowMessage(true, true)
+	end)
+end
+if hasImgui then guardKeys(function() return window.v and not capture end) end
+
 local function settings_command(text)
   text = trim(text or '')
   if text == '' and hasImgui then
@@ -1017,6 +1075,7 @@ function main()
     wait(0)
     imgui.Process = window.v
     freeCursor(window.v)
+    holdChat(window.v)
     if save_at and os.clock() >= save_at then
       save_at = nil
       save()
