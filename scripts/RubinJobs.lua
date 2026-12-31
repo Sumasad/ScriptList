@@ -1,5 +1,5 @@
 script_name("Rubin Jobs")
-script_version("1.0")
+script_version("1.1")
 script_authors("TWIX EMPIRES", "Serhiy_Rubin")
 script_description("Помощники для работ Samp-Rp в одном скрипте. Меню: /jobs")
 
@@ -880,7 +880,10 @@ function main()
 			Key1='VK_RBUTTON',
 			Key2='VK_MENU',
 			X=x1,
-			Y=y1
+			Y=y1,
+			Auto=0,
+			AutoLoad=0,
+			AutoYes=1
 		},
 	}, iniName)
 	home = { X = x1, Y = y1 }
@@ -897,10 +900,32 @@ function main()
 				points = k
 			end
 		end
+		if os.clock() - (lookedAt or -1) > 1 then
+			lookedAt = os.clock()
+			look()
+		end
+		points = nearSign() or points
+		if finfoCheck == 2 and os.clock() - (finfoAt or 0) > 4 then finfoCheck = 0 end -- ферма не ответила
+		-- подсказка есть, а место незнакомое: скорее всего, это еще один склад
+		if points == "" and hint.active() then points = "Urojai" end
+		if points == "" then gavePos = nil end
+		if trade then
+			local passed = os.clock() - trade.at
+			-- об остальных сделках сервер может ничего не написать: отказа нет, значит, прошла
+			if not trade.done and trade.action ~= "2" and passed > 2 then settle(trade.amount) end
+			-- урожай носят грузчики, и сервер отвечает, только когда они закончат
+			if passed > (trade.action == "2" and not trade.done and 900 or 6) then trade = nil end
+		end
+		-- приехали на ферму: сами узнаем, сколько там урожая, окно /finfo при этом не появится
+		if points ~= lastPoint then
+			if points:find("Farm") and finfoCheck == 0 and isCharInModel(PLAYER_PED, 440) then finfoCheck = 1 end
+			lastPoint = points
+		end
+		autoGive()
 		if finfoCheck == 1 then
 			if points:find('Farm') then
 				if math.ceil(os.clock() * 1000 - antiflood) > 999 then
-					finfoCheck = 2
+					finfoCheck, finfoAt = 2, os.clock()
 					sampSendChat('/finfo')
 				end
 			else
@@ -941,28 +966,31 @@ function main()
 			if panel:switch("hud", "TABLE", "Табличка цен", render) then
 				render = not render
 			end
-			if panel:row("load", "DOWNLOAD", "Загрузить") and points ~= '' then
-				if points:find('Farm') then
-					local warecorn = urojai
-					local corn = ( (1500 - warecorn) < tonumber(ini[points].product) and (1500 - warecorn) or tonumber(ini[points].product) )
-					sampSendChat('/cornmenu 2 '..corn)
+			-- Показываем только то, что можно сделать здесь. Берем, сколько влезет, сдаем все, что есть
+			if points:find("Farm") then
+				panel:section("DOWNLOAD", "Загрузить")
+				if panel:row("harvest", "LEAF", "Урожай") then
+					local free, stock = urojai < 1500 and 1500 - urojai or 1500, tonumber(ini[points].product) or 0
+					order("/cornmenu 2 "..(stock > 0 and math.min(free, stock) or free))
 					finfoCheck = 1
 				end
-				if points:find('Zerno') then
-					sampSendChat('/cornmenu 0 '..(1500 - zerno))
-				end
-			end
-			if panel:row("unload", "UPLOAD", "Разгрузить") and points ~= '' then
-				if points:find('Farm') then
-					sampSendChat('/cornmenu 1 '..(zerno > (10000 - ini[points].corn) and (10000 - ini[points].corn) or zerno))
+				if panel:row("illegal", "BOLT", "Нелегал") then
+					order("/cornmenu 3 "..(narko < 1500 and 1500 - narko or 1500))
 					finfoCheck = 1
 				end
-				if points:find('Narko') then
-					sampSendChat('/cornmenu 4 '..narko)
+				panel:section("UPLOAD", "Разгрузить")
+				if panel:row("seeds", "UPLOAD", "Зерно") then
+					local free = 10000 - (tonumber(ini[points].corn) or 0)
+					order("/cornmenu 1 "..math.min(zerno > 0 and zerno or 1500, free > 0 and free or 1500))
+					finfoCheck = 1
 				end
-				if points:find('Urojai') then
-					sampSendChat('/cornmenu 4 '..urojai)
-				end
+				panel:section("COG", "Остальное")
+			elseif points == "Zerno" then
+				if panel:row("load", "DOWNLOAD", "Загрузить зерно") then order("/cornmenu 0 "..(zerno < 1500 and 1500 - zerno or 1500)) end
+			elseif points == "Urojai" then
+				if panel:row("unload", "UPLOAD", "Сдать урожай") then order("/cornmenu 4 "..(urojai > 0 and urojai or 1500)) end
+			elseif points == "Narko" then
+				if panel:row("unload", "UPLOAD", "Сдать нелегал") then order("/cornmenu 4 "..(narko > 0 and narko or 1500)) end
 			end
 			if panel:row("info", "INFO", "Информация о ферме") then
 				sampSendChat('/finfo')
@@ -979,6 +1007,7 @@ function main()
 			panel:section("TRUCK", "В фургоне")
 			panel:note("Зерно: {ffffff}"..zerno.."{969ca8} / 1500")
 			panel:note("Урожай: {ffffff}"..urojai.."{969ca8} / 1500")
+			panel:note("Нелегал: {ffffff}"..narko.."{969ca8} / 1500")
 			panel:section("MARKER", "Место")
 			local places = { Narko = "Наркопритон", Zerno = "Загрузка зерна", Urojai = "Разгрузка урожая" }
 			panel:note(places[points] or points:find("Farm") and "Ферма №"..points:match("%d") or "Рядом нет склада")
@@ -996,7 +1025,157 @@ function main()
 	end
 end
 
+-- Груз считаем по команде /cornmenu <действие> <сколько> и ответу сервера. Если придет чек с точным числом, верим ему.
+-- trade - последняя сделка; before - сколько было до нее
+function deal(action, amount)
+	local kind = ({ ["0"] = "zerno", ["1"] = "zerno", ["2"] = "urojai", ["3"] = "narko", ["4"] = points == "Narko" and "narko" or "urojai" })[action]
+	if not kind then return end
+	trade = { kind = kind, action = action, amount = (action == "1" or action == "4") and -amount or amount, at = os.clock(), from = points,
+		before = kind == "zerno" and zerno or kind == "narko" and narko or urojai }
+end
+
+function note(command)
+	local action, amount = command:match("^/cornmenu (%d) (%d+)")
+	if action then deal(action, tonumber(amount)) end
+end
+
+function order(command)
+	note(command)
+	sampSendChat(command)
+end
+
+-- Нажали "Да" в окне загрузки: груз в фургоне. Перед этим окном сервер пишет, сколько было до загрузки
+function finishLoading()
+	local kind = question.goods:find("зерн", 1, true) and "zerno" or question.goods:find("урож", 1, true) and "urojai" or nil
+	local amount, cost = question.amount, question.cost
+	if kind and amount then
+		trade = { kind = kind, action = "0", amount = amount, at = os.clock(), from = points, before = kind == "zerno" and zerno or urojai }
+		settle(amount)
+		if kind == "zerno" and cost and amount > 0 then
+			ini.price.zerno = math.floor((cost + question.off) / amount + 0.5)
+			inicfg.save(ini, iniName)
+		end
+	end
+	question, loadingAt = nil, nil
+end
+
+function settle(amount)
+	local value = math.max(0, math.min(1500, trade.before + amount))
+	if trade.kind == "zerno" then zerno = value elseif trade.kind == "narko" then narko = value else urojai = value end
+	trade.done, trade.at = true, os.clock()
+end
+
+-- Склады на сервере переезжают, поэтому место узнаем еще и по надписям вокруг: { надпись, место, сколько метров, что еще в ней есть }
+local SIGNS = {
+	{ "Хранилище порта", "Zerno", 60 }, { "Загрузка зерна", "Zerno", 30 },
+	{ "Склад ", "Urojai", 60, "Еда" }, { "Разгрузка урожая", "Urojai", 30 }, { "Разгрузка наркотиков", "Narko", 30 },
+}
+for _, sign in ipairs(SIGNS) do sign[1], sign[4] = Utf8ToAnsi(sign[1]), sign[4] and Utf8ToAnsi(sign[4]) end
+signs = {}
+
+function look()
+	signs = {}
+	for id = 0, 2047 do
+		if sampIs3dTextDefined(id) then
+			local text, _, x, y, z, _, _, player, vehicle = sampGet3dTextInfoById(id)
+			local attached = player and player >= 0 and player < 1004 or vehicle and vehicle > 0 and vehicle <= 2000
+			if text and x and not attached then
+				for _, sign in ipairs(SIGNS) do
+					if text:find(sign[1], 1, true) and (not sign[4] or text:find(sign[4], 1, true)) then
+						signs[#signs + 1] = { place = sign[2], x = x, y = y, z = z, reach = sign[3] }
+					end
+				end
+			end
+		end
+	end
+end
+
+-- Подсказка "USE LMB TO OPEN LOAD MENU": сервер показывает ее там, где можно грузить и сдавать
+hint = { at = -100, draws = {} }
+local function hinted(text) return text ~= nil and text:upper():find("LOAD MENU", 1, true) ~= nil end
+
+function hint.active() return next(hint.draws) ~= nil or os.clock() - hint.at < 3 end
+
+function sampev.onDisplayGameText(style, time, text)
+	if hinted(text) then hint.at = os.clock() end
+end
+
+function sampev.onShowTextDraw(id, data)
+	hint.draws[id] = nil
+	if hinted(data.text) then hint.draws[id] = true end
+end
+
+function sampev.onTextDrawSetString(id, text)
+	hint.draws[id] = nil
+	if hinted(text) then hint.draws[id] = true end
+end
+
+function sampev.onTextDrawHide(id) hint.draws[id] = nil end
+
+-- Что сдать в этом месте: действие /cornmenu и количество, или nil
+function toGive()
+	if points:find("Farm") then
+		local free = 10000 - (tonumber(ini[points].corn) or 0)
+		if zerno > 0 and free > 0 then return 1, math.min(zerno, free) end
+	elseif points == "Urojai" and urojai > 0 then return 4, urojai
+	elseif points == "Narko" and narko > 0 then return 4, narko end
+end
+
+-- Что загрузить в этом месте. Груз не смешиваем: пока в фургоне есть другой, ничего не берем
+function toTake()
+	if narko > 0 then return end
+	if points == "Zerno" and urojai == 0 and zerno < 1500 then return 0, 1500 - zerno end
+	if points:find("Farm") and zerno == 0 and urojai < 1500 then
+		local stock = tonumber(ini[points].product) or 0
+		if stock > 0 then return 2, math.min(1500 - urojai, stock) end
+	end
+end
+
+-- Автосдача и автозагрузка: фургон подъехал и остановился. После отказа ждем, пока он сдвинется хотя бы на 3 метра
+function autoGive()
+	if not isCharInModel(PLAYER_PED, 440) then satAt = nil else satAt = satAt or os.clock() end
+	-- идет загрузка: ничего не покупаем и не сдаем, пока она не закончится или пока не уедем
+	if loadingAt and (os.clock() - loadingAt > 900 or points ~= loadingFrom and points ~= "") then loadingAt = nil end
+	if loadingAt then return end
+	-- уехали в другое место: ответа грузчиков больше не ждем
+	if trade and trade.from ~= points and points ~= "" then trade = nil end
+	if ini.Settings.Auto ~= 1 and ini.Settings.AutoLoad ~= 1 or trade or sampIsDialogActive() or not isCharInModel(PLAYER_PED, 440) then return end
+	-- только что сели: сервер еще не считает нас водителем и может спросить о конце загрузки
+	if os.clock() - satAt < 2.5 then return end
+	local action, amount
+	if ini.Settings.Auto == 1 then action, amount = toGive() end
+	if not action and ini.Settings.AutoLoad == 1 then action, amount = toTake() end
+	if not action or finfoCheck ~= 0 or os.clock() - (gaveAt or -100) < 4 or os.clock() * 1000 - antiflood < 1200 then return end
+	local car = storeCarCharIsInNoSave(PLAYER_PED)
+	if getDriverOfCar(car) ~= PLAYER_PED or getCarSpeed(car) > 1 then return end
+	local x, y, z = getCharCoordinates(playerPed)
+	if gavePos and gavePos.place == points and gavePos.action == action and getDistanceBetweenCoords3d(x, y, z, gavePos.x, gavePos.y, gavePos.z) < 3 then return end
+	gaveAt, gavePos = os.clock(), { x = x, y = y, z = z, place = points, action = action }
+	order("/cornmenu "..action.." "..amount)
+	if action == 1 or action == 2 then finfoCheck = 1 end
+end
+function nearSign()
+	local best, place = 100, nil
+	local px, py, pz = getCharCoordinates(playerPed)
+	for _, sign in ipairs(signs) do
+		local distance = getDistanceBetweenCoords3d(px, py, pz, sign.x, sign.y, sign.z)
+		if distance <= sign.reach and distance <= best then best, place = distance, sign.place end
+	end
+	return place
+end
+
 function sampev.onServerMessage(color, message)
+	-- сели в фургон, и сервер сказал, сколько в нем груза: чек прибавим к этому числу
+	local goods, count = message:match("^%s*(%S+): (%d+) / 1500")
+	local kind = ({ ["Зерно"] = "zerno", ["Урожай"] = "urojai", ["Наркотики"] = "narko" })[goods or ""]
+	if kind and trade and trade.kind == kind then trade.before = tonumber(count) end
+	if message:find("Машина на месте", 1, true) then loadingAt, loadingFrom = os.clock(), points end
+	if trade and not trade.done then
+		-- отказы сервер пишет серым цветом
+		local r, g, b = math.floor(color / 0x1000000) % 256, math.floor(color / 0x10000) % 256, math.floor(color / 0x100) % 256
+		if r == g and g == b and r < 0xD0 and os.clock() - trade.at < 4 then trade = nil
+		elseif trade.action == "2" and message:find("Вы можете продать урожай") then settle(trade.amount) end
+	end
 	if message:find(' Зерно: (%d+) / 1500') then
 		zerno = tonumber(message:match(' Зерно: (%d+) / 1500'))
 	end
@@ -1035,32 +1214,66 @@ function sampev.onShowDialog(dialogId, style, title, button1, button2, text)
 			end
 		end
 	end
-	if text:find('{FFFFFF}Зерна куплено: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт.*{FFFFFF}Скидка: {0289CC}%d+ вирт') then
-		zerno = zerno + tonumber(text:match('{FFFFFF}Зерна куплено: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт.*{FFFFFF}Скидка: {0289CC}%d+ вирт'))
-		print(zerno)
+	if text:find("[0] Покупка зерна", 1, true) then menuId, choice = dialogId, nil end
+	-- сели в фургон: "Загружено: 1500 зерна ... Вы желаете завершить загрузку зерна?" Остальные окна не трогаем
+	local plain = text:gsub("{%x+}", "")
+	question = nil
+	if style == 0 and plain:find("завершить загрузку", 1, true) then
+		local amount, goods = plain:match("Загружено: (%d+) (%S+)")
+		question = { id = dialogId, amount = tonumber(amount), goods = goods or "", cost = tonumber(plain:match("стоимость: (%d+)")), off = tonumber(plain:match("Скидка: (%d+)")) or 0 }
+		if ini.Settings.AutoYes == 1 and button1:gsub("{%x+}", ""):match("^%s*(.-)%s*$") == "Да" then
+			finishLoading()
+			sampSendDialogResponse(dialogId, 1, 0, "")
+			return false
+		end
 	end
-	if text:find('{FFFFFF}Зерна продано: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт.*{FFFFFF}Добавлено к ЗП: {0289CC}%d+ вирт') then
-		zerno = zerno - tonumber(text:match('{FFFFFF}Зерна продано: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт.*{FFFFFF}Добавлено к ЗП: {0289CC}%d+ вирт'))
-		print(zerno)
+	if trade and (text:find("уплено: {%x+}%d") or text:find("родано: {%x+}%d")) then
+		settle(0) -- ниже к прежнему грузу прибавится число из чека
+		trade = nil
 	end
-	if text:find('{FFFFFF}Урожая куплено: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт') then
-		urojai = urojai + tonumber(text:match('{FFFFFF}Урожая куплено: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт'))
-		print(urojai)
-	end
-	if text:find('Урожая продано: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт') then
-		urojai = urojai - tonumber(text:match('Урожая продано: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт'))
-		print(urojai)
-	end
-	if text:find('{FFFFFF}Наркотиков куплено: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт') then
-		narko = narko + tonumber(text:match('{FFFFFF}Наркотиков куплено: {0289CC}(%d+).*{FFFFFF}Цена: {0289CC}%d+ вирт'))
-	end
-	if text:find('Наркотиков продано: {0289CC}(%d+)') then
-		narko = narko - tonumber(text:match('Наркотиков продано: {0289CC}(%d+)'))
+	-- чеки: "Урожая куплено: {цвет}1500", ниже "Цена: {цвет}82500 вирт" за все
+	local function number(words) return tonumber(text:match(words..": {%x+}(%d+)")) end
+	local function limit(amount) return math.max(0, math.min(1500, amount)) end
+	local bought, sold = number("Зерна куплено"), number("Зерна продано")
+	if bought or sold then zerno = limit(zerno + (bought or 0) - (sold or 0)) end
+	local price = number("Цена")
+	if bought and bought > 0 and price then ini.price.zerno = math.floor((price + (number("Скидка") or 0)) / bought + 0.5) end
+	bought, sold = number("Урожая куплено"), number("Урожая продано")
+	if bought or sold then urojai = limit(urojai + (bought or 0) - (sold or 0)) end
+	if sold and sold > 0 and price then ini.price.urojai = math.floor((price - (number("Бонус") or 0)) / sold + 0.5) end
+	bought, sold = number("Наркотиков куплено") or number("родукции куплено"), number("Наркотиков продано") or number("родукции продано")
+	if bought or sold then narko = limit(narko + (bought or 0) - (sold or 0)) end
+	-- сам чек закрываем, а то, что в нем написано, выводим одной строкой в чат
+	local plain = text:gsub("{%x+}", "")
+	if plain:find("куплено: %d") or plain:find("продано: %d") then
+		inicfg.save(ini, iniName)
+		if ini.Settings.AutoYes == 1 and style == 0 and not button2:find("%S") then
+			local line = plain:gsub("^%s+", ""):gsub("%s+$", ""):gsub("%s*\n%s*", ", ")
+			sampAddChatMessage("{667dff}[Зерновоз]{FFFFFF} "..line, 0xFFFFFFFF)
+			sampSendDialogResponse(dialogId, 1, 0, "")
+			return false
+		end
 	end
 end
-
 function sampev.onSendChat(message) antiflood = os.clock() * 1000 end
-function sampev.onSendCommand(cmd) antiflood = os.clock() * 1000 end
+function sampev.onSendCommand(cmd)
+	antiflood = os.clock() * 1000
+	note(cmd)
+end
+
+-- То же самое, но через окно сервера: /cornmenu, пункт списка, затем число
+function sampev.onSendDialogResponse(id, button, item, input)
+	if question and id == question.id then
+		if button == 1 then finishLoading() else question = nil end
+	end
+	if id == menuId then
+		menuId, choice = nil, button == 1 and tostring(item) or nil
+	elseif choice then
+		local amount = button == 1 and tonumber(input)
+		if amount then deal(choice, amount) end
+		choice = nil
+	end
+end
 
 function CheckCoord()
 	for k,v in pairs(coord) do
@@ -1085,6 +1298,35 @@ function menu.get()
 					click = function(button, list, input , outs)
 						if button ~= 1 then return end
 						render = not render
+						showMenu = true
+					end
+				},
+				{
+					title = 'Сдавать груз автоматически\t'..(ini.Settings.Auto == 1 and "ON" or "OFF"),
+					click = function(button, list, input , outs)
+						if button ~= 1 then return end
+						ini.Settings.Auto = ini.Settings.Auto == 1 and 0 or 1
+						gavePos = nil
+						inicfg.save(ini, iniName)
+						showMenu = true
+					end
+				},
+				{
+					title = 'Загружать автоматически\t'..(ini.Settings.AutoLoad == 1 and "ON" or "OFF"),
+					click = function(button, list, input , outs)
+						if button ~= 1 then return end
+						ini.Settings.AutoLoad = ini.Settings.AutoLoad == 1 and 0 or 1
+						gavePos = nil
+						inicfg.save(ini, iniName)
+						showMenu = true
+					end
+				},
+				{
+					title = 'Закрывать окна сервера самому\t'..(ini.Settings.AutoYes == 1 and "ON" or "OFF"),
+					click = function(button, list, input , outs)
+						if button ~= 1 then return end
+						ini.Settings.AutoYes = ini.Settings.AutoYes == 1 and 0 or 1
+						inicfg.save(ini, iniName)
 						showMenu = true
 					end
 				},
@@ -6361,10 +6603,9 @@ local texts = {
 		clients = "Список клиентов", contract = "Контракт с заправкой", calls = "Список вызовов", menu = "Настройки",
 		refill = "Заправить", ["repair"] = "Починить", both = "Заправить и починить", empty = "Рядом никого нет",
 		original = "Отдельный скрипт Mechanic тоже запущен, надписи будут двоиться. Выключите его.",
-		size = "Размер", font = "Шрифт", bold = "Жирный", outline = "Обводка", shadow = "Тень",
-		color1 = "Цвет надписей", color2 = "Цвет под курсором", language = "Язык", hud = "Надписи на экране", reset = "Вернуть как было",
+		language = "Язык", hud = "Надписи на экране",
 		aboutscript = "Помощники для работ Samp-Rp, собранные в одном скрипте. Включайте только те, которые нужны.",
-		thanks = "Основа", credit = "Mechanic, ELC-Helper, ProdHUD, CornHUD, TaxiHUD, TruckHUD: Serhiy_Rubin (Rubin Mods)", made = "Сборка", version = "Версия",
+		thanks = "Основа", credit = "Mechanic, ELC-Helper, ProdHUD, CornHUD, TaxiHUD, TruckHUD: Serhiy_Rubin (Rubin Mods)", made = "Сборка", version = "Версия", changes = "Что изменилось",
 	},
 	uk = {
 		loaded = "Завантажено, версія %s. Меню: /%s",
@@ -6402,10 +6643,9 @@ local texts = {
 		clients = "Список клієнтів", contract = "Контракт із заправкою", calls = "Список викликів", menu = "Налаштування",
 		refill = "Заправити", ["repair"] = "Полагодити", both = "Заправити й полагодити", empty = "Поруч нікого немає",
 		original = "Окремий скрипт Mechanic теж запущено, написи будуть двоїтися. Вимкніть його.",
-		size = "Розмір", font = "Шрифт", bold = "Жирний", outline = "Обведення", shadow = "Тінь",
-		color1 = "Колір написів", color2 = "Колір під курсором", language = "Мова", hud = "Написи на екрані", reset = "Повернути як було",
+		language = "Мова", hud = "Написи на екрані",
 		aboutscript = "Помічники для робіт Samp-Rp, зібрані в одному скрипті. Вмикайте лише ті, які потрібні.",
-		thanks = "Основа", credit = "Mechanic, ELC-Helper, ProdHUD, CornHUD, TaxiHUD, TruckHUD: Serhiy_Rubin (Rubin Mods)", made = "Збірка", version = "Версія",
+		thanks = "Основа", credit = "Mechanic, ELC-Helper, ProdHUD, CornHUD, TaxiHUD, TruckHUD: Serhiy_Rubin (Rubin Mods)", made = "Збірка", version = "Версія", changes = "Що змінилося",
 	},
 	en = {
 		loaded = "Loaded, version %s. Menu: /%s",
@@ -6443,10 +6683,9 @@ local texts = {
 		clients = "Clients", contract = "Gas station contract", calls = "Calls", menu = "Settings",
 		refill = "Refill", ["repair"] = "Repair", both = "Refill and repair", empty = "Nobody is near",
 		original = "The separate Mechanic script is running too, labels will be doubled. Turn it off.",
-		size = "Size", font = "Font", bold = "Bold", outline = "Outline", shadow = "Shadow",
-		color1 = "Label colour", color2 = "Colour under the cursor", language = "Language", hud = "Labels on the screen", reset = "Reset",
+		language = "Language", hud = "Labels on the screen",
 		aboutscript = "Helpers for Samp-Rp jobs in one script. Turn on only those you need.",
-		thanks = "Based on", credit = "Mechanic, ELC-Helper, ProdHUD, CornHUD, TaxiHUD, TruckHUD by Serhiy_Rubin (Rubin Mods)", made = "Put together by", version = "Version",
+		thanks = "Based on", credit = "Mechanic, ELC-Helper, ProdHUD, CornHUD, TaxiHUD, TruckHUD by Serhiy_Rubin (Rubin Mods)", made = "Put together by", version = "Version", changes = "What changed",
 	},
 }
 
@@ -6455,8 +6694,6 @@ local texts = {
 
 local defaults = {
 	lang = "ru",
-	font = "Segoe UI", size = 11, bold = true, outline = true, shadow = true,
-	color1 = 0xFFFFFF, color2 = 0xE89F00,
 	auto = true, boards = true, places = "", mechanic = true, mechanic_skin = true,
 	elc = true, prod = true, corn = true, taxi = true, truck = true,
 }
@@ -6478,8 +6715,6 @@ function settings.load()
 	end
 	f:close()
 	if not texts[cfg.lang] then cfg.lang = defaults.lang end
-	cfg.size = math.max(6, math.min(24, math.floor(cfg.size)))
-	for _, key in ipairs({ "color1", "color2" }) do cfg[key] = math.floor(cfg[key]) % 0x1000000 end
 end
 
 function settings.save()
@@ -6496,6 +6731,48 @@ function settings.save()
 end
 
 settings.load()
+
+-- Новую версию дописывать сверху
+local changelog = {
+	{ "1.1",
+		ru = {
+			"Зерновоз: меню само видит, где вы: порт, ферма или склад урожая, и показывает только нужные кнопки",
+			"Зерновоз: учтены новые места на сервере, порт ЛС и склад ЛС",
+			"Зерновоз: груз в фургоне считается правильно, раньше оставался 0",
+			"Зерновоз: автосдача зерна на ферме и урожая на складе, включается в настройках",
+			"Зерновоз: автозагрузка зерна в порту и урожая на ферме, включается в настройках",
+			"Зерновоз: окна загрузки и чеки закрываются сами, итог пишется строкой в чат",
+			"Зерновоз: цены в табличке берутся из чеков",
+			"Механик: надписи у машин стали карточками в стиле меню",
+			"Страница «О скрипте» показывает, что изменилось",
+		},
+		uk = {
+			"Зерновоз: меню саме бачить, де ви: порт, ферма чи склад урожаю, і показує лише потрібні кнопки",
+			"Зерновоз: враховано нові місця на сервері, порт ЛС і склад ЛС",
+			"Зерновоз: вантаж у фургоні рахується правильно, раніше залишався 0",
+			"Зерновоз: автоздача зерна на фермі та врожаю на складі, вмикається в налаштуваннях",
+			"Зерновоз: автозавантаження зерна в порту та врожаю на фермі, вмикається в налаштуваннях",
+			"Зерновоз: вікна завантаження й чеки закриваються самі, підсумок пишеться рядком у чат",
+			"Зерновоз: ціни в табличці беруться з чеків",
+			"Механік: написи біля машин стали картками в стилі меню",
+			"Сторінка «Про скрипт» показує, що змінилося",
+		},
+		en = {
+			"Grain: the menu sees where you are (port, farm or harvest warehouse) and shows only the buttons you need",
+			"Grain: new places on the server are supported, the LS port and the LS warehouse",
+			"Grain: the cargo in the van is counted correctly, it used to stay at 0",
+			"Grain: automatic unloading of seeds at farms and harvest at the warehouse, turned on in the settings",
+			"Grain: automatic loading of seeds in the port and harvest at farms, turned on in the settings",
+			"Grain: loading windows and receipts close by themselves, the result is written to the chat",
+			"Grain: prices in the table are taken from receipts",
+			"Mechanic: labels at cars are now cards in the style of the menu",
+			"The \"About\" page shows what changed",
+		} },
+	{ "1.0",
+		ru = { "Помощники для шести работ в одном скрипте: механик, электрик, развозчик продуктов, зерновоз, таксист, дальнобойщик", "Нужный помощник включается сам по вашей работе", "Меню и окна в одном стиле, три языка" },
+		uk = { "Помічники для шести робіт в одному скрипті: механік, електрик, розвізник продуктів, зерновоз, таксист, далекобійник", "Потрібний помічник вмикається сам за вашою роботою", "Меню та вікна в одному стилі, три мови" },
+		en = { "Helpers for six jobs in one script: mechanic, electrician, food delivery, grain, taxi, trucker", "The right helper turns on by itself for your job", "Menus and windows in one style, three languages" } },
+}
 
 local function L(key) return texts[cfg.lang][key] end
 
@@ -6607,7 +6884,7 @@ local Panel = { all = {} }
 local dialog_open -- открыто ли наше окно, задается ниже
 Panel.__index = Panel
 
--- side: "right" - у правого края, иначе по центру
+-- side: "right" - у правого края, "world" - карточки возле машин и людей, иначе по центру
 function Panel.new(id, side)
 	-- at - места окон меню, заданные игроком: { [номер] = { x, y } }. Хранятся в настройке places
 	local at = {}
@@ -6705,8 +6982,10 @@ function Panel:open()
 	self.mx, self.my = getCursorPos()
 	-- если окна лежат друг на друге, мышь достается верхнему
 	self.top = nil
+	-- карточки лежат под обычными окнами, и руками их не двигают
+	if self.side == "world" and Panel.covers(self.mx, self.my, self) then return end
 	for _, r in ipairs(self.boxes) do if inside(r, self.mx, self.my) then self.top = r[5] end end
-	for _, r in ipairs(self.boxes) do
+	for _, r in ipairs(self.side ~= "world" and self.boxes or {}) do
 		local x, y = mover.step(self.id..r[5], r[1], r[2], r[3], r[4], 34, self.top == r[5])
 		if x then
 			-- остальные окна остаются там, где стояли, иначе они сдвинутся вслед за изменившимся меню
@@ -6716,7 +6995,11 @@ function Panel:open()
 	end
 end
 
-function Panel:box(icon, title) self.building[#self.building + 1] = { icon = icon, title = title, rows = {} } end
+-- Карточке нужны еще key - по нему узнаем нажатие на заголовок, и точка экрана x, y, под которой она стоит
+function Panel:box(icon, title, key, x, y)
+	self.building[#self.building + 1] = { icon = icon, title = title, key = key, x = x, y = y, rows = {} }
+	return key ~= nil and self:pressed(key)
+end
 
 local function add(self, row)
 	local rows = self.building[#self.building].rows
@@ -6762,9 +7045,9 @@ function Panel.anyVisible()
 end
 
 -- Закрывает ли меню эту точку: надписи под ним нажиматься не должны
-function Panel.covers(x, y)
+function Panel.covers(x, y, except)
 	for _, panel in pairs(Panel.all) do
-		if panel:visible() then for _, r in ipairs(panel.boxes) do if inside(r, x, y) then return true end end end
+		if panel ~= except and panel:visible() then for _, r in ipairs(panel.boxes) do if inside(r, x, y) then return true end end end
 	end
 	return false
 end
@@ -7204,37 +7487,7 @@ end
 ----------------------------------------- Надписи на экране ----------------------------------------
 -- Общие для всех работ. Рисовать можно только из main, каждый кадр заново
 
-local hud = { font = nil, cursor = false, clicked = false }
-
-function hud.refresh() -- после изменения настроек
-	if hud.font then renderReleaseFont(hud.font) end
-	hud.font = nil
-end
-
-function hud.begin()
-	hud.clicked = false
-	if not hud.font then
-		local flags = (cfg.bold and 1 or 0) + (cfg.outline and 4 or 0) + (cfg.shadow and 8 or 0)
-		hud.font = renderCreateFont(u8:decode(cfg.font), cfg.size, flags)
-	end
-	hud.line = renderGetFontDrawHeight(hud.font) * 1.1
-end
-
-function hud.width(text) return renderGetFontDrawTextLength(hud.font, u8:decode(text)) end
-
-function hud.text(text, x, y, tint) renderFontDrawText(hud.font, u8:decode(text), x, y, 0xFF000000 + (tint or cfg.color1)) end
-
--- Надпись, на которую можно нажать. Одно нажатие достается только одной надписи
-function hud.button(text, x, y)
-	local mx, my = getCursorPos()
-	local over = mx >= x and mx <= x + hud.width(text) and my >= y and my < y + hud.line and not Panel.covers(mx, my)
-	hud.text(text, x, y, over and cfg.color2 or cfg.color1)
-	if over and not hud.clicked and isKeyJustPressed(1) then
-		hud.clicked = true
-		return true
-	end
-	return false
-end
+local hud = { cursor = false }
 
 function hud.showCursor(show)
 	if show then sampSetCursorMode(3) elseif hud.cursor then sampSetCursorMode(0) end
@@ -7454,6 +7707,17 @@ function Panel:center()
 	hud.moveCursor(self.side == "right" and w - 140 or w / 2, h / 2)
 end
 
+-- Карточку ставим под точкой, посередине. Если место занято другой карточкой, опускаем ниже нее
+local function placeCard(box, boxes, w, h)
+	local x, y = math.max(4, math.min(box.x - box.w / 2, w - box.w - 4)), math.max(4, box.y)
+	for _ = 1, #boxes do
+		for _, r in ipairs(boxes) do
+			if x < r[1] + r[3] and r[1] < x + box.w and y < r[2] + r[4] and r[2] < y + box.h then y = r[2] + r[4] + 4 end
+		end
+	end
+	return math.floor(x), math.floor(math.min(y, h - box.h - 4))
+end
+
 local function drawPanel(panel, w, h)
 	-- размеры: длинный список делим на столбцы, чтобы он поместился на экране
 	local perColumn = math.max(4, math.floor((h - 100) / ROW))
@@ -7476,14 +7740,18 @@ local function drawPanel(panel, w, h)
 		x = nextX
 		nextX = x + box.w + 8
 		if at then x, top = math.max(0, math.min(at[1], w - box.w)), math.max(0, math.min(at[2], h - box.h)) end
+		if box.x then x, top = placeCard(box, boxes, w, h) end
 		rect(origin, x, top, box.w, box.h, color.board, 8)
 		rect(origin, x, top, box.w, 34, color.title, 8)
 		rect(origin, x, top + 8, box.w, 26, color.title)
-		rect(origin, x + box.w / 2 - 16, top + 3, 32, 2, panel:over({ x, top, box.w, 34, n }) and color.accent or color.muted, 1)
+		local held = panel:over({ x, top, box.w, 34, n })
+		if box.key then rects[box.key] = { x, top, box.w, 34, n }
+		else rect(origin, x + box.w / 2 - 16, top + 3, 32, 2, held and color.accent or color.muted, 1) end
 		boxes[#boxes + 1] = { x, top, box.w, box.h, n }
 		local icon, left = glyph(box.icon), x + PAD + 5
-		if icon then textAt(left, top + 9, color.white, icon) end
-		textAt(left + (icon and ICON or 0), top + 8, color.white, box.title)
+		local tint = box.key and held and color.accent or color.white
+		if icon then textAt(left, top + 9, tint, icon) end
+		textAt(left + (icon and ICON or 0), top + 8, tint, box.title)
 
 		for k, row in ipairs(box.rows) do
 			local rx = x + PAD + math.floor((k - 1) / perColumn) * box.column
@@ -7543,7 +7811,11 @@ local function drawPanels()
 	imgui.PushStyleColor(imgui.Col.Border, color.none)
 	imgui.Begin("##mousemenu", nil, flags.NoTitleBar + flags.NoResize + flags.NoMove + flags.NoScrollbar + flags.NoInputs + flags.NoSavedSettings + flags.NoFocusOnAppearing)
 		imgui.PushFont(fonts.board)
-		for _, panel in pairs(Panel.all) do if panel:visible() then drawPanel(panel, w, h) end end
+		for _, cards in ipairs({ true, false }) do -- карточки первыми, чтобы окна были над ними
+			for _, panel in pairs(Panel.all) do
+				if (panel.side == "world") == cards and panel:visible() then drawPanel(panel, w, h) end
+			end
+		end
 		imgui.PopFont()
 	imgui.End()
 	imgui.PopStyleColor(2)
@@ -7772,7 +8044,7 @@ end
 ---- Механик. По скрипту Mechanic, автор Serhiy_Rubin
 do
 	local TOWTRUCK, RADIUS = 525, 7
-	local board = Panel.new("mechanic", "right")
+	local board, cards = Panel.new("mechanic", "right"), Panel.new("clients", "world")
 	local held, list, chosen = false, false, nil -- держат ли кнопку, открыт ли список клиентов, id выбранного клиента
 
 	local function refill(id) outbox.add("/refill "..id) end
@@ -7799,6 +8071,7 @@ do
 	local function release()
 		held, list, chosen = false, false, nil
 		board:hide()
+		cards:hide()
 		hud.showCursor(false)
 	end
 
@@ -7812,7 +8085,6 @@ do
 			if held then release() end
 			return
 		end
-		hud.begin()
 		if not held then
 			held = true
 			board:center()
@@ -7841,12 +8113,13 @@ do
 			if #clients == 0 then board:note(L"empty", "INFO") end
 		end
 		if cfg.mechanic_skin then
+			cards:open()
 			for _, client in ipairs(clients) do
 				if isPointOnScreen(client.x, client.y, client.z, 0) then
 					local sx, sy = convert3DCoordsToScreen(client.x, client.y, client.z)
-					if hud.button(client.nick, sx, sy) then both(client.id) end
-					if hud.button(L"refill", sx, sy + hud.line) then refill(client.id) end
-					if hud.button(L"repair", sx, sy + hud.line * 2) then fix(client.id) end
+					if cards:box("USER", client.nick, "name"..client.id, sx, sy) then both(client.id) end
+					if cards:row("refill"..client.id, "TINT", L"refill") then refill(client.id) end
+					if cards:row("repair"..client.id, "WRENCH", L"repair") then fix(client.id) end
 				end
 			end
 		end
@@ -7933,17 +8206,6 @@ end
 
 ------------------------------------------- Остальные страницы -------------------------------------
 
-local form = { size = imgui.ImInt(0), font = imgui.ImBuffer(40), color1 = imgui.ImFloat3(1, 1, 1), color2 = imgui.ImFloat3(1, 1, 1) }
-
-local function fillForm()
-	form.size.v, form.font.v = cfg.size, cfg.font
-	for _, key in ipairs({ "color1", "color2" }) do
-		local c = cfg[key]
-		form[key] = imgui.ImFloat3(math.floor(c / 65536) / 255, math.floor(c / 256) % 256 / 255, c % 256 / 255)
-	end
-end
-fillForm()
-
 local function drawLook()
 	wrapped(L"language", color.muted)
 	local width = (imgui.GetContentRegionAvailWidth() - 16) / 3
@@ -7964,31 +8226,7 @@ local function drawLook()
 	end
 	imgui.Spacing()
 	wrapped(L"hud", color.muted)
-	imgui.PushItemWidth(260)
-	if imgui.InputText(L"font".."##font", form.font) and form.font.v:find("%S") then
-		cfg.font = form.font.v:gsub("[\r\n]", "")
-		settings.changed()
-	end
-	if imgui.SliderInt(L"size".."##size", form.size, 6, 24) then
-		cfg.size = math.max(6, math.min(24, form.size.v))
-		settings.changed()
-	end
-	for _, key in ipairs({ "color1", "color2" }) do
-		if imgui.ColorEdit3(L(key).."##"..key, form[key]) then
-			local function byte(x) return math.floor(math.max(0, math.min(1, x)) * 255 + 0.5) end
-			local v = form[key].v
-			cfg[key] = byte(v[1]) * 65536 + byte(v[2]) * 256 + byte(v[3])
-			settings.changed()
-		end
-	end
-	imgui.PopItemWidth()
-	imgui.Spacing()
-	for _, key in ipairs({ "bold", "outline", "shadow", "boards" }) do option(key, L(key)) end
-	if imgui.Button(L"reset".."##reset", imgui.ImVec2(200, 32)) then
-		for _, key in ipairs({ "font", "size", "bold", "outline", "shadow", "color1", "color2" }) do cfg[key] = defaults[key] end
-		fillForm()
-		settings.changed()
-	end
+	option("boards", L"boards")
 end
 
 local function drawAbout()
@@ -7999,6 +8237,15 @@ local function drawAbout()
 	for _, line in ipairs({ { "version", thisScript().version }, { "made", "TWIX EMPIRES" }, { "thanks", L"credit" } }) do
 		wrapped(L(line[1]), color.muted)
 		wrapped(line[2])
+	end
+	imgui.Spacing()
+	imgui.Separator()
+	imgui.Spacing()
+	wrapped(L"changes", color.muted)
+	for _, release in ipairs(changelog) do
+		imgui.Spacing()
+		wrapped(release[1], color.running)
+		for _, line in ipairs(release[cfg.lang]) do wrapped("- "..line) end
 	end
 end
 
@@ -8106,7 +8353,6 @@ function main()
 		-- пока ползунок двигают, файл не трогаем
 		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then
 			settings.save()
-			hud.refresh()
 		end
 		who.step()
 		outbox.step()
