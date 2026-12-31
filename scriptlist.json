@@ -5,6 +5,48 @@
     "TWIX EMPIRES": "avatars/twix-empires.png",
     "TWIX EMPIRES, Serhiy_Rubin": "avatars/rubin-jobs.png"
   },
+  "news": {
+    "MedicalHelper": [
+      {
+        "version": "4.1.3",
+        "ru": "Пока открыто окно скрипта, клавиши не срабатывают в игре",
+        "uk": "Поки відкрите вікно скрипта, клавіші не спрацьовують у грі",
+        "en": "Keys no longer act in the game while the script window is open"
+      }
+    ],
+    "Rubin Jobs": [
+      {
+        "version": "1.3",
+        "ru": "Пока открыто окно скрипта, клавиши не срабатывают в игре",
+        "uk": "Поки відкрите вікно скрипта, клавіші не спрацьовують у грі",
+        "en": "Keys no longer act in the game while the script window is open"
+      }
+    ],
+    "CorrectionWords": [
+      {
+        "version": "2.8.2",
+        "ru": "Пока открыто окно скрипта, клавиши не срабатывают в игре",
+        "uk": "Поки відкрите вікно скрипта, клавіші не спрацьовують у грі",
+        "en": "Keys no longer act in the game while the script window is open"
+      }
+    ],
+    "CopyTextChat": [
+      {
+        "version": "2.3",
+        "ru": "Окно настроек открывается командой /copychat",
+        "uk": "Вікно налаштувань відкривається командою /copychat",
+        "en": "The settings window opens with /copychat"
+      }
+    ],
+    "squad v2": [
+      {
+        "version": "2.2",
+        "ru": "Список сквада больше не выходит за пределы экрана",
+        "uk": "Список загону більше не виходить за межі екрана",
+        "en": "The squad list no longer goes off the screen"
+      }
+    ]
+  },
   "scripts": [
     {
       "name": "AutoEat",

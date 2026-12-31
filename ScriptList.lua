@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.3.0")
+script_version("2.4.0")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -219,6 +219,15 @@ local texts = {
 		crashed = "Скрипт остановился из-за ошибки", errlib = "Не хватает библиотеки «%s». Ее нужно положить в папку moonloader\\lib.",
 		errfile = "Файл скрипта поврежден или в нем опечатка. Скачайте его заново.", errcode = "Ошибка в самом скрипте. Перезапустите его, а если повторится, напишите его автору.",
 		network = "Файл не скачался. Проверьте интернет.", broken = "Скачанный файл поврежден.", denied = "Не удалось записать файл в папку moonloader.",
+		setspage = "Наборы", setshint = "Набор одним нажатием включает нужные скрипты и выключает остальные. Файлы не удаляются.", newset = "Создать набор", setname = "Название набора", inset = "Скрипты набора", applyset = "Включить набор", enableall = "Включить все скрипты",
+		setactive = "включен", turnon = "Включатся:", turnoff = "Выключатся:", setsame = "Все уже так, как в наборе.", setdone = "Набор «%s» включен.", alldone = "Все скрипты включены.", delset = "Удалить набор", setmissing = "Не установлены, скачайте их в списке:", pickset = "Выберите набор слева или создайте новый.",
+		set_doctor = "Врач", set_trucker = "Дальнобойщик", set_fisher = "Рыбак",
+		general = "Основное", hotkey = "Клавиша меню", hotkey_about = "Открывает и закрывает это меню, команда /open тоже работает", nokey = "Назначить", presskey = "Нажмите клавишу...", badkey = "Эта клавиша не подойдет. Можно: %s.", clearkey = "Убрать",
+		notify = "Сообщать об обновлениях", notify_about = "Строка в чате при входе в игру, если вышли новые версии скриптов",
+		news_ready = "Есть обновления: %s. Обновить все: {6AB1FF}/%s update", noupdates = "Обновлений нет.", stillchecking = "Версии еще проверяются, повторите через несколько секунд.",
+		clash = "Команда /%s есть и у скрипта «%s». Сработает только у одного из них.", clashother = "Команду /%s уже занял другой мод, например скрипт CLEO.", hasclash = "конфликт", fallback = "Команда /%s занята другим скриптом, поэтому меню открывает /%s.",
+		shots = "Скриншоты", novotes = "Оценок пока нет", gotcount = "Скачали: %d", yourvote = "Ваша оценка:", votethanks = "Спасибо за оценку!", votelimit = "Сегодня оценку больше изменить нельзя.", votefail = "Не удалось отправить оценку.",
+		report = "Сообщить об ошибке", reporton = "Ошибка в скрипте:", reportadds = "Вместе с текстом уйдут версия скрипта и последняя ошибка из лога:", reportclean = "Вместе с текстом уйдет версия скрипта. Ошибок в логе нет.", reportnot = "Писать не о скрипте",
 	},
 	uk = {
 		settings = "Налаштування", chat = "Чат", show = "Показувати", paint = "Свій колір", hidden = "сховано",
@@ -275,6 +284,15 @@ local texts = {
 		crashed = "Скрипт зупинився через помилку", errlib = "Не вистачає бібліотеки «%s». Її треба покласти в папку moonloader\\lib.",
 		errfile = "Файл скрипта пошкоджений або в ньому описка. Завантажте його знову.", errcode = "Помилка в самому скрипті. Перезапустіть його, а якщо повториться, напишіть його автору.",
 		network = "Файл не завантажився. Перевірте інтернет.", broken = "Завантажений файл пошкоджено.", denied = "Не вдалося записати файл у папку moonloader.",
+		setspage = "Набори", setshint = "Набір одним натисканням вмикає потрібні скрипти й вимикає решту. Файли не видаляються.", newset = "Створити набір", setname = "Назва набору", inset = "Скрипти набору", applyset = "Увімкнути набір", enableall = "Увімкнути всі скрипти",
+		setactive = "увімкнено", turnon = "Увімкнуться:", turnoff = "Вимкнуться:", setsame = "Усе вже так, як у наборі.", setdone = "Набір «%s» увімкнено.", alldone = "Усі скрипти увімкнено.", delset = "Видалити набір", setmissing = "Не встановлені, завантажте їх у списку:", pickset = "Виберіть набір ліворуч або створіть новий.",
+		set_doctor = "Лікар", set_trucker = "Далекобійник", set_fisher = "Рибалка",
+		general = "Основне", hotkey = "Клавіша меню", hotkey_about = "Відкриває і закриває це меню, команда /open теж працює", nokey = "Призначити", presskey = "Натисніть клавішу...", badkey = "Ця клавіша не підійде. Можна: %s.", clearkey = "Прибрати",
+		notify = "Повідомляти про оновлення", notify_about = "Рядок у чаті при вході в гру, якщо вийшли нові версії скриптів",
+		news_ready = "Є оновлення: %s. Оновити всі: {6AB1FF}/%s update", noupdates = "Оновлень немає.", stillchecking = "Версії ще перевіряються, повторіть за кілька секунд.",
+		clash = "Команда /%s є і в скрипта «%s». Спрацює лише в одного з них.", clashother = "Команду /%s уже зайняв інший мод, наприклад скрипт CLEO.", hasclash = "конфлікт", fallback = "Команду /%s зайняв інший скрипт, тому меню відкриває /%s.",
+		shots = "Скриншоти", novotes = "Оцінок поки немає", gotcount = "Завантажили: %d", yourvote = "Ваша оцінка:", votethanks = "Дякуємо за оцінку!", votelimit = "Сьогодні оцінку більше змінити не можна.", votefail = "Не вдалося надіслати оцінку.",
+		report = "Повідомити про помилку", reporton = "Помилка у скрипті:", reportadds = "Разом із текстом надійде версія скрипта й остання помилка з логу:", reportclean = "Разом із текстом надійде версія скрипта. Помилок у логу немає.", reportnot = "Писати не про скрипт",
 	},
 	en = {
 		settings = "Settings", chat = "Chat", show = "Show", paint = "Custom color", hidden = "hidden",
@@ -331,6 +349,15 @@ local texts = {
 		crashed = "The script stopped because of an error", errlib = "The library \"%s\" is missing. Put it into the moonloader\\lib folder.",
 		errfile = "The script file is damaged or has a typo. Download it again.", errcode = "An error in the script itself. Restart it, and if it happens again, write to its author.",
 		network = "The file was not downloaded. Check your internet connection.", broken = "The downloaded file is damaged.", denied = "Could not write the file to the moonloader folder.",
+		setspage = "Sets", setshint = "A set turns on the scripts you need and turns off the rest in one click. No files are deleted.", newset = "Create a set", setname = "Set name", inset = "Scripts in the set", applyset = "Turn the set on", enableall = "Turn on all scripts",
+		setactive = "on", turnon = "Will be turned on:", turnoff = "Will be turned off:", setsame = "Everything already matches the set.", setdone = "The set \"%s\" is on.", alldone = "All scripts are on.", delset = "Delete the set", setmissing = "Not installed, download them in the list:", pickset = "Choose a set on the left or create a new one.",
+		set_doctor = "Doctor", set_trucker = "Trucker", set_fisher = "Fisherman",
+		general = "General", hotkey = "Menu key", hotkey_about = "Opens and closes this menu, the /open command works too", nokey = "Set", presskey = "Press a key...", badkey = "This key will not work. You can use: %s.", clearkey = "Clear",
+		notify = "Tell me about updates", notify_about = "A chat line on login when new versions of your scripts are out",
+		news_ready = "Updates are available: %s. Update all: {6AB1FF}/%s update", noupdates = "No updates.", stillchecking = "Versions are still being checked, try again in a few seconds.",
+		clash = "The command /%s is also used by \"%s\". Only one of them will get it.", clashother = "The command /%s is already taken by another mod, for example a CLEO script.", hasclash = "conflict", fallback = "The command /%s is taken by another script, so the menu opens with /%s.",
+		shots = "Screenshots", novotes = "No ratings yet", gotcount = "Downloads: %d", yourvote = "Your rating:", votethanks = "Thank you for the rating!", votelimit = "You cannot change the rating again today.", votefail = "Could not send the rating.",
+		report = "Report a bug", reporton = "Bug in the script:", reportadds = "The script version and its last error from the log are sent with the text:", reportclean = "The script version is sent with the text. There are no errors in the log.", reportnot = "Not about a script",
 	},
 }
 
@@ -457,6 +484,68 @@ local function versionOf(code)
 	return code and code:match("script_version%s*[%(\"']%s*[\"']?([^\"'%)\r\n]+)")
 end
 
+---- Конфликты команд: одну команду чата может занять только один скрипт, у остальных она молча не работает
+
+local conflicts = { taken = {}, since = {}, size = 0 } -- taken - место отказа в логе по команде, since - длина лога, когда скрипт перезапустили отсюда
+
+-- Команды, которые регистрирует код. Собранные из переменных не видны, поэтому добавляем еще и команды из описания
+function conflicts.commandsIn(code)
+	local found = {}
+	if not code then return found end
+	code = code:gsub("%-%-%[%[.-%]%]", ""):gsub("%-%-[^\r\n]*", "")
+	for name in code:gmatch("sampRegisterChatCommand%s*%(%s*[\"']([%w_]+)[\"']%s*,") do found[name:lower()] = true end
+	for constant in code:gmatch("sampRegisterChatCommand%s*%(%s*([%u_]+)%s*,") do
+		local name = code:match("%f[%w_]"..constant.."%s*=%s*[\"']([%w_]+)[\"']")
+		if name then found[name:lower()] = true end
+	end
+	return found
+end
+
+-- SAMPFUNCS пишет в свой лог каждую команду, которую не удалось зарегистрировать. Лог новый при каждом запуске игры
+function conflicts.readLog()
+	local f = io.open((getWorkingDirectory():gsub("\\[^\\]+$", "")).."\\SAMPFUNCS\\SAMPFUNCS.log", "rb")
+	if not f then return end
+	local size = f:seek("end") or 0
+	if size ~= conflicts.size then
+		f:seek("set")
+		conflicts.size, conflicts.taken = size, {}
+		for at, name in (f:read("*a") or ""):gmatch("()RegisterCommand Error: Command \"/?([%w_]+)\" already exists") do conflicts.taken[name:lower()] = at end
+	end
+	f:close()
+end
+
+-- Записывает в item.clash список { команда, скрипт }. Скрипта нет, если команду занял CLEO или другой мод
+function conflicts.find(list, infoOf)
+	conflicts.readLog()
+	local owners = { [COMMAND] = { "Script List" } }
+	for _, item in ipairs(list) do
+		item.claims, item.clash = {}, {}
+		local info = infoOf(item)
+		for name in pairs(info and info.commands or {}) do item.claims[name] = true end
+		for _, command in ipairs(item.commands) do
+			local name = command[1]:match("^/([%w_]+)")
+			if name then item.claims[name:lower()] = true end
+		end
+		if item.status == "running" then
+			for name in pairs(item.claims) do
+				owners[name] = owners[name] or {}
+				table.insert(owners[name], item.name)
+			end
+		end
+	end
+	for _, item in ipairs(list) do
+		local running, idle = item.status == "running", item.status == "missing" or item.status == "disabled"
+		for name in pairs(running and item.claims or idle and item.claims or {}) do
+			local other
+			for _, owner in ipairs(owners[name] or {}) do if owner ~= item.name then other = other or owner end end
+			local refused = running and conflicts.taken[name] and conflicts.taken[name] > (conflicts.since[item.name] or 0)
+			local busy = idle and sampIsChatCommandDefined and sampIsChatCommandDefined(name)
+			if other or refused or busy then table.insert(item.clash, { name, other }) end
+		end
+		table.sort(item.clash, function(a, b) return a[1] < b[1] end)
+	end
+end
+
 local fileInfo = {} -- по пути: что написано в файле. Очищается, когда файлы меняются
 
 -- Скрипты в папке: по имени из script_name и по имени файла. Файл читается один раз
@@ -472,7 +561,7 @@ local function filesIn(folder)
 				local code = readFile(path)
 				local name = code and code:match("script_name%s*[%(\"']%s*[\"']?([^\"'%)\r\n]+)") or file
 				local about = code and code:match("script_description%s*%(?%s*[\"']([^\"'\r\n]+)")
-				info = { path = path, name = toUtf8(name), file = toUtf8(file), version = toUtf8(versionOf(code) or ""), about = about and toUtf8(about) }
+				info = { path = path, name = toUtf8(name), file = toUtf8(file), version = toUtf8(versionOf(code) or ""), about = about and toUtf8(about), commands = conflicts.commandsIn(code) }
 				fileInfo[path] = info
 			end
 			result.list[#result.list + 1] = info
@@ -487,6 +576,7 @@ end
 ---- Ошибки скриптов: о падении сообщает MoonLoader, а то, что было до нашего запуска, читаем из его лога
 
 local errors = {} -- по имени скрипта или файла: текст ошибки
+local pastErrors = {} -- последняя ошибка каждого скрипта, остается и после удачного перезапуска
 
 local function noteMessage(kind, name, text)
 	if kind == "system" then
@@ -500,6 +590,7 @@ local function noteMessage(kind, name, text)
 	text = text:match("^[^\r\n]*")
 	if text:find("^Script died") then text = errors[name] or "" end
 	errors[name] = text
+	if text ~= "" then pastErrors[name] = text end
 end
 
 function onSystemMessage(text, kind, sender)
@@ -591,6 +682,11 @@ local function scan()
 	end
 	table.sort(found, function(a, b) return a.name < b.name end)
 	for _, item in ipairs(found) do items[#items + 1] = item end
+
+	conflicts.find(items, function(item)
+		local file = item.file:lower()
+		return item.status == "disabled" and disabled.files[file] or item.status ~= "missing" and present.files[file]
+	end)
 
 	-- избранные вверху, удаленные внизу, внутри групп порядок прежний
 	local order = { {}, {}, {} }
@@ -707,6 +803,10 @@ local function post(url, body)
 	return code
 end
 
+-- Оценки и число скачиваний хранит сервер. Пока он их не отдает, stats.ready = false и в меню их нет
+local stats = { ready = false, data = {}, mine = {}, queue = {}, note = {} } -- mine - оценки игрока, note - ключ текста под звездами
+local news, shots = {}, {} -- по имени скрипта: история версий { version, ru, uk, en } и пути картинок в репозитории
+
 local MAX_FILE = 512 * 1024
 local submitUrl = nil
 local page = "list" -- открытая страница, см. pages
@@ -730,6 +830,42 @@ local function base64(data)
 		out[#out + 1] = digit(262144)..digit(4096)..(b and digit(64) or "=")..(c and digit(1) or "=")
 	end
 	return table.concat(out)
+end
+
+function stats.load(url)
+	local text = fetch(url:gsub("/$", "").."/stats", 15)
+	local ok, data = false, nil
+	if text and text:find("^%s*{") then ok, data = pcall(decodeJson, text) end
+	if not ok or type(data) ~= "table" or type(data.stats) ~= "table" then return end
+	stats.data, stats.ready = {}, true
+	for name, v in pairs(data.stats) do
+		if type(v) == "table" then stats.data[name] = { got = tonumber(v.got) or 0, votes = tonumber(v.votes) or 0, sum = tonumber(v.sum) or 0 } end
+	end
+end
+
+-- Отправляет накопившееся по одному. Живет все время работы скрипта: короткие потоки внутри других потоков создавать нельзя
+function stats.work()
+	while true do
+		wait(250)
+		local job = submitUrl and table.remove(stats.queue, 1)
+		if job then
+			local ok, code = pcall(post, submitUrl, ('{"stat":"%s","stars":%d,"script":"%s"}'):format(job.kind, job.stars or 0, base64(job.name)))
+			if ok and code == 200 then
+				local data = stats.data[job.name] or { got = 0, votes = 0, sum = 0 }
+				stats.data[job.name] = data
+				if job.kind == "got" then
+					data.got = data.got + 1
+				else
+					local old = stats.mine[job.name]
+					data.votes, data.sum = math.max(1, data.votes + (old and 0 or 1)), data.sum + job.stars - (old or 0)
+					stats.mine[job.name], stats.note[job.name] = job.stars, "votethanks"
+					settings.changed()
+				end
+			elseif job.kind == "vote" then
+				stats.note[job.name] = code == 429 and "votelimit" or "votefail"
+			end
+		end
+	end
 end
 
 local face = { open = false, files = {}, file = nil, author = imgui.ImBuffer(60), state = nil, sentAt = nil } -- отправка аватара, state как у form
@@ -833,6 +969,23 @@ local function addRemote(r)
 	end
 end
 
+-- История версий и скриншоты из общего списка. В нем может быть что угодно, берем только правильные записи
+local function addExtras(data)
+	news, shots = {}, {}
+	for name, list in pairs(type(data.news) == "table" and data.news or {}) do
+		news[name] = {}
+		for _, v in ipairs(type(list) == "table" and list or {}) do
+			if type(v) == "table" and type(v.version) == "string" then table.insert(news[name], strings(v, { version = v.version })) end
+		end
+	end
+	for name, list in pairs(type(data.shots) == "table" and data.shots or {}) do
+		shots[name] = {}
+		for _, path in ipairs(type(list) == "table" and list or {}) do
+			if type(path) == "string" and (path:find("^shots/[%w_%-]+%.png$") or path:find("^shots/[%w_%-]+%.jpg$")) and #shots[name] < 6 then table.insert(shots[name], path) end
+		end
+	end
+end
+
 local loadedAt = nil -- когда список был получен в последний раз
 local checkScripts   -- ищет новые версии установленных скриптов, см. ниже
 
@@ -859,6 +1012,7 @@ local function loadList()
 				avatars[author:lower()] = path
 			end
 		end
+		addExtras(data)
 		setSubmitUrl(data.submit)
 		listState, loadedAt = "ready", os.clock()
 		if not seen.ready then
@@ -867,6 +1021,7 @@ local function loadList()
 			settings.changed()
 		end
 		scan()
+		if submitUrl then stats.load(submitUrl) end
 		checkScripts()
 	end)
 end
@@ -888,6 +1043,7 @@ local function install(entry)
 		return "denied"
 	end
 	script.load(path)
+	if stats.ready then table.insert(stats.queue, { kind = "got", name = entry.name }) end
 	chat(L"installed":format(entry.name))
 end
 
@@ -914,6 +1070,8 @@ end
 
 local function runFile(item, path)
 	errors[item.name], errors[item.file] = nil, nil
+	conflicts.readLog()
+	conflicts.since[item.name] = conflicts.size
 	script.load(path)
 end
 
@@ -952,21 +1110,105 @@ local function startPurge(item)
 end
 
 -- Выключенный скрипт лежит в moonloader\disabled, поэтому не запускается и при следующем входе в игру
+local function setPower(item, on)
+	if on then
+		local path = item.status == "disabled" and moveFile(item.path, "") or item.status ~= "disabled" and item.path
+		if not path then return "unmoved" end
+		runFile(item, path)
+		return
+	end
+	stopScript(item)
+	if not moveFile(item.path, "disabled") then
+		if item.script then runFile(item, item.path) end
+		return "unmoved"
+	end
+end
+
 local function startSwitch(item)
-	startJob(item.name, function()
-		if item.status == "disabled" then
-			local path = moveFile(item.path, "")
-			if not path then return "unmoved" end
-			runFile(item, path)
-			return
+	startJob(item.name, function() return setPower(item, item.status == "disabled") end)
+end
+
+---- Наборы: какие скрипты включить вместе. Остальные установленные при этом выключаются
+
+local sets = { list = {}, made = false, open = nil, name = imgui.ImBuffer(60), confirm = false, busy = false } -- list: { name, names = { [скрипт] = true } }
+
+-- Что изменится, если включить набор: два списка, включить и выключить. Без набора - включить все
+function sets.plan(set)
+	local on, off = {}, {}
+	for _, item in ipairs(items) do
+		if not isBusy(item.name) then
+			if (not set or set.names[item.name]) and (item.status == "disabled" or set and item.status == "stopped") then on[#on + 1] = item
+			elseif set and not set.names[item.name] and (item.status == "running" or item.status == "stopped") then off[#off + 1] = item end
 		end
-		stopScript(item)
-		if not moveFile(item.path, "disabled") then
-			if item.script then runFile(item, item.path) end
-			return "unmoved"
-		end
+	end
+	return on, off
+end
+
+function sets.apply(set)
+	local on, off = sets.plan(set)
+	for _, list in ipairs({ on, off }) do for _, item in ipairs(list) do jobs[item.name] = "working" end end
+	sets.busy = true
+	lua_thread.create(function()
+		wait(0)
+		-- сначала выключаем: освободятся команды, которые могут быть нужны набору
+		for _, item in ipairs(off) do jobs[item.name] = setPower(item, false) end
+		for _, item in ipairs(on) do jobs[item.name] = setPower(item, true) end
+		fileInfo, sets.busy = {}, false
+		scan()
+		chat(set and L"setdone":format(set.name) or L"alldone")
 	end)
 end
+
+-- Первые наборы: скрипт профессии и все из «Другого», что сейчас не выключено
+function sets.make()
+	if sets.made then return end
+	sets.made = true
+	for _, v in ipairs({ { "set_doctor", "MedicalHelper" }, { "set_trucker", "Rubin Jobs" }, { "set_fisher", "Fish helper" } }) do
+		local set = { name = L(v[1]), names = { [v[2]] = true } }
+		for _, item in ipairs(items) do
+			if item.category == "other" and (item.status == "running" or item.status == "stopped") then set.names[item.name] = true end
+		end
+		sets.list[#sets.list + 1] = set
+	end
+	settings.changed()
+end
+
+function sets.select(set)
+	sets.open, sets.confirm = set, false
+	if set then sets.name.v = set.name end
+end
+
+---- Клавиша меню
+
+-- Буквы и цифры нельзя: лаунчер открывает чат сам, скрипты об этом не знают, и меню выскакивало бы во время набора текста.
+-- Остальные F-клавиши заняты самим SA-MP
+local hotkey = { key = nil, waiting = false, bad = false, notify = true }
+hotkey.names = { [0x71] = "F2", [0x72] = "F3", [0x78] = "F9", [0x7A] = "F11", [0x7B] = "F12", [0x2D] = "Insert", [0x21] = "Page Up", [0x22] = "Page Down", [0x13] = "Pause", [0x91] = "Scroll Lock" }
+
+-- true: нажатие наше, больше никому его не показывать
+function hotkey.press(message, key, info)
+	if message == 0x101 and key == 0x1B and hotkey.escape then -- Esc отменил выбор клавиши, меню он закрыть не должен
+		hotkey.escape = false
+		return true
+	end
+	if message ~= 0x100 then return false end
+	if not window.v then hotkey.waiting = false end
+	if hotkey.waiting then
+		hotkey.escape = key == 0x1B
+		hotkey.bad = not hotkey.escape and not hotkey.names[key]
+		if hotkey.names[key] then
+			hotkey.key = key
+			settings.changed()
+		end
+		hotkey.waiting = hotkey.bad
+		return true
+	end
+	if not hotkey.key or key ~= hotkey.key or info and math.floor(info / 2^30) % 2 == 1 then return false end -- бит 30: клавишу держат
+	if not isSampAvailable() or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() then return false end
+	hotkey.toggle()
+	return true
+end
+
 
 local function startAgain(item)
 	startJob(item.name, function()
@@ -1053,6 +1295,16 @@ function settings.save()
 	for _, s in ipairs(customStyles) do
 		lines[#lines + 1] = ("custom=%06X,%06X,%06X,%06X,%06X,%d,%d,%s"):format(s.accent, s.title, s.bg, s.panel, s.text, s.round, 100, s.name) -- 100: место непрозрачности из версий до 2.1
 	end
+	if hotkey.key then lines[#lines + 1] = "key="..hotkey.key end
+	if not hotkey.notify then lines[#lines + 1] = "notify=0" end
+	for name, stars in pairs(stats.mine) do lines[#lines + 1] = ("vote=%d|%s"):format(stars, name) end
+	if sets.made then lines[#lines + 1] = "sets=1" end
+	for _, set in ipairs(sets.list) do
+		local names = {}
+		for name in pairs(set.names) do names[#names + 1] = (name:gsub("[|\r\n]", "")) end
+		table.sort(names)
+		lines[#lines + 1] = "set="..set.name.."|"..table.concat(names, "|")
+	end
 	for key, names in pairs({ fav = favorites, seen = seen.names }) do
 		for name in pairs(names) do lines[#lines + 1] = key.."="..name:gsub("[\r\n]", "") end
 	end
@@ -1074,6 +1326,21 @@ function settings.load()
 		if key == "clear" then clear = tonumber(value) end
 		if key == "picked" then look.picked = true end
 		if key == "snow" then look.snow = value == "1" end
+		if key == "key" and hotkey.names[tonumber(value)] then hotkey.key = tonumber(value) end
+		if key == "notify" then hotkey.notify = value ~= "0" end
+		if key == "vote" then
+			local stars, name = value:match("^([1-5])|(.+)$")
+			if name then stats.mine[name] = tonumber(stars) end
+		end
+		if key == "sets" then sets.made = true end
+		if key == "set" then
+			local name, rest = value:match("^([^|]+)|(.*)$")
+			if name then
+				local set = { name = name, names = {} }
+				for script in rest:gmatch("[^|]+") do set.names[script] = true end
+				sets.list[#sets.list + 1] = set
+			end
+		end
 		if key == "fav" then favorites[value] = true end
 		if key == "seen" then seen.names[value], seen.ready = true, true end
 		if key == "custom" then
@@ -1197,6 +1464,7 @@ function checkScripts()
 		end
 	end
 	fresh.checking, fresh.checkedAt = false, os.clock()
+	fresh.announce()
 end
 
 -- Прежняя версия остается в moonloader\removed\old. Возвращает ключ ошибки или nil
@@ -1224,6 +1492,15 @@ local function outdated()
 	return list
 end
 
+-- Один раз за игру пишет в чат, для каких скриптов есть обновления
+function fresh.announce()
+	if fresh.told then return end
+	fresh.told = true
+	local names = {}
+	for _, item in ipairs(outdated()) do names[#names + 1] = item.name end
+	if #names > 0 and hotkey.notify then chat(L"news_ready":format(table.concat(names, ", "), COMMAND)) end
+end
+
 local function updateAll()
 	local list = outdated()
 	for _, item in ipairs(list) do jobs[item.name] = "working" end
@@ -1240,8 +1517,8 @@ end
 ---------------------------------------------- Аватары ----------------------------------------------
 
 -- Ширина и высота PNG или JPEG, nil если картинка не подходит
-local function imageSize(data)
-	if not data or #data < 30 or #data > MAX_FILE then return nil end
+local function imageSize(data, big) -- big: скриншот, ему можно больше, чем аватару
+	if not data or #data < 30 or #data > (big and MAX_FILE * 2 or MAX_FILE) then return nil end
 	local function number(at, count)
 		local n = 0
 		for i = at, at + count - 1 do n = n * 256 + data:byte(i) end
@@ -1264,13 +1541,13 @@ local function imageSize(data)
 			end
 		end
 	end
-	if w and math.min(w, h) >= 16 and math.max(w, h) <= 1024 then return w, h end
+	if w and math.min(w, h) >= 16 and math.max(w, h) <= (big and 1920 or 1024) then return w, h end
 end
 
 local pictures = {} -- по источнику: { texture, u, v } или { failed = время }. u и v - поля, которые обрезаем до квадрата
 
 -- Загружает картинку в фоне, пока она не готова, возвращает пустую таблицу. remote: из репозитория, иначе из папки moonloader
-local function getPicture(source, remote)
+local function getPicture(source, remote, big)
 	local picture = pictures[source]
 	if picture and not (remote and picture.failed and os.clock() - picture.failed > 60) then return picture end
 	picture = {}
@@ -1283,19 +1560,19 @@ local function getPicture(source, remote)
 			local folder = configFolder().."\\ScriptList"
 			if not doesDirectoryExist(folder) then createDirectory(folder) end
 			file = folder.."\\"..source:match("[^/]+$")
-			if not imageSize(readFile(file)) then
+			if not imageSize(readFile(file), big) then
 				local data = fetch(SOURCE..source, 30)
-				if imageSize(data) then writeFile(file, data) end
+				if imageSize(data, big) then writeFile(file, data) end
 			end
 		end
-		local w, h = imageSize(readFile(file))
+		local w, h = imageSize(readFile(file), big)
 		local texture = w and imgui.CreateTextureFromFile(file)
 		if not texture or ffi.cast("void*", texture) == nil then -- при ошибке библиотека возвращает пустой указатель, а не nil
 			picture.failed = os.clock()
 			return
 		end
 		local side = math.min(w, h)
-		picture.u, picture.v, picture.texture = (1 - side / w) / 2, (1 - side / h) / 2, texture
+		picture.w, picture.h, picture.u, picture.v, picture.texture = w, h, (1 - side / w) / 2, (1 - side / h) / 2, texture
 	end)
 	return picture
 end
@@ -1761,7 +2038,8 @@ local function drawScripts(found)
 				local note, noteTint = item.version, nil
 				if item.problem then note, noteTint = L"haserror", color.stopped
 				elseif fresh.found[item.name] and item.status ~= "missing" then note, noteTint = L"hasupdate", color.accent
-				elseif item.isNew then note, noteTint = L"isnew", color.accent end
+				elseif item.isNew then note, noteTint = L"isnew", color.accent
+				elseif item.status == "running" and #item.clash > 0 then note, noteTint = L"hasclash", color.stopped end
 				local dot = item.status == "running" and color.running or item.status == "stopped" and color.stopped or color.track
 				if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), idle and color.muted, note, noteTint, favorites[item.name], dot) then
 					selected, confirming = item.name, nil
@@ -1841,11 +2119,117 @@ local function drawProblem(item)
 	imgui.Separator()
 end
 
+local card = { news = nil, shot = nil } -- для какого скрипта раскрыта история версий и какая картинка увеличена
+
+-- История версий. since: только те, что новее этой версии. Возвращает false, если показывать нечего
+local function drawNews(item, since)
+	local shown = false
+	for _, entry in ipairs(news[item.name] or {}) do
+		if not since or isNewer(entry.version, since) then
+			shown = true
+			colored(color.accent, entry.version)
+			for line in (translated(entry) or ""):gmatch("[^\r\n]+") do
+				line = line:match("^[%s%-]*(.-)%s*$")
+				if line ~= "" then wrapped("- "..line) end
+			end
+		end
+	end
+	return shown
+end
+
+local function drawClash(item)
+	if #item.clash == 0 then return end
+	imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+	for _, v in ipairs(item.clash) do wrapped(v[2] and L"clash":format(v[1], v[2]) or L"clashother":format(v[1])) end
+	imgui.PopStyleColor()
+end
+
+-- Средняя оценка, число скачиваний и пять звезд, по которым голосуют те, у кого скрипт установлен
+local function drawStats(item)
+	if not stats.ready or not item.entry then return end
+	local data = stats.data[item.name] or { got = 0, votes = 0, sum = 0 }
+	local pos, p = imgui.GetCursorPos(), imgui.GetCursorScreenPos()
+	drawStar(imgui.ImVec2(p.x + 9, p.y + 11), 8, data.votes > 0 and color.accent or color.track)
+	local text = data.votes > 0 and ("%.1f (%d)"):format(data.sum / data.votes, data.votes) or L"novotes"
+	textAt(pos.x + 24, pos.y, color.text, text)
+	textAt(pos.x + 44 + imgui.CalcTextSize(text).x, pos.y, color.muted, L"gotcount":format(data.got))
+	pos.y = pos.y + 28
+	if item.status == "running" or item.status == "stopped" or item.status == "disabled" then
+		textAt(pos.x, pos.y, color.muted, L"yourvote")
+		local left, over = pos.x + imgui.CalcTextSize(L"yourvote").x + 10, nil
+		for i = 1, 5 do
+			imgui.SetCursorPos(imgui.ImVec2(left + (i - 1) * 26, pos.y - 2))
+			if i == 1 then p = imgui.GetCursorScreenPos() end
+			if imgui.InvisibleButton("##vote"..i, imgui.ImVec2(26, 26)) and stats.mine[item.name] ~= i then
+				stats.note[item.name] = nil
+				table.insert(stats.queue, { kind = "vote", name = item.name, stars = i })
+			end
+			if imgui.IsItemHovered() then over = i end
+		end
+		for i = 1, 5 do drawStar(imgui.ImVec2(p.x + (i - 1) * 26 + 13, p.y + 13), 9, i <= (over or stats.mine[item.name] or 0) and color.accent or color.track) end
+		if stats.note[item.name] then textAt(left + 140, pos.y, color.muted, L(stats.note[item.name])) end
+		pos.y = pos.y + 30
+	end
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y))
+end
+
+-- Картинки в ряд, нажатая раскрывается на всю ширину
+local function drawShots(item)
+	local ready = false
+	for _, path in ipairs(shots[item.name] or {}) do ready = getPicture(path, true, true).texture or ready end
+	if not ready then return end
+	imgui.Spacing()
+	colored(color.muted, L"shots")
+	local width, used = imgui.GetContentRegionAvailWidth(), 0
+	for i, path in ipairs(shots[item.name]) do
+		local picture = getPicture(path, true, true)
+		if picture.texture then
+			local big = card.shot == path
+			local scale = big and math.min(1, width / picture.w) or math.min(110 / picture.h, width / picture.w)
+			local w, h = math.max(1, math.floor(picture.w * scale)), math.max(1, math.floor(picture.h * scale))
+			if used > 0 and used + 8 + w <= width then
+				imgui.SameLine()
+				used = used + 8 + w
+			else
+				used = w
+			end
+			if big then used = width end
+			local p = imgui.GetCursorScreenPos()
+			if imgui.InvisibleButton("##shot"..i, imgui.ImVec2(w, h)) then card.shot = not big and path or nil end
+			imgui.GetWindowDrawList():AddImage(picture.texture, imgui.ImVec2(p.x, p.y), imgui.ImVec2(p.x + w, p.y + h), imgui.ImVec2(0, 0), imgui.ImVec2(1, 1), imgui.GetColorU32(color.white))
+		end
+	end
+end
+
+local idea = { text = imgui.ImBuffer(1500), kind = "idea", state = nil, sentAt = nil, target = nil } -- state: nil, "sending" или ключ текста, target - скрипт, о котором пишут
+
+-- Последняя ошибка скрипта без папок: в пути видно имя пользователя Windows
+function idea.errorOf(item)
+	local text = pastErrors[item.name] or pastErrors[item.file]
+	if not text then return nil end
+	text = text:gsub("%a:[\\/][^:\"'\r\n]*[\\/]", ""):gsub("%.%.%.[^:\"'\r\n]*[\\/]", "")
+	if #text > 300 then text = text:sub(1, 300):gsub("[\192-\255][\128-\191]*$", "") end
+	return text
+end
+
+function idea.about(item)
+	page, idea.kind, idea.state = "idea", "bug", nil
+	idea.target = { name = item.name, version = item.version, error = idea.errorOf(item) }
+end
+
+-- Текст игрока и сведения о скрипте одним сообщением, так его поймет и прежняя версия сервера
+function idea.compose()
+	local target = idea.kind == "bug" and idea.target
+	if not target then return idea.text.v end
+	return idea.text.v.."\n\nСкрипт: "..target.name.." "..target.version.."\nScript List: "..thisScript().version.."\nПоследняя ошибка: "..(target.error or "нет в логе")
+end
+
 local function drawUpdateScript(item)
 	colored(color.accent, L"updateto":format(fresh.found[item.name].version))
 	if solidButton(L"update".."##updatescript", imgui.ImVec2(170, 32), color.accent, color.onAccent) then
 		startJob(item.name, function() return updateScript(item) end)
 	end
+	drawNews(item, item.version)
 	imgui.Separator()
 end
 
@@ -1929,12 +2313,15 @@ local function drawDetails()
 		wrapped(translated(item.note))
 		imgui.PopStyleColor()
 	end
+	drawClash(item)
+	drawStats(item)
 	if jobs[item.name] == "working" then
 		imgui.Spacing()
 		colored(color.muted, "...")
 	else
 		drawActions(item)
 	end
+	drawShots(item)
 	if #item.commands > 0 then drawCommands(item) end
 
 	imgui.Spacing()
@@ -1945,6 +2332,14 @@ local function drawDetails()
 			imgui.TextUnformatted(line[2])
 		end
 	end
+	imgui.Spacing()
+	local history = news[item.name] and #news[item.name] > 0
+	if history and imgui.Button(L"changes".."##news", imgui.ImVec2(210, 32)) then card.news = card.news ~= item.name and item.name or nil end
+	if item.status ~= "missing" and item.status ~= "deleted" then
+		if history then imgui.SameLine() end
+		if imgui.Button(L"report".."##report", imgui.ImVec2(230, 32)) then idea.about(item) end
+	end
+	if history and card.news == item.name then drawNews(item) end
 	winter.tree()
 end
 
@@ -2070,19 +2465,17 @@ end
 
 ---- Страница «Написать автору»: пожелание или ошибка уходит автору в Discord
 
-local idea = { text = imgui.ImBuffer(2000), kind = "idea", state = nil, sentAt = nil } -- state: nil, "sending" или ключ текста
-
 local function sendIdea()
 	idea.state = "sending"
 	lua_thread.create(function()
 		local ok, code = pcall(function()
 			local _, id = sampGetPlayerIdByCharHandle(PLAYER_PED)
-			return post(submitUrl, ('{"kind":"%s","idea":"%s","nick":"%s"}'):format(idea.kind, base64(idea.text.v), base64(sampGetPlayerNickname(id) or "")))
+			return post(submitUrl, ('{"kind":"%s","idea":"%s","nick":"%s"}'):format(idea.kind, base64(idea.compose()), base64(sampGetPlayerNickname(id) or "")))
 		end)
 		if not ok then log("Ошибка отправки: "..tostring(code)) end
 		idea.state = ok and (code == 200 and "ideasent" or code == 429 and "idealimit") or "unsent"
 		if idea.state == "ideasent" then
-			idea.sentAt, idea.text.v = os.clock(), ""
+			idea.sentAt, idea.text.v, idea.target = os.clock(), "", nil
 			chat(L"ideasent")
 		end
 	end)
@@ -2101,10 +2494,19 @@ local function drawIdea()
 				if i > 1 then imgui.SameLine() end
 				if imgui.RadioButton(L("kind_"..id).."##kind", idea.kind == id) then idea.kind = id end
 			end
+			local target = idea.kind == "bug" and idea.target
+			if target then
+				colored(color.muted, L"reporton")
+				imgui.SameLine()
+				colored(color.accent, target.name.." "..target.version)
+				imgui.SameLine()
+				if imgui.Button(L"reportnot".."##target", imgui.ImVec2(210, 30)) then idea.target = nil end
+			end
 			imgui.InputTextMultiline("##ideatext", idea.text, imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 200))
 			imgui.PushStyleColor(imgui.Col.Text, color.muted)
-			wrapped(L"ideanick")
-			imgui.PopStyleColor()
+			if target then wrapped(L(target.error and "reportadds" or "reportclean")) end
+			if target and target.error then wrapped(target.error) end
+			wrapped(L"ideanick")			imgui.PopStyleColor()
 			if idea.state then colored(idea.state == "ideasent" and color.running or color.stopped, L(idea.state)) end
 			if idea.sentAt and os.clock() - idea.sentAt < 60 then
 				colored(color.muted, L"ideapause")
@@ -2278,7 +2680,34 @@ end
 
 ---- Страница «Настройки»
 
-local sections = { { id = "chat", draw = drawChat }, { id = "look", draw = drawLook } }
+local function drawGeneral()
+	beginPanel("##generalbox", imgui.ImVec2(0, 0))
+		option(L"hotkey", L"hotkey_about", function(right, y)
+			local text = hotkey.waiting and L"presskey" or hotkey.names[hotkey.key or 0] or L"nokey"
+			imgui.SetCursorPos(imgui.ImVec2(right - 180, y - 5))
+			if imgui.Button(text.."##hotkey", imgui.ImVec2(180, 32)) then hotkey.waiting, hotkey.bad = not hotkey.waiting, false end
+			if hotkey.key and not hotkey.waiting then
+				imgui.SetCursorPos(imgui.ImVec2(right - 288, y - 5))
+				if imgui.Button(L"clearkey".."##nohotkey", imgui.ImVec2(100, 32)) then hotkey.key = nil settings.changed() end
+			end
+		end)
+		if hotkey.bad then
+			local names = {}
+			for _, name in pairs(hotkey.names) do names[#names + 1] = name end
+			table.sort(names)
+			imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+			wrapped(L"badkey":format(table.concat(names, ", ")))
+			imgui.PopStyleColor()
+		end
+		option(L"notify", L"notify_about", function(right, y)
+			imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+			if toggle("##notify", hotkey.notify) then hotkey.notify = not hotkey.notify settings.changed() end
+		end)
+		winter.tree()
+	imgui.EndChild()
+end
+
+local sections = { { id = "general", draw = drawGeneral }, { id = "chat", draw = drawChat }, { id = "look", draw = drawLook } }
 local section = sections[1]
 
 local function drawSettings()
@@ -2288,6 +2717,94 @@ local function drawSettings()
 		if tab(L(v.id).."##section_"..v.id, section == v, width) then section = v end
 	end
 	section.draw()
+end
+
+---- Страница «Наборы»: слева наборы, справа скрипты выбранного
+
+local function namesOf(list)
+	local names = {}
+	for _, item in ipairs(list) do names[#names + 1] = item.name end
+	return table.concat(names, ", ")
+end
+
+local function drawSet(set)
+	colored(color.muted, L"setname")
+	imgui.PushItemWidth(260)
+	if imgui.InputText("##setname", sets.name) then
+		local name = sets.name.v:gsub("[|\r\n]", ""):match("^%s*(.-)%s*$")
+		if name ~= "" then set.name = name settings.changed() end
+	end
+	imgui.PopItemWidth()
+
+	local on, off = sets.plan(set)
+	if sets.busy then
+		colored(color.muted, "...")
+	elseif #on + #off == 0 then
+		colored(color.running, L"setsame")
+	else
+		if #on > 0 then wrapped(L"turnon".." "..namesOf(on)) end
+		if #off > 0 then wrapped(L"turnoff".." "..namesOf(off)) end
+		if solidButton(L"applyset".."##applyset", imgui.ImVec2(200, 32), color.accent, color.onAccent) then sets.apply(set) end
+	end
+	local missing = {}
+	for _, item in ipairs(items) do if set.names[item.name] and (item.status == "missing" or item.status == "deleted") then missing[#missing + 1] = item end end
+	if #missing > 0 then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L"setmissing".." "..namesOf(missing))
+		imgui.PopStyleColor()
+	end
+	imgui.Separator()
+
+	colored(color.muted, L"inset")
+	for i, item in ipairs(items) do
+		if item.status ~= "deleted" and (item.status ~= "missing" or set.names[item.name]) then
+			local pos = imgui.GetCursorPos()
+			if toggle("##inset"..i, set.names[item.name] or false) then
+				set.names[item.name] = not set.names[item.name] or nil
+				settings.changed()
+			end
+			textAt(pos.x + 54, pos.y + 1, color.text, item.name)
+			textAt(pos.x + 70 + imgui.CalcTextSize(item.name).x, pos.y + 1, jobs[item.name] and color.stopped or color.muted, isBusy(item.name) and "..." or L(jobs[item.name] or item.status))
+			imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 30))
+		end
+	end
+
+	imgui.Spacing()
+	if solidButton(L(sets.confirm and "sure" or "delset").."##delset", imgui.ImVec2(170, 32), color.danger, color.white) then
+		if not sets.confirm then
+			sets.confirm = true
+			return
+		end
+		for i, v in ipairs(sets.list) do if v == set then table.remove(sets.list, i) break end end
+		sets.select(nil)
+		settings.changed()
+	end
+end
+
+local function drawSets()
+	sets.make()
+	beginPanel("##sets", imgui.ImVec2(250, 0))
+		wrapped(L"setshint")
+		imgui.Spacing()
+		for i, set in ipairs(sets.list) do
+			local on, off = sets.plan(set)
+			if row("##set"..i, set.name, sets.open == set, imgui.GetContentRegionAvailWidth(), nil, #on + #off == 0 and L"setactive", color.running) then sets.select(set) end
+		end
+		imgui.Spacing()
+		local size = imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32)
+		if imgui.Button(L"newset".."##newset", size) then
+			local set = { name = L"newset":match("%S+$").." "..(#sets.list + 1), names = {} }
+			for _, item in ipairs(items) do if item.status == "running" then set.names[item.name] = true end end
+			sets.list[#sets.list + 1] = set
+			sets.select(set)
+			settings.changed()
+		end
+		if not sets.busy and #sets.plan() > 0 and imgui.Button(L"enableall".."##enableall", size) then sets.apply() end
+	imgui.EndChild()
+	imgui.SameLine()
+	beginPanel("##set", imgui.ImVec2(0, 0))
+		if sets.open then drawSet(sets.open) else wrapped(L"pickset") winter.tree(true) end
+	imgui.EndChild()
 end
 
 ---- Страница «О скрипте»
@@ -2313,6 +2830,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.4.0",
+		ru = { "Наборы скриптов: нужные включаются, а остальные выключаются одним нажатием", "Предупреждение, если команду скрипта уже занял другой скрипт", "Сообщение в чате при входе, если есть обновления, и команда /open update", "Клавиша для открытия меню: «Настройки», вкладка «Основное»", "В карточке скрипта: оценка, число скачиваний, скриншоты и история версий", "Кнопка «Сообщить об ошибке» сама добавляет версию скрипта и последнюю ошибку" },
+		uk = { "Набори скриптів: потрібні вмикаються, а решта вимикається одним натисканням", "Попередження, якщо команду скрипта вже зайняв інший скрипт", "Повідомлення в чаті при вході, якщо є оновлення, і команда /open update", "Клавіша для відкриття меню: «Налаштування», вкладка «Основне»", "У картці скрипта: оцінка, кількість завантажень, скриншоти та історія версій", "Кнопка «Повідомити про помилку» сама додає версію скрипта й останню помилку" },
+		en = { "Script sets: turn on the scripts you need and turn off the rest in one click", "A warning when another script already took the command", "A chat message on login when there are updates, and the /open update command", "A key to open the menu: \"Settings\", \"General\" tab", "On the script card: rating, downloads, screenshots and version history", "The \"Report a bug\" button adds the script version and the last error for you" } },
 	{ "2.3.0",
 		ru = { "Пока открыто меню, клавиши больше не срабатывают в игре и других скриптах, а чат не открывается" },
 		uk = { "Поки відкрите меню, клавіші більше не спрацьовують у грі та інших скриптах, а чат не відкривається" },
@@ -2406,6 +2927,7 @@ end
 ---- Окно
 local pages = {
 	{ id = "list", text = "scripts", draw = drawList },
+	{ id = "sets", text = "setspage", draw = drawSets },
 	{ id = "submit", text = "suggest", draw = drawSubmit },
 	{ id = "idea", text = "ideapage", draw = drawIdea },
 	{ id = "settings", text = "settings", draw = drawSettings },
@@ -2467,6 +2989,12 @@ end
 local icons = {}
 function icons.list(p, tint)
 	for _, c in ipairs({ { -10, -10 }, { 2, -10 }, { -10, 2 }, { 2, 2 } }) do rect(p, c[1], c[2], 8, 8, tint, 2) end
+end
+function icons.sets(p, tint, back)
+	for i = 0, 2 do
+		rect(p, -10 + i * 3, -10 + i * 6, 14, 9, back, 3)
+		rect(p, -9 + i * 3, -9 + i * 6, 12, 7, tint, 2)
+	end
 end
 function icons.submit(p, tint)
 	local draw = imgui.GetWindowDrawList()
@@ -2620,7 +3148,8 @@ function imgui.OnDrawFrame()
 end
 
 -- Esc закрывает меню
-function onWindowMessage(message, key)
+function onWindowMessage(message, key, info)
+	if hotkey.press(message, key, info) then return consumeWindowMessage(true, true) end
 	if window.v and key == 0x1B and (message == 0x100 or message == 0x101)
 	and not sampIsDialogActive() and not sampIsChatInputActive() then
 		consumeWindowMessage(true, false)
@@ -2685,7 +3214,7 @@ function guardKeys(isOpen, isFree)
 	end)
 end
 if addEventHandler then
-	guardKeys(function() return window.v end)
+	guardKeys(function() return window.v end, function(key) return hotkey.waiting or key == hotkey.key end)
 	-- Текст набирают в окне SAMP с полем ввода: игра его уже не слушает, а горячие клавиши других скриптов сработали бы
 	addEventHandler("onWindowMessage", function(message, key)
 		if message ~= 0x100 or key == 0x1B or key == 0x0D or not isSampAvailable() or not sampIsDialogActive() then return end
@@ -2714,19 +3243,37 @@ function freeCursor(open)
 	showCursor(false, false)
 end
 
+function hotkey.toggle()
+	window.v = not window.v
+	hotkey.waiting = false
+	if window.v then
+		fileInfo = {}
+		loadList()
+	end
+end
+
+local function onCommand(param)
+	if (param or ""):lower():match("^%s*update%s*$") then
+		if #outdated() > 0 then return updateAll() end
+		return chat(L(fresh.checkedAt and "noupdates" or "stillchecking"))
+	end
+	hotkey.toggle()
+end
+
 function main()
 	if not isSampLoaded() or not isSampfuncsLoaded() then return end
 	while not isSampAvailable() do wait(100) end
-	sampRegisterChatCommand(COMMAND, function()
-		window.v = not window.v
-		if window.v then
-			fileInfo = {}
-			loadList()
-		end
-	end)
+	if sampRegisterChatCommand(COMMAND, onCommand) == false then
+		local busy = COMMAND
+		COMMAND = "slist"
+		sampRegisterChatCommand(COMMAND, onCommand)
+		chat(L"fallback":format(busy, COMMAND))
+	end
 	chat(L"loaded":format(thisScript().version, COMMAND))
 	readLog()
+	lua_thread.create(stats.work)
 	checkUpdate(true)
+	loadList() -- и сразу проверяем версии установленных скриптов
 	while true do
 		wait(0)
 		imgui.Process = window.v
