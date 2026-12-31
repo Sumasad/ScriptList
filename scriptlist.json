@@ -63,6 +63,16 @@
         "uk": "Копіює рядки чату, працює і з чатом лаунчера.\nВідкрийте чат і натисніть праву кнопку миші: з'явиться список останніх рядків, натиснутий копіюється в буфер обміну.\nAlt + стрілки вліво і вправо вставляють рядки прямо в поле вводу.\n/copychat - налаштування: клавіші, права кнопка, колір, кількість рядків і розмір шрифту\nЯкщо був старий CLEO-скрипт CopyTextChat.cs, приберіть його і перезапустіть гру.\nПотрібен SAMPFUNCS.",
         "en": "Copies chat lines, works with the launcher chat too.\nOpen the chat and press the right mouse button: a list of the latest lines appears, the clicked one is copied to the clipboard.\nAlt + Left and Right arrows put lines straight into the input field.\n/copychat - settings: keys, right button, color, number of lines and font size\nIf you had the old CLEO script CopyTextChat.cs, remove it and restart the game.\nNeeds SAMPFUNCS."
       }
+    },
+    {
+      "name": "PointsNews",
+      "file": "PointsNews.lua",
+      "category": "org",
+      "about": {
+        "ru": "Удобный скрипт для подсчёта баллов в новостых организий.\nАктивация - /points",
+        "uk": "Удобный скрипт для подсчёта баллов в новостых организий.\nАктивация - /points",
+        "en": "Удобный скрипт для подсчёта баллов в новостых организий.\nАктивация - /points"
+      }
     }
   ]
 }
