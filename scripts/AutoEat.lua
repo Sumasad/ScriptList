@@ -1,5 +1,5 @@
 script_name("AutoEat")
-script_version("1.9")
+script_version("1.9.1")
 script_description("Samp-RP: ест выбранную еду через /eat, когда сытость упала до заданной. Меню: /aeat")
 
 require "lib.moonloader"
@@ -626,6 +626,24 @@ local function toggleMenu(arg)
 	if window.v and #foods == 0 then requestFoods() end
 end
 
+-- Курсор окна прячет поток imgui, а он остановится вместе со скриптом
+function onScriptTerminate(s)
+	if s == thisScript() and imgui.Process then
+		imgui.Process = false
+		showCursor(false, false)
+	end
+end
+
+-- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
+local freed = { count = 0 }
+function freeCursor(open)
+	freed.at = freed.at or os.clock()
+	if freed.count == 4 or os.clock() - freed.at < 0.5 then return end
+	freed.at, freed.count = os.clock(), freed.count + 1
+	if open or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() or sampIsCursorActive() or sampGetCursorMode() ~= 0 then return end
+	showCursor(false, false)
+end
+
 function main()
 	if not isSampLoaded() or not isSampfuncsLoaded() then return end
 	while not isSampAvailable() do wait(100) end
@@ -642,6 +660,7 @@ function main()
 	while true do
 		wait(0)
 		imgui.Process = window.v
+		freeCursor(window.v)
 		watch()
 		tick()
 		if saveAt and os.clock() >= saveAt then

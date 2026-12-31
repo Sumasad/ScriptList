@@ -1,5 +1,5 @@
 script_name("Rubin Jobs")
-script_version("1.1")
+script_version("1.2")
 script_authors("TWIX EMPIRES", "Serhiy_Rubin")
 script_description("Помощники для работ Samp-Rp в одном скрипте. Меню: /jobs")
 
@@ -6734,6 +6734,10 @@ settings.load()
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "1.2",
+		ru = { "Курсор больше не остается на экране, если скрипт обновился или перезапустился при открытом меню" },
+		uk = { "Курсор більше не залишається на екрані, якщо скрипт оновився або перезапустився при відкритому меню" },
+		en = { "The cursor no longer stays on the screen when the script is updated or restarted with the menu open" } },
 	{ "1.1",
 		ru = {
 			"Зерновоз: меню само видит, где вы: порт, ферма или склад урожая, и показывает только нужные кнопки",
@@ -8333,10 +8337,25 @@ function onWindowMessage(message, key)
 	end
 end
 
+-- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
+local freed = { count = 0 }
+function freeCursor(open)
+	freed.at = freed.at or os.clock()
+	if freed.count == 4 or os.clock() - freed.at < 0.5 then return end
+	freed.at, freed.count = os.clock(), freed.count + 1
+	if open or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() or sampIsCursorActive() or sampGetCursorMode() ~= 0 then return end
+	showCursor(false, false)
+end
+
 -- Скрипт остановили, пока игрок держал кнопку: возвращаем управление мышью
 function onScriptTerminate(s)
 	if s == thisScript() then
 		hud.showCursor(false)
+		-- курсор окна прячет поток imgui, а он остановится вместе со скриптом
+		if imgui.Process and imgui.ShowCursor then
+			imgui.Process = false
+			showCursor(false, false)
+		end
 		for _, job in ipairs(jobs) do if job.run then farewell(job.run) end end
 		if settings.changedAt then settings.save() end
 	end
@@ -8354,6 +8373,7 @@ function main()
 		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then
 			settings.save()
 		end
+		freeCursor(window.v or dialog.open ~= nil)
 		who.step()
 		outbox.step()
 		local busy = window.v or dialog.open ~= nil or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive()

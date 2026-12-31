@@ -1,6 +1,6 @@
 script_name('CorrectionWords')
 script_authors('TWIX EMPIRES')
-script_version('2.8')
+script_version('2.8.1')
 
 require 'lib.moonloader'
 local hasEvents, sampev = pcall(require, "lib.samp.events")
@@ -980,6 +980,24 @@ local function hint_command()
   msg('Подсказки были ' .. (settings.main.hint == 1 and '{008000}включены' or '{800000}отключены'))
 end
 
+-- Курсор окна прячет поток imgui, а он остановится вместе со скриптом
+function onScriptTerminate(s)
+  if s == thisScript() and imgui.Process then
+    imgui.Process = false
+    showCursor(false, false)
+  end
+end
+
+-- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
+local freed = { count = 0 }
+function freeCursor(open)
+	freed.at = freed.at or os.clock()
+	if freed.count == 4 or os.clock() - freed.at < 0.5 then return end
+	freed.at, freed.count = os.clock(), freed.count + 1
+	if open or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() or sampIsCursorActive() or sampGetCursorMode() ~= 0 then return end
+	showCursor(false, false)
+end
+
 function main()
   if not isSampfuncsLoaded() or not isSampLoaded() then return end
   while not isSampAvailable() do wait(100) end
@@ -998,6 +1016,7 @@ function main()
   while true do
     wait(0)
     imgui.Process = window.v
+    freeCursor(window.v)
     if save_at and os.clock() >= save_at then
       save_at = nil
       save()
