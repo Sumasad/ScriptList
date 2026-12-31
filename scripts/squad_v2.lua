@@ -1,7 +1,6 @@
 script_author("snowman aka 1lyad")
 script_name("squad v2")
-script_version("2.0")
-script_version("2.0")
+script_version("2.1")
 script_version_number(2)
 script_dependencies("SAMP.lua") -- https://blast.hk/threads/14624/
 script_url("https://blast.hk/threads/47655/")
@@ -33,6 +32,25 @@ local dialog_text = "{ffcece}/squad.active\t{ffffff}Âêëş÷èòü / Âûêëş÷èòü ñêğèïò\
 {ffcece}/squad.update_time\t{ffffff}Óñòàíîâèòü âğåìÿ àâòîîáíîâëåíèÿ ñïèñêà\
 {ffcece}/squad.chat_text\t{ffffff}Èçìåíèòü òåêñò ğàöèè"
 
+-- Ìåíş /squad.help: âûáğàííàÿ ñòğîêà ñğàçó âûïîëíÿåò ñâîş êîìàíäó. Ïîğÿäîê òàêîé æå, êàê â dialog_text.
+-- Âòîğîå çíà÷åíèå - ïîäñêàçêà äëÿ êîìàíä, êîòîğûì íóæíî ÷òî-òî ââåñòè
+local menu = {
+	id = 27510, input = 27511, confirm = 27512,
+	{ "active" },
+	{ "pos" },
+	{ "text", "Ââåäèòå íîâûé òåêñò øàïêè:" },
+	{ "style", "Ââåäèòå ôëàãè øğèôòà ÷èñëîì (ñòàíäàğòíî 13):" },
+	{ "size", "Ââåäèòå ğàçìåğ øğèôòà ÷èñëîì (ñòàíäàğòíî 13):" },
+	{ "font", "Ââåäèòå íàçâàíèå øğèôòà (ñòàíäàğòíî Trebuchet MS):" },
+	{ "reset" },
+	{ "chat", "Ââåäèòå êîä öâåòà ÷àòà /fs, íàïğèìåğ 00CEC7:" },
+	{ "notf", "Ââåäèòå êîä öâåòà îïîâåùåíèé, íàïğèìåğ 9FCCC9:" },
+	{ "type" },
+	{ "update" },
+	{ "update_time", "Ââåäèòå âğåìÿ àâòîîáíîâëåíèÿ â ñåêóíäàõ, îò 5 äî 300. -1 âûêëş÷àåò:" },
+	{ "chat_text", "Ââåäèòå íîâûé òåêñò ğàöèè. 0 óáèğàåò åãî:" },
+}
+
 register_chat_command = {
 	["type"] = function()
 		if set.settings.type == 2 then
@@ -60,7 +78,7 @@ register_chat_command = {
 				elseif num == -1 then
 					AddInfoText("Âû óñïåøíî âûêëş÷èëè àâòîîáíîâëåíèå ñïèñêà squad")
 					set.settings.autoupdate = num
-				elseif num >= 5 and num <= 31 then
+				elseif num >= 5 and num <= 300 then
 					AddInfoText("Ñïèñîê áóäåò îáíîâëÿòüñÿ êàæäûå", num.." sec")
 					set.settings.autoupdate = num
 				end
@@ -183,7 +201,7 @@ register_chat_command = {
 		end
     end,
     ["help"] = function(param)
-        sampShowDialog(0, "[samp-rp] new squad list by ilyad.", dialog_text, "SPASIBO", "", 4)
+        sampShowDialog(menu.id, "[samp-rp] new squad list by ilyad.", dialog_text, "Âûáğàòü", "Çàêğûòü", 4)
     end
 }
 
@@ -236,12 +254,8 @@ function main()
 	while true do
 		wait(0)
 		local dialog_title = sampGetDialogCaption()
-		if dialog_title == "[samp-rp] new squad list by ilyad." then
-			local result, button, list, input = sampHasDialogRespond(0)
-			if result then
-				sampShowDialog(1, "[samp-rp] new squad list by 1lyad.", "{FFFFFF}DA POJALUYSTA DRUJIWE!) LIKE EBANI NA POST NA BH\nA TO SKACHAL, A LIKE NE POSTAVIL((( KTO TAK DELAET?", "NU OK)", "", 0)
-			end
-		elseif dialog_title == "Ñôîòîãğàôèğîâàòü ğàáî÷èõ" or dialog_title == "Ñôîòîãğàôèğîâàòü ãîñ. ñëóæàùèõ" then
+		menu.check()
+		if dialog_title == "Ñôîòîãğàôèğîâàòü ğàáî÷èõ" or dialog_title == "Ñôîòîãğàôèğîâàòü ãîñ. ñëóæàùèõ" then
 			local result, button, list, input = sampHasDialogRespond(0)
 			if button == 0 then show_dialog(0) end
 		end
@@ -284,6 +298,38 @@ function main()
 				end
 			end
 		end
+	end
+end
+
+function menu.run(command, param)
+	-- êíîïêà ìûøè, êîòîğîé âûáğàëè ñòğîêó, åùå ìîæåò áûòü çàæàòà: /squad.pos ïğèíÿë áû åå çà ñîõğàíåíèå
+	repeat wait(100) until not isKeyDown(0x01)
+	if command == "pos" and not set.settings.isactive then return AddInfoText("Ñíà÷àëà âêëş÷èòå ñêğèïò:", "/squad.active") end
+	register_chat_command[command](param or "")
+end
+
+function menu.check()
+	local result, button, list = sampHasDialogRespond(menu.id)
+	if result then
+		local item = menu[list + 1]
+		if button ~= 1 then
+			sampShowDialog(1, "[samp-rp] new squad list by 1lyad.", "{FFFFFF}DA POJALUYSTA DRUJIWE!) LIKE EBANI NA POST NA BH\nA TO SKACHAL, A LIKE NE POSTAVIL((( KTO TAK DELAET?", "NU OK)", "", 0)
+		elseif item and item[2] then
+			menu.command = item[1]
+			sampShowDialog(menu.input, "/squad."..item[1], "{FFFFFF}"..item[2], "Ãîòîâî", "Íàçàä", 1)
+		elseif item and item[1] == "reset" then
+			sampShowDialog(menu.confirm, "/squad.reset", "{FFFFFF}Âåğíóòü ñòàíäàğòíûå íàñòğîéêè?", "Äà", "Íàçàä", 0)
+		elseif item then
+			menu.run(item[1])
+		end
+	end
+	local result, button, _, input = sampHasDialogRespond(menu.input)
+	if result then
+		if button == 1 then menu.run(menu.command, input) else register_chat_command.help() end
+	end
+	local result, button = sampHasDialogRespond(menu.confirm)
+	if result then
+		if button == 1 then menu.run("reset") else register_chat_command.help() end
 	end
 end
 
