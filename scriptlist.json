@@ -35,8 +35,23 @@
         "en": "Six job helpers in one script: mechanic, electrician, food delivery, grain delivery, taxi driver and trucker. The right one turns on by your job. Based on the Rubin Mods scripts, with the author's permission."
       },
       "commands": [
-        { "key": "/jobs", "ru": "главное меню: работы, настройки и команды", "uk": "головне меню: роботи, налаштування та команди", "en": "main menu: jobs, settings and commands" }
+        {
+          "key": "/jobs",
+          "ru": "главное меню: работы, настройки и команды",
+          "uk": "головне меню: роботи, налаштування та команди",
+          "en": "main menu: jobs, settings and commands"
+        }
       ]
+    },
+    {
+      "name": "squad v2",
+      "file": "squad_v2.lua",
+      "category": "other",
+      "about": {
+        "ru": "Список сквада на экране: ники, ID, цвет, онлайн, а в режиме 2 ещё AFK и SLEEP.\n/squad.help - меню команд\n/squad.active - вкл/выкл\n/squad.pos - переместить список\n/squad.type - сменить режим\n/squad.text, /squad.font, /squad.size - шапка, шрифт, размер\n/squad.chat, /squad.notf - цвета чата и оповещений\n/squad.reset - сброс настроек\nНе работает список? Переподключитесь в сквад: выйдите и зайдите снова.\nНужны SAMPFUNCS и SAMP.lua.\nАвтор: snowman aka 1lyad",
+        "uk": "Список сквада на экране: ники, ID, цвет, онлайн, а в режиме 2 ещё AFK и SLEEP.\n/squad.help - меню команд\n/squad.active - вкл/выкл\n/squad.pos - переместить список\n/squad.type - сменить режим\n/squad.text, /squad.font, /squad.size - шапка, шрифт, размер\n/squad.chat, /squad.notf - цвета чата и оповещений\n/squad.reset - сброс настроек\nНе работает список? Переподключитесь в сквад: выйдите и зайдите снова.\nНужны SAMPFUNCS и SAMP.lua.\nАвтор: snowman aka 1lyad",
+        "en": "Список сквада на экране: ники, ID, цвет, онлайн, а в режиме 2 ещё AFK и SLEEP.\n/squad.help - меню команд\n/squad.active - вкл/выкл\n/squad.pos - переместить список\n/squad.type - сменить режим\n/squad.text, /squad.font, /squad.size - шапка, шрифт, размер\n/squad.chat, /squad.notf - цвета чата и оповещений\n/squad.reset - сброс настроек\nНе работает список? Переподключитесь в сквад: выйдите и зайдите снова.\nНужны SAMPFUNCS и SAMP.lua.\nАвтор: snowman aka 1lyad"
+      }
     }
   ]
 }
