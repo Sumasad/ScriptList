@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.2.1")
+script_version("2.2.2")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -177,7 +177,7 @@ local texts = {
 		events = "Мероприятия", events_about = "Центр развлечений",
 		search = "Поиск по названию или автору", notfound = "Ничего не найдено.", update = "Обновить", restart = "Перезагрузить скрипт", check = "Проверить обновление", current = "У вас последняя версия", available = "Доступна версия %s", installing = "Обновление...",
 		nocheck = "Не удалось проверить версию", newversion = "Вышла версия %s. Обновить: {6AB1FF}/%s{FFFFFF}, страница «О скрипте»",
-		ideapage = "Написать автору", ideahint = "Есть идея, пожелание или нашли ошибку? Напишите, сообщение придет автору в Discord.", ideanick = "Вместе с текстом отправится ваш ник. Не пишите здесь пароли.",
+		ideapage = "Написать автору", kind_idea = "Предложение", kind_bug = "Ошибка", ideahint = "Есть идея, пожелание или нашли ошибку? Напишите, сообщение придет автору в Discord.", ideanick = "Вместе с текстом отправится ваш ник. Не пишите здесь пароли.",
 		ideasent = "Сообщение отправлено. Спасибо!", ideaempty = "Напишите хотя бы пару слов.", ideapause = "Следующее сообщение можно отправить через минуту.", idealimit = "На сегодня лимит сообщений исчерпан.", ideaclosed = "Отправка сейчас недоступна. Проверьте интернет.",
 		aboutpage = "О скрипте", changes = "Что изменилось", creator = "Создатель сборника", credits = "Авторы отдельных скриптов указаны в их описании.",
 		look = "Оформление", newstyle = "Создать свой стиль", mystyle = "Мой стиль", stylename = "Название",
@@ -233,7 +233,7 @@ local texts = {
 		events = "Заходи", events_about = "Центр розваг",
 		search = "Пошук за назвою або автором", notfound = "Нічого не знайдено.", update = "Оновити", restart = "Перезавантажити скрипт", check = "Перевірити оновлення", current = "У вас остання версія", available = "Доступна версія %s", installing = "Оновлення...",
 		nocheck = "Не вдалося перевірити версію", newversion = "Вийшла версія %s. Оновити: {6AB1FF}/%s{FFFFFF}, сторінка «Про скрипт»",
-		ideapage = "Написати автору", ideahint = "Маєте ідею, побажання або знайшли помилку? Напишіть, повідомлення прийде автору в Discord.", ideanick = "Разом із текстом надішлеться ваш нік. Не пишіть тут паролі.",
+		ideapage = "Написати автору", kind_idea = "Пропозиція", kind_bug = "Помилка", ideahint = "Маєте ідею, побажання або знайшли помилку? Напишіть, повідомлення прийде автору в Discord.", ideanick = "Разом із текстом надішлеться ваш нік. Не пишіть тут паролі.",
 		ideasent = "Повідомлення надіслано. Дякуємо!", ideaempty = "Напишіть хоча б кілька слів.", ideapause = "Наступне повідомлення можна надіслати за хвилину.", idealimit = "На сьогодні ліміт повідомлень вичерпано.", ideaclosed = "Надсилання зараз недоступне. Перевірте інтернет.",
 		aboutpage = "Про скрипт", changes = "Що змінилося", creator = "Автор збірника", credits = "Автори окремих скриптів вказані в їхньому описі.",
 		look = "Оформлення", newstyle = "Створити свій стиль", mystyle = "Мій стиль", stylename = "Назва",
@@ -289,7 +289,7 @@ local texts = {
 		events = "Events", events_about = "Entertainment center",
 		search = "Search by name or author", notfound = "Nothing found.", update = "Update", restart = "Reload the script", check = "Check for updates", current = "You have the latest version", available = "Version %s is available", installing = "Updating...",
 		nocheck = "Could not check the version", newversion = "Version %s is out. To update: {6AB1FF}/%s{FFFFFF}, the About page",
-		ideapage = "Write to the author", ideahint = "Have an idea, a wish or found a bug? Write it down, the author will get it in Discord.", ideanick = "Your nickname is sent with the text. Do not write passwords here.",
+		ideapage = "Write to the author", kind_idea = "Suggestion", kind_bug = "Bug", ideahint = "Have an idea, a wish or found a bug? Write it down, the author will get it in Discord.", ideanick = "Your nickname is sent with the text. Do not write passwords here.",
 		ideasent = "The message is sent. Thank you!", ideaempty = "Write at least a few words.", ideapause = "You can send the next message in a minute.", idealimit = "The limit of messages for today is reached.", ideaclosed = "Sending is not available now. Check your internet connection.",
 		aboutpage = "About", changes = "What changed", creator = "Collection created by", credits = "Authors of individual scripts are named in their descriptions.",
 		look = "Appearance", newstyle = "Create your own style", mystyle = "My style", stylename = "Name",
@@ -2070,14 +2070,14 @@ end
 
 ---- Страница «Написать автору»: пожелание или ошибка уходит автору в Discord
 
-local idea = { text = imgui.ImBuffer(2000), state = nil, sentAt = nil } -- state: nil, "sending" или ключ текста
+local idea = { text = imgui.ImBuffer(2000), kind = "idea", state = nil, sentAt = nil } -- state: nil, "sending" или ключ текста
 
 local function sendIdea()
 	idea.state = "sending"
 	lua_thread.create(function()
 		local ok, code = pcall(function()
 			local _, id = sampGetPlayerIdByCharHandle(PLAYER_PED)
-			return post(submitUrl, ('{"idea":"%s","nick":"%s"}'):format(base64(idea.text.v), base64(sampGetPlayerNickname(id) or "")))
+			return post(submitUrl, ('{"kind":"%s","idea":"%s","nick":"%s"}'):format(idea.kind, base64(idea.text.v), base64(sampGetPlayerNickname(id) or "")))
 		end)
 		if not ok then log("Ошибка отправки: "..tostring(code)) end
 		idea.state = ok and (code == 200 and "ideasent" or code == 429 and "idealimit") or "unsent"
@@ -2097,6 +2097,10 @@ local function drawIdea()
 		elseif idea.state == "sending" then
 			colored(color.accent, L"sending")
 		else
+			for i, id in ipairs{ "idea", "bug" } do
+				if i > 1 then imgui.SameLine() end
+				if imgui.RadioButton(L("kind_"..id).."##kind", idea.kind == id) then idea.kind = id end
+			end
 			imgui.InputTextMultiline("##ideatext", idea.text, imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 200))
 			imgui.PushStyleColor(imgui.Col.Text, color.muted)
 			wrapped(L"ideanick")
@@ -2309,6 +2313,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.2.2",
+		ru = { "Курсор больше не остается на экране, если скрипт обновился или перезапустился при открытом меню", "На странице «Написать автору» можно выбрать, предложение это или ошибка" },
+		uk = { "Курсор більше не залишається на екрані, якщо скрипт оновився або перезапустився при відкритому меню", "На сторінці «Написати автору» можна вибрати, пропозиція це чи помилка" },
+		en = { "The cursor no longer stays on the screen when the script is updated or restarted with the menu open", "On the \"Write to the author\" page you can choose a suggestion or a bug" } },
 	{ "2.2.1",
 		ru = { "Окно меню больше нельзя вытащить за край экрана" },
 		uk = { "Вікно меню більше не можна витягнути за край екрана" },
@@ -2616,7 +2624,25 @@ function onWindowMessage(message, key)
 	end
 end
 
+-- Курсор окна прячет поток imgui, а он остановится вместе со скриптом
+function onScriptTerminate(s)
+	if s == thisScript() and imgui.Process then
+		imgui.Process = false
+		showCursor(false, false)
+	end
+end
+
 settings.load()
+
+-- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
+local freed = { count = 0 }
+function freeCursor(open)
+	freed.at = freed.at or os.clock()
+	if freed.count == 4 or os.clock() - freed.at < 0.5 then return end
+	freed.at, freed.count = os.clock(), freed.count + 1
+	if open or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() or sampIsCursorActive() or sampGetCursorMode() ~= 0 then return end
+	showCursor(false, false)
+end
 
 function main()
 	if not isSampLoaded() or not isSampfuncsLoaded() then return end
@@ -2634,6 +2660,7 @@ function main()
 	while true do
 		wait(0)
 		imgui.Process = window.v
+		freeCursor(window.v)
 		-- пока ползунок двигают, файл не трогаем
 		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then settings.save() end
 	end
