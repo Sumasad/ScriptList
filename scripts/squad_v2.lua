@@ -1,6 +1,6 @@
 script_author("snowman aka 1lyad")
 script_name("squad v2")
-script_version("2.1")
+script_version("2.2")
 script_version_number(2)
 script_dependencies("SAMP.lua") -- https://blast.hk/threads/14624/
 script_url("https://blast.hk/threads/47655/")
@@ -216,20 +216,21 @@ function main()
 		wait(0)
 			if sampTextdrawIsExists(set.settings.squadid) then
 				if set.settings.isactive and sampIsChatVisible() and not sampIsScoreboardOpen() and not isKeyDown(0x79) and not isKeyDown(0x74) then
+					local x, y = listPlace()
 					if set.settings.type == 1 then 
-						renderFontDrawText(squad_font, set.settings.text, set.settings.x, set.settings.y, 0xFFFFFFFF)
+						renderFontDrawText(squad_font, set.settings.text, x, y, 0xFFFFFFFF)
 						for i, val in ipairs(squadmembers) do
 							local playerid, nick = tonumber(squadmembers[i][1]), squadmembers[i][2]
 							if playerid ~= nil then
 								local hex = ('%x'):format(sampGetPlayerColor(playerid)):sub(3)
 								if hex == "ffff" then hex = "ffffff" end
 								local text = "{"..hex.."}"..nick.." ("..playerid..")"
-								renderFontDrawText(squad_font, text, set.settings.x, set.settings.y + (set.settings.text_size + 6) * i, 0xFFFFFFFF)
+								renderFontDrawText(squad_font, text, x, y + (set.settings.text_size + 6) * i, 0xFFFFFFFF)
 							end
 						end
-						renderFontDrawText(squad_font, "online: "..#squadmembers, set.settings.x, set.settings.y + (set.settings.text_size + 6) * (#squadmembers + 1), 0xFFFFFFFF)
+						renderFontDrawText(squad_font, "online: "..#squadmembers, x, y + (set.settings.text_size + 6) * (#squadmembers + 1), 0xFFFFFFFF)
 					else
-						renderFontDrawText(squad_font, set.settings.text, set.settings.x, set.settings.y, 0xFFFFFFFF)
+						renderFontDrawText(squad_font, set.settings.text, x, y, 0xFFFFFFFF)
 						for i, val in ipairs(squadmembers) do
 							local playerid, nick, sleep, afk = tonumber(squadmembers[i][1]), squadmembers[i][2], tonumber(squadmembers[i][3]), tonumber(squadmembers[i][4])
 							if playerid ~= nil then
@@ -242,10 +243,10 @@ function main()
 								if afk > 0 then
 									text = text.." afk: "..afk
 								end
-								renderFontDrawText(squad_font, text, set.settings.x, set.settings.y + (set.settings.text_size + 6) * i, 0xFFFFFFFF)
+								renderFontDrawText(squad_font, text, x, y + (set.settings.text_size + 6) * i, 0xFFFFFFFF)
 							end
 						end
-						renderFontDrawText(squad_font, "online: "..#squadmembers, set.settings.x, set.settings.y + (set.settings.text_size + 6) * (#squadmembers + 1), 0xFFFFFFFF)
+						renderFontDrawText(squad_font, "online: "..#squadmembers, x, y + (set.settings.text_size + 6) * (#squadmembers + 1), 0xFFFFFFFF)
 					end
 				end
 			end
@@ -255,6 +256,7 @@ function main()
 		wait(0)
 		local dialog_title = sampGetDialogCaption()
 		menu.check()
+		findSquad()
 		if dialog_title == "Сфотографировать рабочих" or dialog_title == "Сфотографировать гос. служащих" then
 			local result, button, list, input = sampHasDialogRespond(0)
 			if button == 0 then show_dialog(0) end
@@ -297,6 +299,37 @@ function main()
 					end
 				end
 			end
+		end
+	end
+end
+
+-- Место списка: если сохраненная точка за краем экрана (сменилось разрешение), сдвигает список внутрь. Настройку не меняет
+function listPlace()
+	local width, height = getScreenResolution()
+	local w = renderGetFontDrawTextLength(squad_font, (tostring(set.settings.text):gsub("{%x%x%x%x%x%x}", "")))
+	for _, val in ipairs(squadmembers) do
+		local text = val[2].." ("..tostring(val[1])..")"
+		if (tonumber(val[3]) or 0) > 0 then text = text.." s: "..val[3] end
+		if (tonumber(val[4]) or 0) > 0 then text = text.." afk: "..val[4] end
+		w = math.max(w, renderGetFontDrawTextLength(squad_font, text))
+	end
+	local h = (set.settings.text_size + 6) * (#squadmembers + 2)
+	return math.max(0, math.min(set.settings.x, width - w - 5)), math.max(0, math.min(set.settings.y, height - h - 5))
+end
+
+-- Сервер присылает список один раз, при входе в сквад. Если скрипт загрузили позже, ищем уже показанный
+local searchAt = 0
+function findSquad()
+	if os.clock() < searchAt then return end
+	searchAt = os.clock() + 1
+	local function isSquad(id) return sampTextdrawIsExists(id) and tostring(sampTextdrawGetString(id)):find("SQUAD", 1, true) end
+	if isSquad(set.settings.squadid) then return end
+	for id = 0, 2303 do
+		if isSquad(id) then
+			set.settings.squadid = id
+			squadmembers = {}
+			inicfg.save(set, "squad v2")
+			return
 		end
 	end
 end
