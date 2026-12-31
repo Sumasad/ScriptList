@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.2.2")
+script_version("2.3.0")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -2313,6 +2313,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.3.0",
+		ru = { "Пока открыто меню, клавиши больше не срабатывают в игре и других скриптах, а чат не открывается" },
+		uk = { "Поки відкрите меню, клавіші більше не спрацьовують у грі та інших скриптах, а чат не відкривається" },
+		en = { "While the menu is open, keys no longer act in the game and other scripts, and the chat does not open" } },
 	{ "2.2.2",
 		ru = { "Курсор больше не остается на экране, если скрипт обновился или перезапустился при открытом меню", "На странице «Написать автору» можно выбрать, предложение это или ошибка" },
 		uk = { "Курсор більше не залишається на екрані, якщо скрипт оновився або перезапустився при відкритому меню", "На сторінці «Написати автору» можна вибрати, пропозиція це чи помилка" },
@@ -2624,6 +2628,72 @@ function onWindowMessage(message, key)
 	end
 end
 
+-- Чат SAMP открывается раньше, чем клавиша доходит до скриптов: лаунчер читает ее первым. Поэтому, пока открыто окно,
+-- закрываем саму функцию открытия чата (CInput::Open, только SA-MP 0.3.7 R1), а потом возвращаем ее первый байт
+do
+	local memory = require "memory"
+	local place, saved
+	function holdChat(open)
+		if place == nil then
+			local base = getModuleHandle("samp.dll") or 0
+			if base == 0 then return end
+			local header = base + memory.getint32(base + 0x3C, true)
+			place = memory.getuint32(header + 0x28, true) == 0x31DF13 and base + 0x657E0
+		end
+		if not place then return end
+		local now = memory.getuint8(place, true)
+		if open then
+			-- 0x83 - обычное начало функции, 0xE9 - перехват лаунчера. 0xC3 значит, что чат уже придержал другой наш скрипт
+			if now == 0x83 or now == 0xE9 then
+				saved = now
+				memory.setuint8(place, 0xC3, true)
+			end
+		elseif saved then
+			if now == 0xC3 then memory.setuint8(place, saved, true) end
+			saved = nil
+		end
+	end
+	addEventHandler("onScriptTerminate", function(s) if s == thisScript() then holdChat(false) end end)
+end
+-- Пока открыто окно, клавиши не доходят до игры, лаунчера и других скриптов, даже если поле ввода потеряло фокус.
+-- isOpen() - открыто ли окно, isFree(key) - клавиши, которые нужны самому скрипту
+function guardKeys(isOpen, isFree)
+	local caught = {} -- нажатия, которые мы забрали: их отпускание тоже никому не нужно
+	addEventHandler("onWindowMessage", function(message, key)
+		if message == 0x008 then caught = {} end -- окно игры потеряло фокус
+		if message < 0x100 or message > 0x109 then return end
+		if message == 0x101 or message == 0x105 then
+			if caught[key] then
+				caught[key] = nil
+				consumeWindowMessage(true, true)
+			end
+			return -- клавишу зажали еще до открытия окна: игра должна узнать, что ее отпустили
+		end
+		if not isOpen() or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() then return end
+		if message == 0x100 or message == 0x104 then
+			-- Esc, Shift, Ctrl, Alt, Win, снимок экрана F8, Alt + Tab и Alt + F4 работают как обычно
+			if key == 0x1B or key >= 0x10 and key <= 0x12 or key == 0x5B or key == 0x5C or key == 0x77 or message == 0x104 and (key == 0x09 or key == 0x73) then return end
+			if isFree and isFree(key) then return end
+			imgui.SwitchContext()
+			if imgui.GetIO().WantCaptureKeyboard then return end -- поле ввода активно, клавишу заберет сама библиотека окон
+			caught[key] = true
+		else
+			imgui.SwitchContext()
+			if imgui.GetIO().WantCaptureKeyboard then return end
+		end
+		consumeWindowMessage(true, true)
+	end)
+end
+if addEventHandler then
+	guardKeys(function() return window.v end)
+	-- Текст набирают в окне SAMP с полем ввода: игра его уже не слушает, а горячие клавиши других скриптов сработали бы
+	addEventHandler("onWindowMessage", function(message, key)
+		if message ~= 0x100 or key == 0x1B or key == 0x0D or not isSampAvailable() or not sampIsDialogActive() then return end
+		local kind = sampGetCurrentDialogType()
+		if kind == 1 or kind == 3 then consumeWindowMessage(false, true) end
+	end)
+end
+
 -- Курсор окна прячет поток imgui, а он остановится вместе со скриптом
 function onScriptTerminate(s)
 	if s == thisScript() and imgui.Process then
@@ -2661,6 +2731,7 @@ function main()
 		wait(0)
 		imgui.Process = window.v
 		freeCursor(window.v)
+		holdChat(window.v)
 		-- пока ползунок двигают, файл не трогаем
 		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then settings.save() end
 	end
