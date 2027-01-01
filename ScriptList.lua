@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.4.2")
+script_version("2.5.0")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -196,6 +196,15 @@ local texts = {
 		map_gift = "Готовая карта. Скачайте ее, посмотрите и установите.", map_giftget = "Скачать", map_giftmark = "скачать", map_giftwait = "Скачиваю карту...", map_giftbad = "Не удалось скачать карту. Проверьте интернет и попробуйте еще раз.",
 		map_share = "Поделиться картой", map_sharehint = "Друг получит код и скачает карту прямо в меню.", map_code = "Код карты", map_codehint = "Друг вводит код здесь же, в поле «Код от друга». Код работает 14 дней.",
 		map_copied = "Код карты %s скопирован. Друг вводит его в меню: «Настройки», «Карта», «Код от друга».", map_codebad = "Карта не найдена. Проверьте код и интернет.", map_got = "Карта скачана.",
+		map_again = "Установить заново", map_auto = "Карта по сезону", map_auto_about = "Сама ставит карту Mia Twix для времени года", map_autoready = "Карта для нового сезона готова. Она появится, когда вы выйдете из игры и зайдете снова.",
+		marks = "Мои метки", marks_show = "Показывать в игре", marks_show_about = "Флажки в меню Esc и на мини-карте рядом с местом", marks_point = "Место, выбранное на карте", marks_here = "Там, где вы сейчас", marks_inside = "Вы в здании. Нажмите на карту.",
+		marks_add = "Поставить метку", marks_mine = "Взять мое место", marks_none = "Меток пока нет. Напишите название и нажмите кнопку. Чтобы выбрать другое место, нажмите на карту.",
+		marks_full = "Меток уже 50, удалите лишние.", marks_noname = "Напишите название метки.", marks_noplace = "Нажмите на карту, чтобы выбрать место.", marks_same = "Такая метка уже есть.",
+		marks_go = "Отметить в игре", marks_going = "Место отмечено на карте игры.", marks_delete = "Удалить метку", marks_share = "Поделиться метками", marks_take = "Добавить из буфера обмена",
+		marks_copied = "Код меток скопирован, отправьте его другу. Друг копирует код и нажимает «Добавить из буфера обмена».", marks_taken = "Добавлено меток: %d.", marks_bad = "В буфере обмена нет кода меток. Скопируйте его целиком, он начинается с SLM1.",
+		suspectchat = "В прошлый раз игра закрылась неожиданно. Незадолго до этого остановился %s. Подробнее: {6AB1FF}/%s", newchat = "В прошлый раз игра закрылась неожиданно. Недавно добавлены или обновлены: %s. Подробнее: {6AB1FF}/%s",
+		suspect_error = "В прошлый раз игра закрылась неожиданно, а этот скрипт остановился из-за ошибки меньше чем за минуту до этого. Возможно, дело в нем.", suspect_new = "В прошлый раз игра закрылась неожиданно, а этот скрипт недавно добавлен или обновлен. Возможно, дело в нем. Выключите его и проверьте, повторится ли.",
+		suspecttext = "Игра закрылась неожиданно, возможно, из-за этого скрипта.", suspecthide = "Скрыть",
 		map_shape = "Форма мини-карты", map_shape_about = "Меняется сразу", map_form_usual = "Обычная", map_form_round = "Круглая", map_form_square = "Квадратная",
 		fall = "Падающий снег", fall_about = "И все остальное: лепестки, листья, конфетти, салют",
 		s_winter = "Зима", s_spring = "Весна", s_summer = "Лето", s_autumn = "Осень",
@@ -286,6 +295,15 @@ local texts = {
 		map_gift = "Готова карта. Завантажте її, подивіться і встановіть.", map_giftget = "Завантажити", map_giftmark = "завантажити", map_giftwait = "Завантажую карту...", map_giftbad = "Не вдалося завантажити карту. Перевірте інтернет і спробуйте ще раз.",
 		map_share = "Поділитися картою", map_sharehint = "Друг отримає код і завантажить карту прямо в меню.", map_code = "Код карти", map_codehint = "Друг вводить код тут же, у полі «Код від друга». Код працює 14 днів.",
 		map_copied = "Код карти %s скопійовано. Друг вводить його в меню: «Налаштування», «Карта», «Код від друга».", map_codebad = "Карту не знайдено. Перевірте код та інтернет.", map_got = "Карту завантажено.",
+		map_again = "Встановити знову", map_auto = "Карта за сезоном", map_auto_about = "Сама ставить карту Mia Twix для пори року", map_autoready = "Карта для нового сезону готова. Вона з'явиться, коли ви вийдете з гри й зайдете знову.",
+		marks = "Мої мітки", marks_show = "Показувати у грі", marks_show_about = "Прапорці в меню Esc і на мінікарті поруч із місцем", marks_point = "Місце, вибране на карті", marks_here = "Там, де ви зараз", marks_inside = "Ви в будівлі. Натисніть на карту.",
+		marks_add = "Поставити мітку", marks_mine = "Взяти моє місце", marks_none = "Міток поки немає. Напишіть назву й натисніть кнопку. Щоб вибрати інше місце, натисніть на карту.",
+		marks_full = "Міток уже 50, видаліть зайві.", marks_noname = "Напишіть назву мітки.", marks_noplace = "Натисніть на карту, щоб вибрати місце.", marks_same = "Така мітка вже є.",
+		marks_go = "Позначити у грі", marks_going = "Місце позначено на карті гри.", marks_delete = "Видалити мітку", marks_share = "Поділитися мітками", marks_take = "Додати з буфера обміну",
+		marks_copied = "Код міток скопійовано, надішліть його другу. Друг копіює код і натискає «Додати з буфера обміну».", marks_taken = "Додано міток: %d.", marks_bad = "У буфері обміну немає коду міток. Скопіюйте його повністю, він починається з SLM1.",
+		suspectchat = "Минулого разу гра закрилася несподівано. Незадовго до цього зупинився %s. Докладніше: {6AB1FF}/%s", newchat = "Минулого разу гра закрилася несподівано. Нещодавно додано або оновлено: %s. Докладніше: {6AB1FF}/%s",
+		suspect_error = "Минулого разу гра закрилася несподівано, а цей скрипт зупинився через помилку менш ніж за хвилину до цього. Можливо, справа в ньому.", suspect_new = "Минулого разу гра закрилася несподівано, а цей скрипт нещодавно додано або оновлено. Можливо, справа в ньому. Вимкніть його й перевірте, чи повториться.",
+		suspecttext = "Гра закрилася несподівано, можливо, через цей скрипт.", suspecthide = "Сховати",
 		map_shape = "Форма мінікарти", map_shape_about = "Змінюється одразу", map_form_usual = "Звичайна", map_form_round = "Кругла", map_form_square = "Квадратна",
 		fall = "Падаючий сніг", fall_about = "Та все інше: пелюстки, листя, конфеті, салют",
 		s_winter = "Зима", s_spring = "Весна", s_summer = "Літо", s_autumn = "Осінь",
@@ -376,6 +394,15 @@ local texts = {
 		map_gift = "A ready-made map. Download it, have a look and install it.", map_giftget = "Download", map_giftmark = "download", map_giftwait = "Downloading the map...", map_giftbad = "Could not download the map. Check the internet and try again.",
 		map_share = "Share the map", map_sharehint = "Your friend gets a code and downloads the map right in the menu.", map_code = "Map code", map_codehint = "Your friend enters it here, in \"Code from a friend\". The code works for 14 days.",
 		map_copied = "The map code %s is copied. Your friend enters it in the menu: Settings, Map, \"Code from a friend\".", map_codebad = "Map not found. Check the code and the internet.", map_got = "The map is downloaded.",
+		map_again = "Install again", map_auto = "Map by season", map_auto_about = "Puts the Mia Twix map for the time of year by itself", map_autoready = "The map for the new season is ready. It will appear after you leave the game and start it again.",
+		marks = "My marks", marks_show = "Show in the game", marks_show_about = "Flags in the Esc menu and on the minimap when you are near", marks_point = "The place chosen on the map", marks_here = "Where you are now", marks_inside = "You are inside. Click the map.",
+		marks_add = "Place a mark", marks_mine = "Use my place", marks_none = "No marks yet. Type a name and press the button. To choose another place, click the map.",
+		marks_full = "There are 50 marks already, delete some.", marks_noname = "Type a name for the mark.", marks_noplace = "Click the map to choose a place.", marks_same = "There is such a mark already.",
+		marks_go = "Mark in the game", marks_going = "The place is marked on the game map.", marks_delete = "Delete the mark", marks_share = "Share the marks", marks_take = "Add from the clipboard",
+		marks_copied = "The code is copied, send it to a friend. The friend copies it and presses \"Add from the clipboard\".", marks_taken = "Marks added: %d.", marks_bad = "There is no code of marks in the clipboard. Copy all of it, it starts with SLM1.",
+		suspectchat = "Last time the game closed unexpectedly. Shortly before that %s stopped. More: {6AB1FF}/%s", newchat = "Last time the game closed unexpectedly. Recently added or updated: %s. More: {6AB1FF}/%s",
+		suspect_error = "Last time the game closed unexpectedly, and this script stopped because of an error less than a minute before. It may be the reason.", suspect_new = "Last time the game closed unexpectedly, and this script was recently added or updated. It may be the reason. Turn it off and see if it happens again.",
+		suspecttext = "The game closed unexpectedly, possibly because of this script.", suspecthide = "Hide",
 		map_shape = "Minimap shape", map_shape_about = "Changes at once", map_form_usual = "Usual", map_form_round = "Round", map_form_square = "Square",
 		fall = "Falling snow", fall_about = "And the rest: petals, leaves, confetti, fireworks",
 		s_winter = "Winter", s_spring = "Spring", s_summer = "Summer", s_autumn = "Autumn",
@@ -559,6 +586,7 @@ local DEATHS = 3 -- после стольких падений подряд пр
 -- Падение скрипта. Считаем и между входами в игру: скрипт, который падает при запуске, иначе не заметить
 function extra.died(name)
 	if hidden[name] or name == "Script List" then return end
+	extra.watch.died(name)
 	extra.deaths[name], extra.counted[name], extra.since[name] = (extra.deaths[name] or 0) + 1, (extra.counted[name] or 0) + 1, os.clock()
 	if extra.deaths[name] >= DEATHS then extra.warnings[name], extra.alarm = true, name end
 	settings.changed()
@@ -1305,6 +1333,7 @@ local function runFile(item, path)
 	extra.since[item.name] = os.clock()
 	conflicts.readLog()
 	conflicts.since[item.name] = conflicts.size
+	extra.watch.about(item.name, toUtf8(versionOf(readFile(path)) or ""))
 	script.load(path)
 end
 
@@ -1742,6 +1771,9 @@ function settings.save()
 	if extra.map.now then lines[#lines + 1] = "map="..extra.map.now end
 	if extra.map.next then lines[#lines + 1] = "mapnext="..extra.map.next end
 	if extra.map.form then lines[#lines + 1] = "mapform="..extra.map.form end
+	if extra.map.auto then lines[#lines + 1] = "mapauto=1" end
+	if extra.map.hideMarks then lines[#lines + 1] = "marks=0" end
+	for _, v in ipairs(extra.map.marks) do lines[#lines + 1] = ("mark=%d,%d|%s"):format(v.x, v.y, v.name) end
 	season.lines(lines)
 	if extra.order ~= "category" then lines[#lines + 1] = "order="..extra.order end
 	if extra.told then lines[#lines + 1] = "notice="..extra.told end
@@ -1817,6 +1849,12 @@ function settings.load()
 		if key == "mapnext" then extra.map.next = value end
 		if key == "mapform" and (value == "round" or value == "square") then extra.map.form = value end
 		if key == "square" and value == "1" then extra.map.form = "square" end -- так было в первой пробной версии
+		if key == "mapauto" then extra.map.auto = value == "1" or nil end
+		if key == "marks" then extra.map.hideMarks = value == "0" end
+		if key == "mark" then
+			local x, y, name = value:match("^(%-?%d+),(%-?%d+)|(.+)$")
+			if name then extra.map.addMark(x, y, name) end
+		end
 		if key == "key" and hotkey.names[tonumber(value)] then hotkey.key = tonumber(value) end
 		if key == "notify" then hotkey.notify = value ~= "0" end
 		if key == "vote" then
@@ -3526,6 +3564,7 @@ local function drawDetails()
 	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 80))
 	if not busy then
 		extra.drawAlarm(item)
+		if (extra.deaths[item.name] or 0) < DEATHS then extra.watch.draw(item) end
 		if item.status == "stopped" then drawProblem(item) end
 		if fresh.found[item.name] and item.status ~= "missing" and item.status ~= "deleted" then drawUpdateScript(item) end
 	end
@@ -4315,8 +4354,9 @@ function map.cut(plus, image, x, y, w, h)
 	assert(ok, problem)
 end
 
-function map.install(name)
+function map.install(name, auto)
 	if map.state == "building" then return end
+	if not auto and map.auto then map.setAuto(false) end -- игрок выбрал карту сам
 	map.state, map.done, map.next = "building", 0, nil
 	settings.changed()
 	lua_thread.create(function()
@@ -4336,6 +4376,7 @@ end
 
 -- Вернуть обычную карту или отменить ту, что ждет выхода
 function map.usual()
+	if map.auto then map.setAuto(false) end
 	map.state = nil
 	map.clear(map.ready)
 	map.next = doesFileExist(map.active.."\\"..map.tile(0)) and "-" or nil
@@ -4590,8 +4631,10 @@ function map.drawList()
 		if map.next == (name or "-") then return L"map_wait", color.accent end
 		if map.now == name then return L"map_ingame", color.running end
 	end
-	local function choose(name, gift) map.file, map.gift, map.confirm = name, gift, nil if map.state ~= "building" then map.state = nil end end
-	if row("##map_usual", L"map_usual", not map.file and not map.gift, width, nil, note(nil)) then choose(nil) end
+	local function choose(name, gift) map.file, map.gift, map.confirm, map.marksOpen = name, gift, nil, nil if map.state ~= "building" then map.state = nil end end
+	local plain = not map.file and not map.gift
+	if row("##map_marks", L"marks", plain and map.marksOpen, width, nil, #map.marks > 0 and tostring(#map.marks)) then choose(nil) map.marksOpen = true end
+	if row("##map_usual", L"map_usual", plain and not map.marksOpen, width, nil, note(nil)) then choose(nil) end
 	for i, name in ipairs(map.files) do
 		local text = toUtf8(name)
 		local mark, tint = note(text)
@@ -4603,13 +4646,9 @@ function map.drawList()
 	map.drawInput()
 end
 
--- Где сейчас игрок. Штат - квадрат от -3000 до 3000, внутри зданий координаты другие
 function map.me(p, size)
-	local ok, x, y = pcall(function()
-		if getActiveInterior() ~= 0 then return end
-		return getCharCoordinates(PLAYER_PED)
-	end)
-	if not ok or not x or math.abs(x) > 3000 or math.abs(y) > 3000 then return end
+	local x, y = map.where()
+	if not x then return end
 	local draw, at = imgui.GetWindowDrawList(), imgui.ImVec2(p.x + (x + 3000) / 6000 * size, p.y + (3000 - y) / 6000 * size)
 	draw:AddCircleFilled(at, 7, imgui.GetColorU32(imgui.ImVec4(1, 1, 1, 1)), 20)
 	draw:AddCircleFilled(at, 5, imgui.GetColorU32(imgui.ImVec4(0.90, 0.20, 0.20, 1)), 20)
@@ -4653,7 +4692,7 @@ function map.drawCard()
 	elseif not shown.texture then
 		colored(color.muted, L"map_reading")
 	else
-		local size = math.max(180, math.min(imgui.GetContentRegionAvailWidth() - 230, imgui.GetWindowHeight() - 205))
+		local size = math.max(180, math.min(imgui.GetContentRegionAvailWidth() - 230, imgui.GetWindowHeight() - imgui.GetCursorPos().y - 88))
 		local p = imgui.GetCursorScreenPos()
 		drawPicture(p, size, shown)
 		map.me(p, size)
@@ -4671,10 +4710,10 @@ function map.drawCard()
 			colored(color.muted, L(shown.side < 3000 and "map_small" or "map_size"):format(shown.w, shown.h))
 		end
 		if not busy and map.next ~= name then
-			if map.now ~= name or map.next or map.changed == map.file then
-				if solidButton(L"map_install".."##map_install", imgui.ImVec2(170, 32), color.accent, color.onAccent) then map.install(map.file) end
-				imgui.SameLine()
-			end
+			-- карту, которая уже в игре, можно поставить заново: файл могли обновить
+			local again = map.now == name and not map.next and map.changed ~= map.file
+			if solidButton(L(again and "map_again" or "map_install").."##map_install", imgui.ImVec2(170, 32), color.accent, color.onAccent) then map.install(map.file) end
+			imgui.SameLine()
 		end
 	end
 	if not busy then
@@ -4690,8 +4729,249 @@ end
 
 -- Передумал ставить: в игре остается то, что было
 function map.cancel()
+	if map.auto then map.setAuto(false) end
 	map.next, map.state = nil, nil
 	map.clear(map.ready)
+	settings.changed()
+end
+
+---- Свои метки: места, которые игрок отметил на карте. Видны в меню и, если включено, в самой игре
+
+map.marks, map.markName, map.MARKS = {}, imgui.ImBuffer(60), 50 -- marks: { x, y, name }, mark - выбранная, draft - место, выбранное нажатием на карту
+map.blips = {}
+
+-- Имя метки: без знаков, которые делят строку настроек и код
+function map.cleanName(text) return (text:gsub("[|%c]", " "):gsub("^%s+", ""):gsub("%s+$", "")) end
+
+function map.sameMark(x, y, name)
+	for _, v in ipairs(map.marks) do if v.x == x and v.y == y and v.name == name then return true end end
+end
+
+-- Добавляет метку, возвращает false, если место неверное, такая уже есть или меток слишком много
+function map.addMark(x, y, name)
+	x, y = tonumber(x), tonumber(y)
+	if not x or not y or not (math.abs(x) <= 3000 and math.abs(y) <= 3000) then return false end
+	x, y, name = math.floor(x + 0.5), math.floor(y + 0.5), map.cleanName(name)
+	if name == "" or #name > 60 or #map.marks >= map.MARKS or map.sameMark(x, y, name) then return false end
+	map.marks[#map.marks + 1] = { x = x, y = y, name = name }
+	map.placed = false
+	return true
+end
+
+-- Код меток: весь список в одной строке, сервер для него не нужен
+function map.markCode()
+	local lines = {}
+	for i, v in ipairs(map.marks) do lines[i] = ("%d|%d|%s"):format(v.x, v.y, v.name) end
+	return "SLM1:"..base64(table.concat(lines, "\n"))
+end
+
+function map.fromBase64(text)
+	local alphabet, bits, count, out = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/", 0, 0, {}
+	for c in text:gmatch("[%w+/]") do
+		bits, count = bits * 64 + alphabet:find(c, 1, true) - 1, count + 6
+		if count >= 8 then
+			count = count - 8
+			out[#out + 1] = string.char(math.floor(bits / 2 ^ count))
+			bits = bits % 2 ^ count
+		end
+	end
+	return table.concat(out)
+end
+
+-- Сколько меток добавлено из кода, nil - это не код меток
+function map.takeMarks(text)
+	local code = type(text) == "string" and #text < 20000 and text:match("SLM1:([%w+/]+)")
+	if not code then return nil end
+	local added, known = 0, false
+	for line in map.fromBase64(code):gmatch("[^\n]+") do
+		local x, y, name = line:match("^(%-?%d+)|(%-?%d+)|([^|%c]+)$")
+		if name then
+			known = true
+			if map.addMark(x, y, toUtf8(name)) then added = added + 1 end
+		end
+	end
+	if added > 0 then settings.changed() end
+	return known and added or nil
+end
+
+-- Метки в самой игре: флажок в меню Esc, а рядом с местом и на мини-карте. 53 - номер значка
+function map.unplace()
+	for _, blip in ipairs(map.blips) do pcall(removeBlip, blip) end
+	map.blips = {}
+end
+
+function map.place()
+	if map.placed then return end
+	map.placed = true
+	map.unplace()
+	if map.hideMarks then return end
+	for _, v in ipairs(map.marks) do
+		local ok, blip = pcall(addShortRangeSpriteBlipForCoord, v.x, v.y, 0, 53)
+		if ok and blip then map.blips[#map.blips + 1] = blip end
+	end
+end
+
+-- Где сейчас игрок. Штат - квадрат от -3000 до 3000, внутри зданий координаты другие
+function map.where()
+	local ok, x, y = pcall(function()
+		if getActiveInterior() ~= 0 then return end
+		return getCharCoordinates(PLAYER_PED)
+	end)
+	if ok and x and math.abs(x) <= 3000 and math.abs(y) <= 3000 then return x, y end
+end
+
+-- Картинка под метками: карта, которая стоит в игре, а если ее нет - первая из списка
+function map.base()
+	if not map.able then return end
+	local name = map.files[1]
+	for _, file in ipairs(map.files) do if toUtf8(file) == map.now then name = file end end
+	local shown = name and map.look(name)
+	return shown and shown.texture and shown
+end
+
+function map.drawMarks()
+	header(L"marks")
+	option(L"marks_show", L"marks_show_about", function(right, y)
+		imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+		if toggle("##marks_show", not map.hideMarks) then map.hideMarks, map.placed = not map.hideMarks, false settings.changed() end
+	end)
+	local size = math.max(180, math.min(imgui.GetContentRegionAvailWidth() - 230, imgui.GetWindowHeight() - imgui.GetCursorPos().y - 74))
+	local pos, p, shown = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), map.base()
+	if shown then
+		drawPicture(p, size, shown)
+	else
+		rect(p, 0, 0, size, size, color.track, look.style.round)
+		for i = 1, 11 do
+			rect(p, size * i / 12, 0, 1, size, color.border)
+			rect(p, 0, size * i / 12, size, 1, color.border)
+		end
+	end
+	if imgui.InvisibleButton("##marks_map", imgui.ImVec2(size, size)) then
+		local mouse = imgui.GetMousePos()
+		local x, y = (mouse.x - p.x) / size, (mouse.y - p.y) / size
+		if x >= 0 and x <= 1 and y >= 0 and y <= 1 then
+			-- нажатие рядом с меткой выбирает ее, в другом месте - ставит точку для новой
+			local near, best
+			for _, v in ipairs(map.marks) do
+				local far = math.sqrt(((v.x + 3000) / 6000 - x) ^ 2 + ((3000 - v.y) / 6000 - y) ^ 2) * size
+				if far < 9 and (not best or far < best) then near, best = v, far end
+			end
+			map.mark, map.markConfirm = near, nil
+			if not near then map.draft = { x = math.floor(x * 6000 - 3000), y = math.floor(3000 - y * 6000) } end
+		end
+	end
+	local draw = imgui.GetWindowDrawList()
+	local function dot(v, radius, tint)
+		local at = imgui.ImVec2(p.x + (v.x + 3000) / 6000 * size, p.y + (3000 - v.y) / 6000 * size)
+		draw:AddCircleFilled(at, radius + 2, imgui.GetColorU32(imgui.ImVec4(1, 1, 1, 1)), 20)
+		draw:AddCircleFilled(at, radius, imgui.GetColorU32(tint), 20)
+	end
+	for _, v in ipairs(map.marks) do if v ~= map.mark then dot(v, 4, color.accent) end end
+	map.me(p, size)
+	if map.draft then dot(map.draft, 5, imgui.ImVec4(0.15, 0.65, 0.30, 1)) end
+	if map.mark then dot(map.mark, 7, color.accent) end
+
+	imgui.SameLine(size + 32)
+	imgui.BeginGroup()
+		local width = imgui.GetContentRegionAvailWidth()
+		local x, y = map.where()
+		if map.draft then x, y = map.draft.x, map.draft.y end
+		colored(color.muted, L(map.draft and "marks_point" or x and "marks_here" or "marks_inside"))
+		imgui.PushItemWidth(width)
+		imgui.InputText("##markname", map.markName)
+		imgui.PopItemWidth()
+		if solidButton(L"marks_add".."##marks_add", imgui.ImVec2(width, 32), color.accent, color.onAccent) then
+			local name = map.cleanName(map.markName.v)
+			if #map.marks >= map.MARKS then map.markNote = "marks_full"
+			elseif name == "" then map.markNote = "marks_noname"
+			elseif not x then map.markNote = "marks_noplace"
+			elseif map.addMark(x, y, name) then
+				map.mark, map.draft, map.markNote, map.markName.v, map.markConfirm = map.marks[#map.marks], nil, nil, "", nil
+				settings.changed()
+			else map.markNote = "marks_same" end
+		end
+		if map.draft and imgui.Button(L"marks_mine".."##marks_mine", imgui.ImVec2(width, 32)) then map.draft = nil end
+		if map.markNote then
+			imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+			wrapped(L(map.markNote))
+			imgui.PopStyleColor()
+		end
+		imgui.BeginChild("##marklist", imgui.ImVec2(width, math.max(40, pos.y + size - imgui.GetCursorPos().y)), false)
+			local inner = imgui.GetContentRegionAvailWidth()
+			if #map.marks == 0 then wrapped(L"marks_none") end
+			for i, v in ipairs(map.marks) do
+				if row("##mark_"..i, v.name, map.mark == v, inner) then map.mark, map.markConfirm = map.mark ~= v and v or nil, nil end
+			end
+		imgui.EndChild()
+	imgui.EndGroup()
+
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + size + 10))
+	local mark = map.mark
+	if mark then
+		if solidButton(L"marks_go".."##marks_go", imgui.ImVec2(170, 32), color.accent, color.onAccent) then
+			if pcall(placeWaypoint, mark.x, mark.y, 0) then chat(L"marks_going") end
+		end
+		imgui.SameLine()
+		if solidButton(L(map.markConfirm and "sure" or "marks_delete").."##marks_delete", imgui.ImVec2(170, 32), color.danger, color.white) then
+			if map.markConfirm then
+				for i, v in ipairs(map.marks) do if v == mark then table.remove(map.marks, i) break end end
+				map.mark, map.markConfirm, map.placed = nil, nil, false
+				settings.changed()
+			else map.markConfirm = true end
+		end
+		return
+	end
+	if #map.marks > 0 then
+		if imgui.Button(L"marks_share".."##marks_share", imgui.ImVec2(200, 32)) then
+			setClipboardText(map.markCode())
+			chat(L"marks_copied")
+		end
+		imgui.SameLine()
+	end
+	if imgui.Button(L"marks_take".."##marks_take", imgui.ImVec2(250, 32)) then
+		local ok, text = pcall(getClipboardText)
+		local added = ok and map.takeMarks(text)
+		chat(added and L"marks_taken":format(added) or L"marks_bad")
+	end
+end
+
+---- Карта по сезону: скачивает и готовит карту Mia Twix для времени года, встанет она после выхода из игры
+
+-- Время года: его могли выбрать в Discord, в праздники берем по календарю
+function map.seasonal()
+	local server = season.server
+	local now = ({ winter = 1, spring = 1, summer = 1, autumn = 1 })[server] and server or season.calendar()
+	if now == "newyear" then now = "winter" end
+	for _, gift in ipairs(map.gifts) do if gift.path:find("-"..now..".", 1, true) then return gift end end
+end
+
+-- Каждую секунду из main: потоки внутри коротких потоков создавать нельзя, поэтому идем по шагам отсюда
+function map.follow()
+	if not map.auto or map.state == "building" or map.followedAt and os.clock() - map.followedAt < 1 then return end
+	map.followedAt = os.clock()
+	local gift = map.able and map.exists() and map.seasonal()
+	if not gift or gift.state == "loading" then return end
+	local name = map.giftFile(gift)
+	local function same(other) return other and other:lower() == name:lower() end
+	if same(map.next) then
+		if map.autoBuilt then map.autoBuilt = nil chat(L"map_autoready") end
+		return
+	end
+	if same(map.now) and not map.next or map.tried == name then return end
+	map.list()
+	for _, file in ipairs(map.files) do
+		if same(file) then
+			map.tried, map.autoBuilt = name, true
+			return map.install(file, true)
+		end
+	end
+	if map.askedFor == name and os.clock() - map.askedAt < 600 then return end -- не скачалась: попробуем еще раз через 10 минут
+	map.askedFor, map.askedAt = name, os.clock()
+	map.getGift(gift)
+end
+
+function map.setAuto(on)
+	map.auto, map.tried, map.askedFor, map.followedAt, map.autoBuilt = on or nil, nil, nil, nil, nil
 	settings.changed()
 end
 
@@ -4783,6 +5063,9 @@ function map.draw()
 	imgui.EndChild()
 	imgui.SameLine()
 	beginPanel("##map", imgui.ImVec2(0, 0))
+	if map.marksOpen and not map.file and not map.gift then
+		map.drawMarks()
+	else
 		option(L"map_shape", L"map_shape_about", function(right, y)
 			for i, form in ipairs({ "usual", "round", "square" }) do
 				local value = form ~= "usual" and form or nil
@@ -4790,8 +5073,179 @@ function map.draw()
 				if tab(L("map_form_"..form).."##map_form_"..form, map.form == value, 104) then map.form = value settings.changed() end
 			end
 		end)
+		if map.able and map.exists() then
+			option(L"map_auto", L"map_auto_about", function(right, y)
+				imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+				if toggle("##map_auto", map.auto == true) then map.setAuto(not map.auto) end
+			end)
+		end
 		map.drawCard()
+	end
 	imgui.EndChild()
+end
+end
+
+---- Почему закрылась игра. Пока она идет, записываем в файл, какие скрипты работают и какой упал последним. При обычном выходе
+-- ставим отметку. Нет отметки - игра закрылась неожиданно, тогда ищем, кто мог быть виноват
+
+do
+local watch = { runs = {}, good = nil, err = nil, off = false }
+extra.watch = watch -- good - что работало в игре, которая закрылась нормально, suspects - подозреваемые: имя скрипта - причина
+
+function watch.path()
+	local folder = configFolder().."\\ScriptList"
+	if not doesDirectoryExist(folder) then createDirectory(folder) end
+	return folder.."\\session.txt"
+end
+
+function watch.parse(text)
+	local data = { run = {}, good = {} }
+	for line in text:gmatch("[^\r\n]+") do
+		local key, value = line:match("^(%a+)=(.*)$")
+		if key == "run" or key == "good" then data[key][value] = true
+		elseif key == "err" then
+			local at, name = value:match("^(%d+)|(.+)$")
+			if name then data.err = { at = tonumber(at), name = name } end
+		elseif key then data[key] = value end
+	end
+	data.at, data.pid = tonumber(data.at), tonumber(data.pid) or 0
+	return data
+end
+
+function watch.write(state)
+	if watch.off then return end
+	local lines = { "state="..state, "pid="..watch.pid, "at="..os.time() }
+	if watch.err then lines[#lines + 1] = ("err=%d|%s"):format(watch.err.at, watch.err.name) end
+	if watch.known then lines[#lines + 1] = "known=1" end
+	for key in pairs(watch.runs) do lines[#lines + 1] = "run="..key end
+	for key in pairs(watch.good or {}) do lines[#lines + 1] = "good="..key end
+	local f = io.open(watch.path(), "wb")
+	if not f then return end
+	f:write(table.concat(lines, "\r\n"))
+	f:close()
+end
+
+function watch.key(name, version) return (name:gsub("[|%c]", " ")).."|"..(tostring(version or ""):gsub("[|%c]", " ")) end
+
+-- Какие скрипты сейчас работают и одной строкой, чтобы заметить перемену
+function watch.now()
+	local runs, names = {}, {}
+	for _, s in ipairs(script.list()) do
+		local name = toUtf8(tostring(s.name))
+		if not s.dead and name ~= "Script List" and not hidden[name] then
+			local key = watch.key(name, toUtf8(tostring(s.version or "")))
+			runs[key], names[#names + 1] = true, key
+		end
+	end
+	table.sort(names)
+	return runs, table.concat(names, "\n")
+end
+
+-- Идет ли еще игра с этим номером процесса: игроки открывают и две сразу
+function watch.alive(pid)
+	local ok, alive = pcall(function()
+		local handle = ffi.C.OpenProcess(0x1000, 0, pid)
+		if handle == nil then return false end
+		local code, name, size = ffi.new("unsigned long[1]"), ffi.new("char[1024]"), ffi.new("unsigned long[1]", 1024)
+		local running = ffi.C.GetExitCodeProcess(handle, code) ~= 0 and code[0] == 259
+		local named = ffi.C.QueryFullProcessImageNameA(handle, 0, name, size) ~= 0
+		ffi.C.CloseHandle(handle)
+		return running and named and ffi.string(name):lower():find("gta", 1, true) ~= nil
+	end)
+	return ok and alive
+end
+
+-- Кого подозреваем: скрипт, который упал за минуту до закрытия, а если такого нет - новые и обновленные
+function watch.judge(old)
+	if not old.at then return end
+	if old.err and old.err.at >= old.at - 60 then return { old.err.name }, "error" end
+	if not old.known then return end
+	local new = {}
+	for key in pairs(old.run) do if not old.good[key] then new[#new + 1] = key:match("^[^|]*") end end
+	table.sort(new)
+	if #new > 0 and #new <= 5 then return new, "new" end
+end
+
+-- При запуске, до чтения лога
+function watch.start()
+	watch.pid = 0
+	pcall(ffi.cdef, [[
+		unsigned long __stdcall GetCurrentProcessId(void);
+		void* __stdcall OpenProcess(unsigned long access, int inherit, unsigned long pid);
+		int __stdcall GetExitCodeProcess(void* process, unsigned long* code);
+		int __stdcall QueryFullProcessImageNameA(void* process, unsigned long flags, char* name, unsigned long* size);
+	]])
+	pcall(function() watch.pid = tonumber(ffi.C.GetCurrentProcessId()) or 0 end)
+	local text = readFile(watch.path())
+	local old = text and watch.parse(text)
+	if old and old.state == "end" then
+		watch.good, watch.known = old.run, true
+	elseif old then
+		watch.good, watch.known = old.good, old.known
+		if old.state == "reload" or old.pid == watch.pid then
+			watch.err = old.err -- та же игра, перезапустился только Script List
+		elseif watch.alive(old.pid) then
+			watch.off = true -- открыта вторая игра, файл ведет первая
+		else
+			local names, reason = watch.judge(old)
+			if names then
+				watch.suspects, watch.names = {}, names
+				for _, name in ipairs(names) do watch.suspects[name] = reason end
+				extra.alarm = names[1]
+			end
+		end
+	end
+	watch.runs, watch.seen = watch.now()
+	watch.write("run")
+end
+
+-- Скрипт упал. Записываем сразу: вслед за ним могла закрыться и игра
+function watch.died(name)
+	watch.err = { at = os.time(), name = (name:gsub("[|%c]", " ")) }
+	if watch.pid then watch.write("run") end
+end
+
+-- Скрипт сейчас запустят отсюда. Если игра закроется сразу, он уже будет в файле
+function watch.about(name, version)
+	if not watch.pid then return end
+	watch.runs[watch.key(name, version)] = true
+	watch.write("run")
+end
+
+-- Каждый кадр из main: раз в секунду сверяем список, раз в 15 секунд отмечаем, что игра жива
+function watch.tick()
+	if watch.names then
+		chat(L(watch.suspects[watch.names[1]] == "error" and "suspectchat" or "newchat"):format(table.concat(watch.names, ", "), COMMAND))
+		watch.names = nil
+	end
+	local now = os.clock()
+	if watch.checkedAt and now - watch.checkedAt < 1 then return end
+	watch.checkedAt = now
+	local runs, seen = watch.now()
+	if seen == watch.seen and watch.savedAt and now - watch.savedAt < 15 then return end
+	watch.runs, watch.seen, watch.savedAt = runs, seen, now
+	watch.write("run")
+end
+
+-- В карточке скрипта
+function watch.draw(item)
+	local reason = watch.suspects and watch.suspects[item.name]
+	if not reason or item.status == "missing" or item.status == "deleted" or item.status == "disabled" then return end
+	imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+	wrapped(L("suspect_"..reason))
+	imgui.PopStyleColor()
+	if solidButton(L"turnitoff".."##suspectoff", imgui.ImVec2(130, 32), color.danger, color.white) then
+		watch.suspects[item.name] = nil
+		startSwitch(item)
+	end
+	imgui.SameLine()
+	if imgui.Button(L"tellauthor".."##suspecttell", imgui.ImVec2(230, 32)) then
+		idea.about(item)
+		if idea.text.v == "" then idea.text.v = L"suspecttext" end
+	end
+	imgui.SameLine()
+	if imgui.Button(L"suspecthide".."##suspecthide", imgui.ImVec2(110, 32)) then watch.suspects[item.name] = nil end
+	imgui.Separator()
 end
 end
 
@@ -4982,6 +5436,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.5.0",
+		ru = { "Свои метки: «Настройки», вкладка «Карта», «Мои метки». Они видны в меню и в игре, а список меток можно отправить другу", "Карта по сезону: скрипт сам ставит карту Mia Twix для времени года", "Если игра закрылась неожиданно, при следующем входе скрипт подскажет, какой скрипт мог быть виноват, и предложит его выключить" },
+		uk = { "Свої мітки: «Налаштування», вкладка «Карта», «Мої мітки». Їх видно в меню та у грі, а список міток можна надіслати другу", "Карта за сезоном: скрипт сам ставить карту Mia Twix для пори року", "Якщо гра закрилася несподівано, під час наступного входу скрипт підкаже, який скрипт міг бути винен, і запропонує його вимкнути" },
+		en = { "Your own marks: Settings, the Map tab, My marks. They are shown in the menu and in the game, and you can send the list to a friend", "Map by season: the script puts the Mia Twix map for the time of year by itself", "If the game closed unexpectedly, next time the script tells which script may be the reason and offers to turn it off" } },
 	{ "2.4.2",
 		ru = { "Новые праздничные темы: 23 февраля, 8 марта, 1 апреля, День космонавтики, Пасха, 1 мая, День Победы, 1 сентября и Рождество", "Праздники зависят от языка меню: на украинском видны украинские, на русском русские", "Праздничные темы включаются сами в свои дни", "Падающий снег, лепестки и листья можно убрать: «Настройки», вкладка «Оформление»", "Своя карта для игры: «Настройки», вкладка «Карта»", "Готовая карта от Mia Twix: квадраты, заправки, работы и магазины", "Мини-карту можно сделать круглой или квадратной, а своей картой поделиться с другом по коду" },
 		uk = { "Нові святкові теми: 8 березня, 1 квітня, День космонавтики, Великдень, День пам'яті та перемоги, День вишиванки, День Незалежності, 1 вересня, День захисників і захисниць та Різдво", "Свята залежать від мови меню: українською видно українські, російською російські", "Святкові теми вмикаються самі у свої дні", "Падаючий сніг, пелюстки та листя можна прибрати в налаштуваннях оформлення", "Своя карта для гри: «Налаштування», вкладка «Карта»", "Готова карта від Mia Twix: квадрати, заправки, роботи й магазини", "Мінікарту можна зробити круглою або квадратною, а своєю картою поділитися з другом за кодом" },
@@ -5395,6 +5853,8 @@ end
 -- Курсор окна прячет поток imgui, а он остановится вместе со скриптом
 function onScriptTerminate(s, quit)
 	if s == thisScript() then
+		pcall(extra.watch.write, quit and "end" or "reload")
+		pcall(extra.map.unplace)
 		pcall(extra.map.shape, true)
 		if quit then pcall(extra.map.apply) end
 	end
@@ -5406,6 +5866,7 @@ end
 
 settings.load()
 extra.map.settle()
+extra.watch.start() -- до readLog: она может найти новые падения
 readLog() -- до main, пока лог не дополнился новыми падениями: они придут и сами, через onSystemMessage
 
 -- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
@@ -5457,6 +5918,9 @@ function main()
 		holdChat(window.v)
 		extra.tick()
 		extra.map.shape()
+		extra.map.place()
+		extra.map.follow()
+		extra.watch.tick()
 		-- пока ползунок двигают, файл не трогаем
 		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then settings.save() end
 	end
