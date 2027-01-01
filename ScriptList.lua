@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.4.1")
+script_version("2.4.2")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -184,7 +184,20 @@ local texts = {
 		ready = "Это готовый стиль. Нажмите «Создать свой стиль»: появится копия, в которой можно изменить каждый цвет.",
 		badname = "Название пустое или уже занято.",
 		c_accent = "Выделение и кнопки", c_title = "Заголовок окна", c_bg = "Фон окна", c_panel = "Плитки и списки", c_text = "Текст",
-		round = "Скругление углов", clear = "Прозрачность", clear_about = "Действует на все стили. Надписи и кнопки остаются четкими.", delstyle = "Удалить стиль", newyear = "Новый год", winter = "Сезонные анимации", winter_about = "Снег, лепестки, светлячки или листопад в любом стиле",
+		round = "Скругление углов", clear = "Прозрачность", clear_about = "Действует на все стили. Надписи и кнопки остаются четкими.", delstyle = "Удалить стиль", newyear = "Новый год", winter = "Сезонные анимации", winter_about = "Гирлянда, рисунки и снег, лепестки или листья в любом стиле",
+		map = "Карта", map_open = "Открыть карту", map_opened = "Выберите файл...", map_folder = "Папка с картами", map_usual = "Обычная карта", map_ingame = "в игре", map_wait = "ждет выхода",
+		map_hint = "Своя карта видна на мини-карте и в меню Esc. Иконки сервера, зоны и ваша стрелка остаются на местах.\n\nНужна картинка всего штата от края до края, лучше 6144 на 6144 точек. Размер и форму скрипт подгонит сам: PNG, JPG или BMP.",
+		map_return = "Вернуть обычную карту", map_install = "Установить", map_cancel = "Отменить", map_delete = "Удалить из списка", map_reading = "Открываю картинку...",
+		map_building = "Готовлю карту: %d%%. Меню можно закрыть, но не выходите из игры.", map_ready = "Карта готова. Она появится, когда вы выйдете из игры и зайдете снова.", map_willreturn = "Обычная карта вернется, когда вы выйдете из игры и зайдете снова.",
+		map_size = "Размер картинки: %d на %d", map_small = "Размер картинки: %d на %d. Скрипт увеличит ее, но карта будет мутной.",
+		map_unread = "Картинка не открывается. Подойдут PNG, JPG и BMP.", map_square = "Картинка слишком маленькая, нужно хотя бы 256 точек.",
+		map_notsquare = "Картинка не квадратная:", map_crop = "Обрезать", map_stretch = "Растянуть", map_checkdot = "Красная точка должна стоять там, где вы сейчас.",
+		map_failed = "Не получилось подготовить карту. Попробуйте картинку поменьше.", map_noloader = "Для своих карт нужен modloader, а в этой сборке игры его нет.",
+		map_gift = "Готовая карта. Скачайте ее, посмотрите и установите.", map_giftget = "Скачать", map_giftmark = "скачать", map_giftwait = "Скачиваю карту...", map_giftbad = "Не удалось скачать карту. Проверьте интернет и попробуйте еще раз.",
+		map_share = "Поделиться картой", map_sharehint = "Друг получит код и скачает карту прямо в меню.", map_code = "Код карты", map_codehint = "Друг вводит код здесь же, в поле «Код от друга». Код работает 14 дней.",
+		map_copied = "Код карты %s скопирован. Друг вводит его в меню: «Настройки», «Карта», «Код от друга».", map_codebad = "Карта не найдена. Проверьте код и интернет.", map_got = "Карта скачана.",
+		map_shape = "Форма мини-карты", map_shape_about = "Меняется сразу", map_form_usual = "Обычная", map_form_round = "Круглая", map_form_square = "Квадратная",
+		fall = "Падающий снег", fall_about = "И все остальное: лепестки, листья, конфетти, салют",
 		s_winter = "Зима", s_spring = "Весна", s_summer = "Лето", s_autumn = "Осень",
 		byseason = "Общая тема", season_now = "Эту тему для всех выбирают администраторы. Сейчас: %s.", season_off = "Эту тему для всех выбирают администраторы. Сейчас она обычная.",
 			ny_left = "До Нового года", ny_time = "%d д. %02d:%02d:%02d", ny_happy = "С Новым годом!", sure = "Точно удалить?",
@@ -230,7 +243,8 @@ local texts = {
 		clash = "Команда /%s есть и у скрипта «%s». Сработает только у одного из них.", clashother = "Команду /%s уже занял другой мод, например скрипт CLEO.", hasclash = "конфликт", fallback = "Команда /%s занята другим скриптом, поэтому меню открывает /%s.",
 		shots = "Скриншоты", novotes = "Оценок пока нет", gotcount = "Скачали: %d", yourvote = "Ваша оценка:", votethanks = "Спасибо за оценку!", votelimit = "Сегодня оценку больше изменить нельзя.", votefail = "Не удалось отправить оценку.",
 		report = "Сообщить об ошибке", reporton = "Ошибка в скрипте:", reportadds = "Вместе с текстом уйдут версия скрипта и последняя ошибка из лога:", reportclean = "Вместе с текстом уйдет версия скрипта. Ошибок в логе нет.", reportnot = "Писать не о скрипте",
-		h_halloween = "Хэллоуин", h_valentine = "День влюбленных", h_birthday = "День рождения сервера",
+		h_halloween = "Хэллоуин", h_valentine = "День влюбленных", h_birthday = "День рождения сервера", h_defender = "23 февраля", h_women = "8 марта", h_cosmos = "День космонавтики", h_victory = "День Победы", h_knowledge = "1 сентября",
+		h_april = "1 апреля", h_easter = "Пасха", h_labour = "1 мая", h_rozhdestvo = "Рождество", h_christmas = "Рождество", h_memory = "День памяти и победы", h_vyshyvanka = "День вышиванки", h_independence = "День Независимости Украины", h_guardians = "День защитников и защитниц Украины",
 		by_category = "По категориям", by_rating = "По оценке", by_got = "По скачиваниям", by_new = "Сначала новые",
 		rollback = "Вернуть версию %s", rolledback = "%s: возвращена версия %s. Новую можно поставить в карточке скрипта.",
 		crashchat = "%s останавливается из-за ошибки, раз подряд: %d. Выключить его или написать автору: {6AB1FF}/%s", crashmany = "Скрипт остановился из-за ошибки несколько раз подряд (%d). Его можно выключить, пока автор не исправит ошибку.",
@@ -260,7 +274,20 @@ local texts = {
 		ready = "Це готовий стиль. Натисніть «Створити свій стиль»: з'явиться копія, в якій можна змінити кожен колір.",
 		badname = "Назва порожня або вже зайнята.",
 		c_accent = "Виділення та кнопки", c_title = "Заголовок вікна", c_bg = "Фон вікна", c_panel = "Плитки та списки", c_text = "Текст",
-		round = "Заокруглення кутів", clear = "Прозорість", clear_about = "Діє на всі стилі. Написи й кнопки лишаються чіткими.", delstyle = "Видалити стиль", newyear = "Новий рік", winter = "Сезонні анімації", winter_about = "Сніг, пелюстки, світлячки або листопад у будь-якому стилі",
+		round = "Заокруглення кутів", clear = "Прозорість", clear_about = "Діє на всі стилі. Написи й кнопки лишаються чіткими.", delstyle = "Видалити стиль", newyear = "Новий рік", winter = "Сезонні анімації", winter_about = "Гірлянда, малюнки та сніг, пелюстки або листя в будь-якому стилі",
+		map = "Карта", map_open = "Відкрити карту", map_opened = "Виберіть файл...", map_folder = "Папка з картами", map_usual = "Звичайна карта", map_ingame = "у грі", map_wait = "чекає виходу",
+		map_hint = "Свою карту видно на мінікарті та в меню Esc. Іконки сервера, зони й ваша стрілка лишаються на місцях.\n\nПотрібна картинка всього штату від краю до краю, краще 6144 на 6144 точок. Розмір і форму скрипт підгонить сам: PNG, JPG або BMP.",
+		map_return = "Повернути звичайну карту", map_install = "Встановити", map_cancel = "Скасувати", map_delete = "Видалити зі списку", map_reading = "Відкриваю картинку...",
+		map_building = "Готую карту: %d%%. Меню можна закрити, але не виходьте з гри.", map_ready = "Карта готова. Вона з'явиться, коли ви вийдете з гри й зайдете знову.", map_willreturn = "Звичайна карта повернеться, коли ви вийдете з гри й зайдете знову.",
+		map_size = "Розмір картинки: %d на %d", map_small = "Розмір картинки: %d на %d. Скрипт збільшить її, але карта буде мутною.",
+		map_unread = "Картинка не відкривається. Підійдуть PNG, JPG і BMP.", map_square = "Картинка замала, потрібно хоча б 256 точок.",
+		map_notsquare = "Картинка не квадратна:", map_crop = "Обрізати", map_stretch = "Розтягнути", map_checkdot = "Червона точка має стояти там, де ви зараз.",
+		map_failed = "Не вдалося підготувати карту. Спробуйте меншу картинку.", map_noloader = "Для своїх карт потрібен modloader, а в цій збірці гри його немає.",
+		map_gift = "Готова карта. Завантажте її, подивіться і встановіть.", map_giftget = "Завантажити", map_giftmark = "завантажити", map_giftwait = "Завантажую карту...", map_giftbad = "Не вдалося завантажити карту. Перевірте інтернет і спробуйте ще раз.",
+		map_share = "Поділитися картою", map_sharehint = "Друг отримає код і завантажить карту прямо в меню.", map_code = "Код карти", map_codehint = "Друг вводить код тут же, у полі «Код від друга». Код працює 14 днів.",
+		map_copied = "Код карти %s скопійовано. Друг вводить його в меню: «Налаштування», «Карта», «Код від друга».", map_codebad = "Карту не знайдено. Перевірте код та інтернет.", map_got = "Карту завантажено.",
+		map_shape = "Форма мінікарти", map_shape_about = "Змінюється одразу", map_form_usual = "Звичайна", map_form_round = "Кругла", map_form_square = "Квадратна",
+		fall = "Падаючий сніг", fall_about = "Та все інше: пелюстки, листя, конфеті, салют",
 		s_winter = "Зима", s_spring = "Весна", s_summer = "Літо", s_autumn = "Осінь",
 		byseason = "Спільна тема", season_now = "Цю тему для всіх вибирають адміністратори. Зараз: %s.", season_off = "Цю тему для всіх вибирають адміністратори. Зараз вона звичайна.",
 			ny_left = "До Нового року", ny_time = "%d д. %02d:%02d:%02d", ny_happy = "З Новим роком!", sure = "Точно видалити?",
@@ -306,7 +333,8 @@ local texts = {
 		clash = "Команда /%s є і в скрипта «%s». Спрацює лише в одного з них.", clashother = "Команду /%s уже зайняв інший мод, наприклад скрипт CLEO.", hasclash = "конфлікт", fallback = "Команду /%s зайняв інший скрипт, тому меню відкриває /%s.",
 		shots = "Скриншоти", novotes = "Оцінок поки немає", gotcount = "Завантажили: %d", yourvote = "Ваша оцінка:", votethanks = "Дякуємо за оцінку!", votelimit = "Сьогодні оцінку більше змінити не можна.", votefail = "Не вдалося надіслати оцінку.",
 		report = "Повідомити про помилку", reporton = "Помилка у скрипті:", reportadds = "Разом із текстом надійде версія скрипта й остання помилка з логу:", reportclean = "Разом із текстом надійде версія скрипта. Помилок у логу немає.", reportnot = "Писати не про скрипт",
-		h_halloween = "Гелловін", h_valentine = "День закоханих", h_birthday = "День народження сервера",
+		h_halloween = "Гелловін", h_valentine = "День закоханих", h_birthday = "День народження сервера", h_defender = "23 лютого", h_women = "8 березня", h_cosmos = "День космонавтики", h_victory = "День Перемоги", h_knowledge = "1 вересня",
+		h_april = "1 квітня", h_easter = "Великдень", h_labour = "1 травня", h_rozhdestvo = "Різдво", h_christmas = "Різдво", h_memory = "День пам'яті та перемоги", h_vyshyvanka = "День вишиванки", h_independence = "День Незалежності України", h_guardians = "День захисників і захисниць України",
 		by_category = "За категоріями", by_rating = "За оцінкою", by_got = "За завантаженнями", by_new = "Спочатку нові",
 		rollback = "Повернути версію %s", rolledback = "%s: повернуто версію %s. Нову можна поставити в картці скрипта.",
 		crashchat = "%s зупиняється через помилку, разів поспіль: %d. Вимкнути його або написати автору: {6AB1FF}/%s", crashmany = "Скрипт зупинився через помилку кілька разів поспіль (%d). Його можна вимкнути, поки автор не виправить помилку.",
@@ -336,7 +364,20 @@ local texts = {
 		ready = "This is a built-in style. Press \"Create your own style\" to get a copy where you can change every color.",
 		badname = "The name is empty or already taken.",
 		c_accent = "Highlight and buttons", c_title = "Title bar", c_bg = "Window background", c_panel = "Tiles and lists", c_text = "Text",
-		round = "Corner rounding", clear = "Transparency", clear_about = "Works for every style. Text and buttons stay solid.", delstyle = "Delete style", newyear = "New Year", winter = "Seasonal animations", winter_about = "Snow, petals, fireflies or falling leaves in any style",
+		round = "Corner rounding", clear = "Transparency", clear_about = "Works for every style. Text and buttons stay solid.", delstyle = "Delete style", newyear = "New Year", winter = "Seasonal animations", winter_about = "Garland, drawings and snow, petals or leaves in any style",
+		map = "Map", map_open = "Open a map", map_opened = "Choose a file...", map_folder = "Maps folder", map_usual = "Usual map", map_ingame = "in game", map_wait = "waiting",
+		map_hint = "Your map is shown on the minimap and in the Esc menu. Server icons, zones and your arrow stay in place.\n\nIt must be a picture of the whole state from edge to edge, best 6144 by 6144 pixels. The script adjusts its size and shape: PNG, JPG or BMP.",
+		map_return = "Return the usual map", map_install = "Install", map_cancel = "Cancel", map_delete = "Remove from the list", map_reading = "Opening the picture...",
+		map_building = "Preparing the map: %d%%. You can close the menu, but do not leave the game.", map_ready = "The map is ready. It will appear after you leave the game and start it again.", map_willreturn = "The usual map will return after you leave the game and start it again.",
+		map_size = "Picture size: %d by %d", map_small = "Picture size: %d by %d. It will be enlarged, but the map will be blurry.",
+		map_unread = "The picture does not open. PNG, JPG and BMP will do.", map_square = "The picture is too small, at least 256 pixels are needed.",
+		map_notsquare = "The picture is not square:", map_crop = "Crop", map_stretch = "Stretch", map_checkdot = "The red dot must be where you are now.",
+		map_failed = "Could not prepare the map. Try a smaller picture.", map_noloader = "Your own maps need modloader, and this game build does not have it.",
+		map_gift = "A ready-made map. Download it, have a look and install it.", map_giftget = "Download", map_giftmark = "download", map_giftwait = "Downloading the map...", map_giftbad = "Could not download the map. Check the internet and try again.",
+		map_share = "Share the map", map_sharehint = "Your friend gets a code and downloads the map right in the menu.", map_code = "Map code", map_codehint = "Your friend enters it here, in \"Code from a friend\". The code works for 14 days.",
+		map_copied = "The map code %s is copied. Your friend enters it in the menu: Settings, Map, \"Code from a friend\".", map_codebad = "Map not found. Check the code and the internet.", map_got = "The map is downloaded.",
+		map_shape = "Minimap shape", map_shape_about = "Changes at once", map_form_usual = "Usual", map_form_round = "Round", map_form_square = "Square",
+		fall = "Falling snow", fall_about = "And the rest: petals, leaves, confetti, fireworks",
 		s_winter = "Winter", s_spring = "Spring", s_summer = "Summer", s_autumn = "Autumn",
 		byseason = "Shared theme", season_now = "The administrators choose this theme for everyone. Now: %s.", season_off = "The administrators choose this theme for everyone. Now it is the usual one.",
 			ny_left = "Until New Year", ny_time = "%d d. %02d:%02d:%02d", ny_happy = "Happy New Year!", sure = "Really delete?",
@@ -382,7 +423,8 @@ local texts = {
 		clash = "The command /%s is also used by \"%s\". Only one of them will get it.", clashother = "The command /%s is already taken by another mod, for example a CLEO script.", hasclash = "conflict", fallback = "The command /%s is taken by another script, so the menu opens with /%s.",
 		shots = "Screenshots", novotes = "No ratings yet", gotcount = "Downloads: %d", yourvote = "Your rating:", votethanks = "Thank you for the rating!", votelimit = "You cannot change the rating again today.", votefail = "Could not send the rating.",
 		report = "Report a bug", reporton = "Bug in the script:", reportadds = "The script version and its last error from the log are sent with the text:", reportclean = "The script version is sent with the text. There are no errors in the log.", reportnot = "Not about a script",
-		h_halloween = "Halloween", h_valentine = "Valentine's Day", h_birthday = "Server birthday",
+		h_halloween = "Halloween", h_valentine = "Valentine's Day", h_birthday = "Server birthday", h_defender = "February 23", h_women = "March 8", h_cosmos = "Cosmonautics Day", h_victory = "Victory Day", h_knowledge = "September 1",
+		h_april = "April Fools' Day", h_easter = "Easter", h_labour = "May 1", h_rozhdestvo = "Christmas", h_christmas = "Christmas", h_memory = "Day of Remembrance", h_vyshyvanka = "Vyshyvanka Day", h_independence = "Independence Day of Ukraine", h_guardians = "Defenders Day of Ukraine",
 		by_category = "By category", by_rating = "By rating", by_got = "By downloads", by_new = "Newest first",
 		rollback = "Return to version %s", rolledback = "%s: version %s is back. You can install the new one from the script card.",
 		crashchat = "%s keeps stopping because of an error, times in a row: %d. Turn it off or tell the author: {6AB1FF}/%s", crashmany = "The script stopped because of an error several times in a row (%d). You can turn it off until the author fixes it.",
@@ -870,14 +912,18 @@ ffi.cdef [[
 	long __stdcall CoCreateInstance(const void* class, void* outer, unsigned long context, const void* interface, void** result);
 	void* __stdcall SysAllocStringLen(const wchar_t* text, unsigned int length);
 	void __stdcall SysFreeString(void* text);
+	void* __stdcall SafeArrayCreateVector(unsigned short kind, long from, unsigned long count);
+	long __stdcall SafeArrayAccessData(void* array, void** data);
+	long __stdcall SafeArrayUnaccessData(void* array);
+	long __stdcall SafeArrayDestroy(void* array);
 	unsigned int __stdcall SysStringLen(void* text);
 	void* __stdcall ShellExecuteA(void* window, const char* action, const char* file, const char* params, const char* folder, int show);
 ]]
 local ole32, oleaut32 = ffi.load "ole32", ffi.load "oleaut32"
 
--- Отправляет ASCII-текст POST-запросом. Возвращает код ответа и его текст (только ASCII) или nil. Игру не останавливает,
+-- Отправляет ASCII-текст или содержимое файла (file) POST-запросом. Возвращает код ответа и его текст (только ASCII) или nil. Игру не останавливает,
 -- но вызывать можно только внутри lua_thread
-local function post(url, body)
+local function post(url, body, file)
 	ole32.CoInitializeEx(nil, 2)
 	local class = ffi.new("unsigned char[16]", 0xF4, 0xC2, 0x87, 0x20, 0xEF, 0x2C, 0x53, 0x49, 0xA8, 0xAB, 0x66, 0x77, 0x9B, 0x67, 0x04, 0x95)
 	local interface = ffi.new("unsigned char[16]", 0xEC, 0xE2, 0x6F, 0x01, 0xC8, 0xB2, 0xF8, 0x45, 0xB2, 0x3B, 0x39, 0xE5, 0x3A, 0x75, 0x39, 0x6B)
@@ -899,12 +945,21 @@ local function post(url, body)
 		return v
 	end
 
+	local bytes = nil
+	if file then
+		local place = ffi.new("void*[1]")
+		bytes = oleaut32.SafeArrayCreateVector(17, 0, #file)
+		if bytes == nil or oleaut32.SafeArrayAccessData(bytes, place) ~= 0 then http.call.Release(http) return nil end
+		ffi.copy(place[0], file, #file)
+		oleaut32.SafeArrayUnaccessData(bytes)
+	end
+
 	local code, answer
 	if http.call.Open(http, text"POST", text(url), variant(11, "flag", -1)) >= 0
-	and http.call.SetRequestHeader(http, text"Content-Type", text"application/json") >= 0
-	and http.call.Send(http, variant(8, "text", text(body))) >= 0 then
+	and http.call.SetRequestHeader(http, text"Content-Type", file and text"application/octet-stream" or text"application/json") >= 0
+	and http.call.Send(http, file and variant(0x2011, "text", bytes) or variant(8, "text", text(body))) >= 0 then
 		local done, status = ffi.new("short[1]"), ffi.new("long[1]")
-		local deadline = os.clock() + 60
+		local deadline = os.clock() + (file and 180 or 60)
 		while done[0] == 0 and os.clock() < deadline do
 			wait(50)
 			if http.call.WaitForResponse(http, variant(3, "number", 0), done) < 0 then break end
@@ -924,6 +979,7 @@ local function post(url, body)
 	end
 	http.call.Release(http)
 	for _, s in ipairs(texts) do oleaut32.SysFreeString(s) end
+	if file then oleaut32.SafeArrayDestroy(bytes) end
 	return code, answer
 end
 
@@ -1124,6 +1180,7 @@ function extra.receive(data)
 	local good = type(n) == "table" and type(n.id) == "string" and type(n.ru) == "string" and type(n.till) == "string" and n.till >= os.date("%Y-%m-%d")
 	extra.notice = good and strings(n, { id = (n.id:gsub("%W", "")) }) or nil
 	extra.links = {}
+	extra.map.offer(data.maps)
 	for id, list in pairs(extra.patterns) do
 		local link = (type(data.links) == "table" and data.links or extra.groups)[id]
 		for _, pattern in ipairs(list) do if type(link) == "string" and link:find(pattern) then extra.links[id] = link end end
@@ -1505,6 +1562,20 @@ local builtinStyles = {
 	{ name = "Holiday Halloween", label = "h_halloween", season = "halloween", accent = 0xFF8A1E, title = 0x4A2A6B, bg = 0x15111C, panel = 0x231B2E, text = 0xF5EFFA, round = 10 },
 	{ name = "Holiday Valentine", label = "h_valentine", season = "valentine", accent = 0xFF6B8F, title = 0x8E2347, bg = 0x22141B, panel = 0x332029, text = 0xFDF0F4, round = 10 },
 	{ name = "Holiday Birthday", label = "h_birthday", season = "birthday", accent = 0xFFC93C, title = 0x5A3FC0, bg = 0x171630, panel = 0x242246, text = 0xF4F3FF, round = 10 },
+	{ name = "Holiday Defender", label = "h_defender", season = "defender", accent = 0xE0B64E, title = 0x3B5636, bg = 0x141A14, panel = 0x202A20, text = 0xF2F6EE, round = 10 },
+	{ name = "Holiday Women", label = "h_women", season = "women", accent = 0xFF9CC2, title = 0x9A4472, bg = 0x1F1720, panel = 0x2E2230, text = 0xFCF2F8, round = 10 },
+	{ name = "Holiday Cosmos", label = "h_cosmos", season = "cosmos", accent = 0x6FC3FF, title = 0x23326E, bg = 0x0B0F1E, panel = 0x161C33, text = 0xEEF3FF, round = 10 },
+	{ name = "Holiday Victory", label = "h_victory", season = "victory", accent = 0xF2B84B, title = 0x861C22, bg = 0x1C1213, panel = 0x2C1D1D, text = 0xFAF2EA, round = 10 },
+	{ name = "Holiday Knowledge", label = "h_knowledge", season = "knowledge", accent = 0xF5B03E, title = 0x2F5D50, bg = 0x171A17, panel = 0x242A25, text = 0xF6F5EC, round = 10 },
+	{ name = "Holiday April", label = "h_april", season = "april", accent = 0xFF8A5C, title = 0x6A3FA0, bg = 0x1A1426, panel = 0x281F38, text = 0xF8F3FF, round = 10 },
+	{ name = "Holiday Easter", label = "h_easter", season = "easter", accent = 0xFFD166, title = 0x3F7F6B, bg = 0x16201C, panel = 0x22302A, text = 0xF4FAF4, round = 10 },
+	{ name = "Holiday Labour", label = "h_labour", season = "labour", accent = 0xFF8475, title = 0xB03A3A, bg = 0x1E1716, panel = 0x2E2422, text = 0xFBF3F0, round = 10 },
+	{ name = "Holiday Rozhdestvo", label = "h_rozhdestvo", season = "rozhdestvo", accent = 0xFFD87A, title = 0x233E78, bg = 0x0F1728, panel = 0x1A2540, text = 0xF2F5FC, round = 10 },
+	{ name = "Holiday Christmas", label = "h_christmas", season = "christmas", accent = 0xFFC95C, title = 0x1F6B45, bg = 0x101D17, panel = 0x1B2C24, text = 0xF4F9F5, round = 10 },
+	{ name = "Holiday Memory", label = "h_memory", season = "memory", accent = 0xFF7468, title = 0x4A4A50, bg = 0x161617, panel = 0x242426, text = 0xF4F2F0, round = 10 },
+	{ name = "Holiday Vyshyvanka", label = "h_vyshyvanka", season = "vyshyvanka", accent = 0xFF7A70, title = 0xA32430, bg = 0x1D1516, panel = 0x2C2022, text = 0xFBF5F0, round = 10 },
+	{ name = "Holiday Independence", label = "h_independence", season = "independence", accent = 0xFFD43B, title = 0x1F5FB0, bg = 0x0E1828, panel = 0x18263D, text = 0xF2F6FD, round = 10 },
+	{ name = "Holiday Guardians", label = "h_guardians", season = "guardians", accent = 0xF2C744, title = 0x2C4A7A, bg = 0x141922, panel = 0x202833, text = 0xF1F5FA, round = 10 },
 }
 local customStyles = {}
 -- look.snow: сезонные анимации. true или false - выбор игрока, nil - включены, пока включены сезоны
@@ -1551,13 +1622,46 @@ function season.calendar()
 	return ({ "winter", "spring", "summer", "autumn" })[math.floor(now.month % 12 / 3) + 1]
 end
 
--- Праздник в свои дни важнее сезона, потом сезон возвращается сам. Дни задают в Discord, они действуют каждый год
-season.days, season.holidays = {}, { "birthday", "valentine", "halloween" } -- days: праздник - { "10-25", "11-01" }
+-- Праздник в свои дни важнее сезона, потом сезон возвращается сам. У всех, кроме дня рождения, дни известны заранее.
+-- В Discord их можно поменять или выключить праздник. Те же дни записаны в DATES бота
+-- days: измененные дни, праздник - { "10-25", "11-01" }, выключен - {}. Если дни совпали, главнее тот, кто раньше в holidays
+season.days, season.holidays = {}, {
+	"birthday", "defender", "women", "victory", "memory", "vyshyvanka", "easter", "labour", "april", "cosmos", "independence", "knowledge", "guardians", "christmas", "rozhdestvo", "valentine", "halloween",
+}
+-- На каком языке меню виден праздник. Остальные видны всем
+season.langs = { defender = "ru", labour = "ru", victory = "ru", rozhdestvo = "ru", memory = "uk", vyshyvanka = "uk", independence = "uk", guardians = "uk", christmas = "uk en" }
+season.dates = {
+	defender = { "02-22", "02-23" }, women = { "03-06", "03-08" }, cosmos = { "04-12", "04-12" }, victory = { "05-07", "05-09" },
+	knowledge = { "09-01", "09-01" }, valentine = { "02-13", "02-14" }, halloween = { "10-28", "11-01" }, april = { "04-01", "04-01" },
+	labour = { "04-30", "05-01" }, rozhdestvo = { "01-06", "01-07" }, christmas = { "12-24", "12-25" }, memory = { "05-08", "05-08" },
+	independence = { "08-23", "08-24" }, guardians = { "10-01", "10-01" },
+}
+
+-- Обычные дни праздника. Пасху и День вышиванки считаем: они каждый год в другой день
+function season.usual(id, year)
+	if id == "easter" then -- православная: счет по юлианскому календарю, потом 13 дней разницы
+		local d = (19 * (year % 19) + 15) % 30
+		local n = d + (2 * (year % 4) + 4 * (year % 7) - d + 34) % 7 + 114
+		local month, day = math.floor(n / 31), n % 31 + 1 + 13
+		local function at(month, day)
+			local length = month == 4 and 30 or 31
+			if day > length then month, day = month + 1, day - length end
+			return ("%02d-%02d"):format(month, day)
+		end
+		return { at(month, day), at(month, day + 1) }
+	elseif id == "vyshyvanka" then -- третий четверг мая
+		local first = (year + math.floor(year / 4) - math.floor(year / 100) + math.floor(year / 400) + 1) % 7 -- день недели 1 мая, 0 - воскресенье
+		local day = ("05-%02d"):format(15 + (4 - first) % 7)
+		return { day, day }
+	end
+	return season.dates[id] or {}
+end
 function season.holiday()
 	local now = os.date("*t")
 	local today = ("%02d-%02d"):format(now.month, now.day)
 	for _, id in ipairs(season.holidays) do
-		local from, to = unpack(season.days[id] or {})
+		local lang = season.langs[id]
+		local from, to = unpack((not lang or lang:find(cfg.main.lang, 1, true)) and (season.days[id] or season.usual(id, now.year)) or {})
 		if from and (from <= to and today >= from and today <= to or from > to and (today >= from or today <= to)) then return id end
 	end
 end
@@ -1582,12 +1686,15 @@ function season.receive(data)
 	local server = (data.season == "off" or season.styles[data.season]) and data.season or "auto"
 	local themes, changed = type(data.themes) == "table" and data.themes or {}, server ~= season.server
 	season.server = server
+	local function known(days) return days and (days[1] or "off")..(days[2] or "") or "" end
 	for _, id in ipairs(season.holidays) do
-		local days, old = type(data.holidays) == "table" and data.holidays[id], season.days[id] or {}
+		local days, old = type(data.holidays) == "table" and data.holidays[id], season.days[id]
 		local from, to = type(days) == "table" and days[1], type(days) == "table" and days[2]
 		local good = type(from) == "string" and type(to) == "string" and from:find("^%d%d%-%d%d$") and to:find("^%d%d%-%d%d$")
-		if (good and from or nil) ~= old[1] or (good and to or nil) ~= old[2] then changed = true end
-		season.days[id] = good and { from, to } or nil
+		local off = type(days) == "table" and next(days) == nil
+		local now = good and { from, to } or off and {} or nil
+		if known(now) ~= known(old) then changed = true end
+		season.days[id] = now
 	end
 	for id, style in pairs(season.styles) do
 		local theme = type(themes[id]) == "table" and themes[id] or {}
@@ -1605,7 +1712,9 @@ end
 -- Строки для настроек: последний сезон нужен при входе в игру, пока общий список еще не загружен
 function season.lines(lines)
 	if season.server ~= "auto" then lines[#lines + 1] = "season="..season.server end
-	for id, days in pairs(season.days) do lines[#lines + 1] = "holiday."..id.."="..days[1]..","..days[2] end
+	for id, days in pairs(season.days) do
+		lines[#lines + 1] = "holiday."..id.."="..(days[1] and days[1]..","..days[2] or "off")
+	end
 	for id, style in pairs(season.styles) do
 		local own, hex = false, {}
 		for i, key in ipairs(styleColors) do
@@ -1629,6 +1738,10 @@ function settings.save()
 	local lines = { "style="..(look.auto or look.style).name, ("clear=%d"):format(look.clear.v + 0.5) }
 	if look.picked then lines[#lines + 1] = "picked=1" end
 	if look.snow ~= nil then lines[#lines + 1] = "snow="..(look.snow and 1 or 0) end
+	if season.still then lines[#lines + 1] = "fall=0" end
+	if extra.map.now then lines[#lines + 1] = "map="..extra.map.now end
+	if extra.map.next then lines[#lines + 1] = "mapnext="..extra.map.next end
+	if extra.map.form then lines[#lines + 1] = "mapform="..extra.map.form end
 	season.lines(lines)
 	if extra.order ~= "category" then lines[#lines + 1] = "order="..extra.order end
 	if extra.told then lines[#lines + 1] = "notice="..extra.told end
@@ -1699,6 +1812,11 @@ function settings.load()
 			saved.themes[themed] = theme
 		end
 		if key == "snow" then look.snow = value == "1" end
+		if key == "fall" then season.still = value == "0" end
+		if key == "map" then extra.map.now = value end
+		if key == "mapnext" then extra.map.next = value end
+		if key == "mapform" and (value == "round" or value == "square") then extra.map.form = value end
+		if key == "square" and value == "1" then extra.map.form = "square" end -- так было в первой пробной версии
 		if key == "key" and hotkey.names[tonumber(value)] then hotkey.key = tonumber(value) end
 		if key == "notify" then hotkey.notify = value ~= "0" end
 		if key == "vote" then
@@ -2281,7 +2399,7 @@ end
 
 function season.tint(c, alpha) return imgui.GetColorU32(imgui.ImVec4(c[1], c[2], c[3], alpha)) end
 
-function season.snowy() return season.id == "newyear" or season.id == "winter" end
+function season.snowy() return season.id == "newyear" or season.id == "winter" or season.id == "defender" or season.id == "christmas" or season.id == "rozhdestvo" end
 
 function season.dot(x, y, radius, c, alpha)
 	imgui.GetWindowDrawList():AddCircleFilled(imgui.ImVec2(x, y), radius, season.tint(c, alpha or 1), radius > 12 and 36 or 14)
@@ -2336,11 +2454,337 @@ function season.pumpkin(x, y, radius)
 	rect({ x = x, y = y }, -radius * 0.45, radius * 0.28, radius * 0.9, math.max(1.5, radius * 0.16), imgui.ImVec4(dark[1], dark[2], dark[3], 1), 1)
 end
 
--- Полоса сердечек или конфетти внизу окна
+---- Праздники с постоянными датами: салют, тюльпаны, космос, звезды и книги
+
+season.tulips = { { 0.95, 0.30, 0.42 }, { 1, 0.78, 0.28 }, { 0.98, 0.56, 0.74 }, { 0.72, 0.46, 0.90 } }
+season.rays = { { 1, 0.80, 0.32 }, { 0.96, 0.30, 0.26 }, { 1, 0.95, 0.80 }, { 1, 0.56, 0.24 } }
+season.planets = { { 0.90, 0.56, 0.34 }, { 0.42, 0.66, 0.94 }, { 0.70, 0.56, 0.92 } }
+
+function season.tri(x1, y1, x2, y2, x3, y3, c, alpha)
+	-- вершины нужны по часовой стрелке, иначе край выходит рваным
+	if (x2 - x1) * (y3 - y1) < (y2 - y1) * (x3 - x1) then x2, y2, x3, y3 = x3, y3, x2, y2 end
+	imgui.GetWindowDrawList():AddTriangleFilled(imgui.ImVec2(x1, y1), imgui.ImVec2(x2, y2), imgui.ImVec2(x3, y3), season.tint(c, alpha or 1))
+end
+
+function season.stroke(x1, y1, x2, y2, c, alpha, width)
+	imgui.GetWindowDrawList():AddLine(imgui.ImVec2(x1, y1), imgui.ImVec2(x2, y2), season.tint(c, alpha), width)
+end
+
+function season.star(x, y, radius, c) drawStar(imgui.ImVec2(x, y), radius, imgui.ImVec4(c[1], c[2], c[3], 1)) end
+
+function season.carnation(x, y, radius)
+	season.tri(x - radius * 0.55, y, x + radius * 0.55, y, x, y + radius * 1.9, { 0.30, 0.52, 0.28 })
+	for i = 0, 6 do
+		local a = i * 0.898
+		season.dot(x + math.cos(a) * radius * 0.62, y + math.sin(a) * radius * 0.5, radius * 0.48, i % 2 == 0 and { 0.84, 0.12, 0.16 } or { 0.70, 0.07, 0.12 })
+	end
+	season.dot(x, y, radius * 0.4, { 0.93, 0.24, 0.26 })
+end
+
+function season.tulip(x, y, size, n)
+	local c = season.tulips[n % #season.tulips + 1]
+	local light = { math.min(1, c[1] + 0.10), math.min(1, c[2] + 0.12), math.min(1, c[3] + 0.12) }
+	season.dot(x, y + size * 0.25, size * 0.72, c)
+	for _, side in ipairs({ -1, 1 }) do season.tri(x + side * size * 0.72, y + size * 0.3, x + side * size * 0.66, y - size * 0.95, x - side * size * 0.1, y + size * 0.3, c) end
+	season.tri(x - size * 0.46, y + size * 0.1, x + size * 0.46, y + size * 0.1, x, y - size * 1.05, light)
+	season.dot(x, y + size * 0.25, size * 0.46, light)
+end
+
+-- Несколько залпов по очереди. Место каждого зависит от его номера, поэтому во всех плитках салют один и тот же
+function season.salute(alpha)
+	local now, pos = os.clock(), imgui.GetWindowPos()
+	local right, bottom = pos.x + imgui.GetWindowWidth(), pos.y + imgui.GetWindowHeight()
+	for k = 1, 4 do
+		local run = now / 3.4 + k * 0.27
+		local t, seed = run % 1, math.floor(run) * 7.3 + k * 31.7
+		local a, b = math.sin(seed) * 437.5 % 1, math.sin(seed * 1.7) * 246.3 % 1
+		local x, y = season.x + season.w * (0.08 + 0.84 * a), season.y + season.h * (0.12 + 0.55 * b)
+		if x + 90 > pos.x and x - 90 < right and y + 90 > pos.y and y - 90 < bottom then
+			local reach, part = (36 + 26 * b) * (1 - (1 - t) ^ 3), math.min(1, alpha * 2.2) * (1 - t)
+			local c, drop = season.rays[math.floor(run + k) % #season.rays + 1], 24 * t * t
+			for i = 1, 14 do
+				local dx, dy = math.cos(i * 0.449), math.sin(i * 0.449)
+				season.stroke(x + dx * reach * 0.66, y + dy * reach * 0.66 + drop * 0.6, x + dx * reach, y + dy * reach + drop, c, part * 0.55, 1.2)
+				season.dot(x + dx * reach, y + dy * reach + drop, 1.7, c, part)
+			end
+		end
+	end
+end
+
+-- Звезды стоят на месте и мерцают, изредка пролетает комета
+function season.sky(alpha)
+	local now, pos = os.clock(), imgui.GetWindowPos()
+	local right, bottom = pos.x + imgui.GetWindowWidth(), pos.y + imgui.GetWindowHeight()
+	for _, f in ipairs(season.flakes) do
+		local x, y = season.x + f.x * season.w, season.y + f.y * season.h
+		if x > pos.x and x < right and y > pos.y and y < bottom then
+			season.dot(x, y, 0.7 + f.size * 0.28, { 0.86, 0.92, 1 }, math.min(1, alpha * 2) * (0.35 + 0.65 * math.abs(math.sin(now * 0.8 + f.phase))))
+		end
+	end
+	local run = now / 7
+	local t, seed = run % 1 * 4, math.sin(math.floor(run) * 5.1) * 91.7 % 1
+	if t < 1 and not season.still then
+		local x, y = season.x + season.w * (0.15 + 0.5 * seed + 0.35 * t), season.y + season.h * (0.05 + 0.3 * seed + 0.3 * t)
+		local part = math.min(1, alpha * 2) * math.sin(t * math.pi)
+		season.stroke(x - 46, y - 24, x, y, { 0.70, 0.84, 1 }, part * 0.5, 1.6)
+		season.dot(x, y, 2.2, { 1, 1, 1 }, part)
+	end
+end
+
+-- Что висит на нити в эти праздники
+season.pendants = {
+	victory = function(x, y, n) if n % 2 == 0 then season.carnation(x, y + 4, 5) else season.star(x, y + 5, 6, { 1, 0.78, 0.28 }) end end,
+	defender = function(x, y, n) season.star(x, y + 5, 6, n % 2 == 0 and { 1, 0.78, 0.28 } or { 0.86, 0.18, 0.18 }) end,
+	women = function(x, y, n) season.tulip(x, y + 5, 5, n) end,
+	cosmos = function(x, y, n)
+		if n % 2 == 0 then return season.star(x, y + 4, 5, { 1, 0.86, 0.46 }) end
+		season.dot(x, y + 5, 4.6, season.planets[(n + 1) / 2 % #season.planets + 1])
+		if n % 4 == 1 then season.stroke(x - 8, y + 7, x + 8, y + 3, { 0.92, 0.84, 0.66 }, 0.9, 1.4) end
+	end,
+	knowledge = function(x, y, n)
+		if n % 2 == 0 then return season.leaf(x, y + 5, 6, 1.57 + math.sin(os.clock() * 1.5 + n) * 0.25, 0.5, season.leaves[n % #season.leaves + 1], 1) end
+		local p, c = { x = x, y = y }, season.lights[(n + 1) / 2 % #season.lights + 1]
+		rect(p, -2, 0, 4, 9, imgui.ImVec4(c[1], c[2], c[3], 1), 0)
+		season.tri(x - 2, y + 9, x + 2, y + 9, x, y + 13, { 0.95, 0.82, 0.62 })
+	end,
+}
+
+-- Рисунки вместо дерева. box рисует прямоугольник от середины, низ на высоте 164
+season.scenes = {}
+
+-- Вечный огонь на звезде и гвоздики
+function season.scenes.victory(cx, top, box)
+	local now = os.clock()
+	box(-64, 152, 128, 12, { 0.30, 0.28, 0.28 })
+	box(-46, 140, 92, 12, { 0.40, 0.37, 0.36 })
+	season.star(cx, top + 124, 24, { 0.86, 0.62, 0.24 })
+	for i, layer in ipairs({ { 15, 66, { 0.96, 0.36, 0.12 } }, { 10.5, 46, { 1, 0.62, 0.18 } }, { 6, 27, { 1, 0.90, 0.58 } } }) do
+		local w, h, c = unpack(layer)
+		local sway, base = math.sin(now * 5 + i) * w * 0.3, top + 122
+		season.dot(cx, base - w, w, c)
+		season.tri(cx - w * 0.94, base - w * 1.3, cx + w * 0.94, base - w * 1.3, cx + sway, base - h - math.sin(now * 7 + i * 2) * 3, c)
+	end
+	for n, x in ipairs({ -56, -42, 42, 56 }) do
+		season.stroke(cx + x, top + 152, cx + x, top + 122 + n % 2 * 8, { 0.30, 0.52, 0.28 }, 1, 2)
+		season.carnation(cx + x, top + 120 + n % 2 * 8, 8)
+	end
+end
+
+-- Букет тюльпанов в вазе
+function season.scenes.women(cx, top, box)
+	local green, now = { 0.36, 0.62, 0.34 }, os.clock()
+	local heads = { { -42, 66 }, { 42, 66 }, { -22, 42 }, { 22, 42 }, { 0, 30 }, { -14, 72 }, { 15, 74 } }
+	for n, head in ipairs(heads) do season.stroke(cx + head[1] * 0.2, top + 126, cx + head[1] + math.sin(now + n) * 1.5, top + head[2] + 8, green, 1, 2.5) end
+	season.leaf(cx - 30, top + 104, 24, 0.9, 0.22, green, 1)
+	season.leaf(cx + 30, top + 104, 24, -0.9 + math.pi, 0.22, green, 1)
+	for n, head in ipairs(heads) do season.tulip(cx + head[1] + math.sin(now + n) * 1.5, top + head[2], 11, n) end
+	box(-17, 118, 34, 46, { 0.52, 0.72, 0.90 })
+	box(-22, 114, 44, 7, { 0.66, 0.82, 0.95 })
+	box(-11, 124, 4, 32, { 0.74, 0.88, 0.98 })
+end
+
+-- Ракета над планетой
+function season.scenes.cosmos(cx, top, box)
+	local now = os.clock()
+	local up = math.sin(now * 1.6) * 3
+	local y, red, steel = top + up, { 0.88, 0.26, 0.24 }, { 0.88, 0.91, 0.96 }
+	season.dot(cx - 52, top + 48, 13, season.planets[1])
+	season.stroke(cx - 74, top + 54, cx - 30, top + 42, { 0.95, 0.86, 0.66 }, 0.9, 2)
+	season.dot(cx + 52, top + 92, 8, season.planets[3])
+	for i, w in ipairs({ 10, 6 }) do season.tri(cx - w, y + 120, cx + w, y + 120, cx, y + 120 + w * 3.4 + math.sin(now * 14 + i) * 4, i == 1 and { 1, 0.50, 0.16 } or { 1, 0.86, 0.42 }) end
+	for _, side in ipairs({ -1, 1 }) do season.tri(cx + side * 14, y + 84, cx + side * 14, y + 116, cx + side * 31, y + 124, red) end
+	box(-16, 48 + up, 32, 68, steel)
+	season.tri(cx - 16, y + 49, cx + 16, y + 49, cx, y + 14, red)
+	box(-16, 112 + up, 32, 7, { 0.55, 0.60, 0.70 })
+	season.dot(cx, y + 68, 9, { 0.45, 0.52, 0.64 })
+	season.dot(cx, y + 68, 6.5, { 0.40, 0.74, 0.96 })
+end
+
+-- Стопка книг с яблоком
+function season.scenes.knowledge(cx, top, box)
+	for _, book in ipairs({ { -54, 142, 108, 22, { 0.78, 0.26, 0.22 } }, { -44, 121, 92, 21, { 0.24, 0.46, 0.74 } }, { -50, 102, 88, 19, { 0.26, 0.58, 0.36 } } }) do
+		local x, y, w, h, c = unpack(book)
+		box(x, y, w, h, c)
+		box(x + 8, y + 4, w - 8, h - 8, { 0.96, 0.93, 0.84 })
+		box(x + 8, y + h / 2 - 0.5, w - 8, 1, { 0.80, 0.76, 0.66 })
+	end
+	season.dot(cx - 14, top + 88, 12, { 0.86, 0.20, 0.18 })
+	season.dot(cx - 4, top + 88, 12, { 0.90, 0.26, 0.20 })
+	season.dot(cx - 17, top + 83, 3, { 1, 0.62, 0.56 })
+	season.stroke(cx - 9, top + 79, cx - 7, top + 70, { 0.42, 0.27, 0.16 }, 1, 2.5)
+	season.leaf(cx - 1, top + 71, 7, -0.4, 0.45, { 0.36, 0.66, 0.30 }, 1)
+end
+
+season.flag = { { 0.20, 0.52, 0.94 }, { 1, 0.84, 0.20 } }
+season.poppies = { { 0.90, 0.20, 0.16 }, { 0.78, 0.12, 0.12 } }
+season.paper = { independence = season.flag } -- цвета конфетти и флажков, у остальных праздников season.lights
+season.drops = { women = season.petals, easter = season.petals, labour = season.petals, vyshyvanka = season.petals, memory = season.poppies } -- что падает вместо листьев
+
+-- Новый год и оба Рождества: елка с шарами, лампочки и отсчет
+function season.festive() return season.id == "newyear" or season.id == "christmas" or season.id == "rozhdestvo" end
+
+function season.egg(x, y, radius, n)
+	local c = season.tulips[n % #season.tulips + 1]
+	season.dot(x, y + radius * 0.28, radius, c)
+	season.dot(x, y - radius * 0.28, radius * 0.82, c)
+	rect({ x = x, y = y }, -radius * 0.92, -radius * 0.05, radius * 1.84, radius * 0.34, imgui.ImVec4(1, 0.97, 0.90, 1), 0)
+end
+
+function season.poppy(x, y, radius)
+	for i = 0, 3 do
+		local a = i * 1.571 + 0.785
+		season.dot(x + math.cos(a) * radius * 0.5, y + math.sin(a) * radius * 0.42, radius * 0.62, season.poppies[i % 2 + 1])
+	end
+	season.dot(x, y, radius * 0.34, { 0.13, 0.10, 0.12 })
+end
+
+function season.sunflower(x, y, radius)
+	for i = 0, 11 do
+		local a = i * 0.524
+		season.leaf(x + math.cos(a) * radius * 0.78, y + math.sin(a) * radius * 0.78, radius * 0.42, a, 0.45, { 1, 0.80, 0.16 }, 1)
+	end
+	season.dot(x, y, radius * 0.56, { 0.40, 0.24, 0.12 })
+	season.dot(x, y, radius * 0.34, { 0.28, 0.16, 0.08 })
+end
+
+-- Гроздь калины
+function season.berries(x, y, radius)
+	for n, at in ipairs({ { -1, -0.6 }, { 1, -0.6 }, { 0, -0.2 }, { -0.9, 0.8 }, { 0.9, 0.8 }, { 0, 1.5 } }) do
+		season.dot(x + at[1] * radius * 1.5, y + at[2] * radius * 1.5, radius, n % 2 == 0 and { 0.92, 0.22, 0.20 } or { 0.78, 0.12, 0.14 })
+	end
+end
+
+function season.pendants.easter(x, y, n) season.egg(x, y + 5, 4.4, n) end
+function season.pendants.memory(x, y, n) season.poppy(x, y + 4, 5) end
+function season.pendants.guardians(x, y, n)
+	if n % 2 == 0 then season.berries(x, y + 4, 2) else season.leaf(x, y + 5, 6, 1.57 + math.sin(os.clock() * 1.5 + n) * 0.25, 0.5, season.leaves[n % #season.leaves + 1], 1) end
+end
+function season.pendants.vyshyvanka(x, y, n)
+	season.leaf(x, y + 5, 6, 0, 1, { 0.86, 0.16, 0.18 }, 1)
+	season.leaf(x, y + 5, 2.6, 0, 1, { 1, 0.96, 0.90 }, 1)
+end
+
+-- Цветы в траве у нижнего края. Где их нет, растет просто трава
+season.meadow = {
+	spring = function(x, y, n) season.flower(x, y, 2.4, n) end,
+	easter = function(x, y, n) season.flower(x, y, 2.4, n) end,
+	women = function(x, y, n) season.tulip(x, y - 3, 4.5, n) end,
+	labour = function(x, y, n) season.tulip(x, y - 3, 4.5, n * 4) end,
+	victory = function(x, y) season.carnation(x, y - 3, 5) end,
+	memory = function(x, y) season.poppy(x, y - 2, 5) end,
+	independence = function(x, y) season.sunflower(x, y - 3, 7) end,
+	summer = function() end,
+}
+
+-- Смайлик в колпаке
+function season.scenes.april(cx, top, box)
+	local y, dark = top + 116, { 0.26, 0.16, 0.10 }
+	local wink = math.sin(os.clock() * 1.1) > 0.9
+	season.dot(cx, y, 42, { 1, 0.80, 0.24 })
+	season.dot(cx - 15, y - 9, 5, dark)
+	if wink then season.stroke(cx + 9, y - 9, cx + 21, y - 9, dark, 1, 3) else season.dot(cx + 15, y - 9, 5, dark) end
+	for i = 0, 7 do
+		local a, b = 0.35 + i * 0.305, 0.35 + (i + 1) * 0.305
+		season.stroke(cx + math.cos(a) * 25, y + math.sin(a) * 23, cx + math.cos(b) * 25, y + math.sin(b) * 23, dark, 1, 4)
+	end
+	season.tri(cx - 26, y - 33, cx + 26, y - 33, cx + 6, y - 88, { 0.52, 0.34, 0.86 })
+	season.dot(cx - 8, y - 44, 4, season.lights[1])
+	season.dot(cx + 8, y - 47, 4, season.lights[3])
+	season.dot(cx + 3, y - 62, 3.4, season.lights[2])
+	season.dot(cx + 6, y - 88, 7, { 1, 0.45, 0.52 })
+end
+
+-- Кулич со свечой и крашеные яйца
+function season.scenes.easter(cx, top, box)
+	local wind = math.sin(os.clock() * 5) * 1.2
+	box(-28, 92, 56, 70, { 0.80, 0.52, 0.26 })
+	box(-32, 82, 64, 18, { 1, 0.97, 0.92 })
+	for n, x in ipairs({ -26, -13, 0, 13, 26 }) do season.dot(cx + x, top + 99 + n % 2 * 3, 6.5, { 1, 0.97, 0.92 }) end
+	for n, at in ipairs({ { -22, 89 }, { -10, 94 }, { 2, 88 }, { 13, 95 }, { 23, 89 } }) do season.dot(cx + at[1], top + at[2], 2.2, season.lights[n % #season.lights + 1]) end
+	box(-2, 58, 4, 24, { 0.95, 0.42, 0.40 })
+	season.dot(cx + wind, top + 52, 7, { 1, 0.75, 0.25 }, 0.25)
+	season.dot(cx + wind, top + 52, 3.4, { 1, 0.80, 0.30 })
+	for n, at in ipairs({ { -58, 150 }, { -42, 153 }, { 44, 152 }, { 61, 149 } }) do season.egg(cx + at[1], top + at[2], 9, n) end
+end
+
+-- Связка воздушных шаров
+function season.scenes.labour(cx, top, box)
+	local now = os.clock()
+	for n, at in ipairs({ { -42, 62 }, { 42, 60 }, { -22, 34 }, { 22, 32 }, { 0, 66 } }) do
+		local x, y, c = cx + at[1] + math.sin(now + n) * 2, top + at[2] + math.sin(now * 1.3 + n * 2) * 2, season.lights[n % #season.lights + 1]
+		season.stroke(x, y + 20, cx, top + 150, { 0.80, 0.80, 0.84 }, 0.7, 1)
+		season.dot(x, y, 18, c)
+		season.tri(x - 4, y + 23, x + 4, y + 23, x, y + 15, c)
+		season.dot(x - 6, y - 7, 4, { 1, 1, 1 }, 0.35)
+	end
+	season.tri(cx - 9, top + 162, cx, top + 150, cx - 2, top + 164, season.lights[1])
+	season.tri(cx + 9, top + 162, cx, top + 150, cx + 2, top + 164, season.lights[1])
+end
+
+-- Маки
+function season.scenes.memory(cx, top, box)
+	local green, now = { 0.34, 0.54, 0.30 }, os.clock()
+	for n, at in ipairs({ { -36, 84, 17 }, { 38, 92, 16 }, { 0, 50, 23 } }) do
+		local x = cx + at[1] + math.sin(now * 0.9 + n) * 2
+		season.stroke(cx + at[1] * 0.35, top + 164, x, top + at[2], green, 1, 3)
+		season.poppy(x, top + at[2], at[3])
+	end
+	season.leaf(cx - 24, top + 142, 20, 0.7, 0.25, green, 1)
+	season.leaf(cx + 24, top + 142, 20, math.pi - 0.7, 0.25, green, 1)
+end
+
+-- Вышитый рушник: крестики на полотне
+season.stitches = { "....#....", "...###...", "..#.+.#..", ".#.+#+.#.", "#.+###+.#", ".#.+#+.#.", "..#.+.#..", "...###...", "....#...." }
+function season.scenes.vyshyvanka(cx, top, box)
+	local red, black = { 0.82, 0.13, 0.16 }, { 0.16, 0.13, 0.15 }
+	box(-50, 26, 100, 138, { 0.98, 0.95, 0.89 })
+	for _, y in ipairs({ 32, 154 }) do box(-50, y, 100, 4, red) end
+	for n = 0, 5 do
+		for _, y in ipairs({ 46, 144 }) do season.leaf(cx - 40 + n * 16, top + y, 6, 0, 1, n % 2 == 0 and red or black, 1) end
+	end
+	for row, line in ipairs(season.stitches) do
+		for at = 1, #line do
+			local sign = line:sub(at, at)
+			if sign ~= "." then box(-36 + (at - 1) * 8, 50 + row * 8, 7, 7, sign == "#" and red or black) end
+		end
+	end
+end
+
+-- Подсолнухи
+function season.scenes.independence(cx, top, box)
+	local green, now = { 0.32, 0.58, 0.28 }, os.clock()
+	for n, at in ipairs({ { -40, 84, 23 }, { 40, 80, 23 }, { 0, 48, 29 } }) do
+		local x = cx + at[1] + math.sin(now * 0.8 + n) * 2
+		season.stroke(cx + at[1] * 0.8, top + 164, x, top + at[2], green, 1, 4)
+		season.leaf(cx + at[1] * 0.85 - 11, top + 132, 13, 0.5, 0.4, green, 1)
+		season.leaf(cx + at[1] * 0.85 + 11, top + 126, 13, math.pi - 0.5, 0.4, green, 1)
+		season.sunflower(x, top + at[2], at[3])
+	end
+end
+
+-- Щит и калина
+function season.scenes.guardians(cx, top, box)
+	local gold, blue, yellow = { 0.90, 0.72, 0.30 }, unpack(season.flag)
+	box(-43, 36, 86, 80, gold)
+	season.tri(cx - 43, top + 115, cx + 43, top + 115, cx, top + 163, gold)
+	box(-38, 41, 76, 38, blue)
+	box(-38, 79, 76, 36, yellow)
+	season.tri(cx - 38, top + 114, cx + 38, top + 114, cx, top + 156, yellow)
+	for _, side in ipairs({ -1, 1 }) do
+		season.leaf(cx + side * 50, top + 136, 14, side * 0.7, 0.45, { 0.34, 0.56, 0.28 }, 1)
+		season.berries(cx + side * 44, top + 146, 4.5)
+	end
+end
+
+-- Полоса сердечек, вышивки или конфетти внизу окна
 function season.scatter()
 	local bottom = season.y + season.h
 	if season.id == "valentine" then
 		for n = 1, math.floor((season.w - 24) / 26) do season.heart(season.x + n * 26, bottom - 10 - 2 * math.sin(n * 1.9), 3.6, season.hearts[n % #season.hearts + 1], 0.95) end
+		return
+	end
+	if season.id == "vyshyvanka" then
+		for n = 1, math.floor((season.w - 24) / 16) do season.leaf(season.x + 4 + n * 16, bottom - 9, n % 2 == 0 and 7 or 4, 0, 1, n % 2 == 0 and { 0.86, 0.16, 0.18 } or { 0.96, 0.92, 0.86 }, 1) end
 		return
 	end
 	for n = 1, math.floor((season.w - 24) / 9) do
@@ -2368,12 +2812,15 @@ function season.cake(cx, top, box)
 end
 
 -- Частицы живут в координатах всего окна, поэтому летят через плитки не прерываясь. Каждая плитка рисует только свои
+-- season.still: игрок убрал все, что падает или летает. Звезды космоса стоят на месте, поэтому остаются
 function season.fall(alpha)
-	if not season.on then return end
+	if not season.on or season.still and season.id ~= "cosmos" then return end
+	if season.id == "victory" then return season.salute(alpha) end
+	if season.id == "cosmos" then return season.sky(alpha) end
 	local now, pos, id = os.clock(), imgui.GetWindowPos(), season.id
 	local right, bottom = pos.x + imgui.GetWindowWidth(), pos.y + imgui.GetWindowHeight()
 	local rises = id == "summer" or id == "valentine" -- светлячки и сердечки поднимаются
-	local snowy, sway = season.snowy(), id == "autumn" and 30 or id == "spring" and 22 or 14
+	local snowy, sway = season.snowy(), id == "autumn" and 30 or (id == "spring" or id == "women") and 22 or 14
 	for i, f in ipairs(season.flakes) do
 		if not snowy and i > 40 then break end -- лепестки и листья крупнее снежинок, их вдвое меньше
 		local x = season.x + f.x * season.w + math.sin(now * 0.6 + f.phase) * sway
@@ -2393,11 +2840,12 @@ function season.fall(alpha)
 				season.heart(x, y, 2 + f.size * 0.9, { back.x + (c[1] - back.x) * k, back.y + (c[2] - back.y) * k, back.z + (c[3] - back.z) * k })
 			elseif id == "halloween" and i % 3 == 0 then
 				season.bat(x, y, 3.5 + f.size, f.phase, season.night[2], math.min(1, part * 1.8))
-			elseif id == "birthday" then
-				season.leaf(x, y, 2.5 + f.size * 0.6, now * 1.6 + f.phase, 0.65 * (0.3 + 0.7 * math.abs(math.cos(now * 2 + f.phase))), season.lights[i % #season.lights + 1], math.min(1, part * 1.6))
+			elseif id == "birthday" or id == "april" or id == "independence" then
+				local paper = season.paper[id] or season.lights
+				season.leaf(x, y, 2.5 + f.size * 0.6, now * 1.6 + f.phase, 0.65 * (0.3 + 0.7 * math.abs(math.cos(now * 2 + f.phase))), paper[i % #paper + 1], math.min(1, part * 1.6))
 			else
-				local spring = id == "spring"
-				local list, turn = spring and season.petals or season.leaves, 0.4 + 0.6 * math.abs(math.cos(now * 1.1 + f.phase))
+				local spring = id == "spring" or season.drops[id] ~= nil
+				local list, turn = season.drops[id] or spring and season.petals or season.leaves, 0.4 + 0.6 * math.abs(math.cos(now * 1.1 + f.phase))
 				season.leaf(x, y, 3.5 + f.size * 0.9, now * 0.5 + f.phase, (spring and 0.75 or 0.5) * turn, list[i % #list + 1], math.min(1, part * 1.6))
 			end
 		end
@@ -2423,13 +2871,14 @@ end
 -- Что висит на нити под заголовком
 function season.hang(x, y, n)
 	local id = season.id
-	if id == "newyear" then return season.bulb(x, y + 1, 2.6, n) end
+	if season.pendants[id] then return season.pendants[id](x, y, n) end
+	if season.festive() then return season.bulb(x, y + 1, 2.6, n) end
 	if id == "spring" then return season.flower(x, y + 1, 2.8, n) end
 	if id == "halloween" then return season.pumpkin(x, y + 4, 4.2) end
 	if id == "valentine" then return season.heart(x, y + 2, 3.6, season.hearts[n % #season.hearts + 1]) end
 	local wind = math.sin(os.clock() * 1.5 + n) * 0.25
 	if id == "autumn" then return season.leaf(x + wind * 4, y + 5, 6, 1.57 + wind, 0.5, season.leaves[n % #season.leaves + 1], 1) end
-	imgui.GetWindowDrawList():AddTriangleFilled(imgui.ImVec2(x - 6, y), imgui.ImVec2(x + 6, y), imgui.ImVec2(x + wind * 6, y + 10), season.tint(season.lights[n % #season.lights + 1], 0.9))
+	imgui.GetWindowDrawList():AddTriangleFilled(imgui.ImVec2(x - 6, y), imgui.ImVec2(x + 6, y), imgui.ImVec2(x + wind * 6, y + 10), season.tint((season.paper[id] or season.lights)[n % #(season.paper[id] or season.lights) + 1], 0.9))
 end
 
 -- Украшение под заголовком: нить с лампочками, цветами, флажками или листьями, а зимой сосульки
@@ -2463,28 +2912,27 @@ end
 -- Низ окна: сугроб, трава или опавшие листья. По углам окна повторяет скругление
 function season.ground()
 	local p, round, id = imgui.ImVec2(season.x, season.y), look.style.round, season.id
-	if id == "valentine" or id == "birthday" then return season.scatter() end
-	local fallen = id == "autumn" or id == "halloween"
+	if id == "valentine" or id == "birthday" or id == "april" or id == "vyshyvanka" then return season.scatter() end
+	local fallen = id == "autumn" or id == "halloween" or id == "knowledge" or id == "guardians"
 	local function cutAt(x, width)
 		local edge = math.min(x, season.w - x - width)
 		return edge < round and round - math.sqrt(round ^ 2 - (round - edge) ^ 2) or 0
 	end
-	if id == "spring" or id == "summer" then
+	if season.meadow[id] then
+		local stem = id == "independence" and { 0.86, 0.66, 0.22 } or color.grass -- там спелая пшеница
 		local draw, now, bottom = imgui.GetWindowDrawList(), os.clock(), season.y + season.h
 		for x = 3, season.w - 4, 5 do
 			local base, height = bottom - cutAt(x - 2, 4), 7 + 2.5 * math.sin(x * 1.7) + 2 * math.sin(x * 0.061)
 			local bend = math.sin(now * 1.2 + x * 0.05) * 1.8
-			draw:AddTriangleFilled(imgui.ImVec2(season.x + x - 2, base), imgui.ImVec2(season.x + x + bend, base - height), imgui.ImVec2(season.x + x + 2, base), season.tint(color.grass, 0.95))
+			draw:AddTriangleFilled(imgui.ImVec2(season.x + x - 2, base), imgui.ImVec2(season.x + x + bend, base - height), imgui.ImVec2(season.x + x + 2, base), season.tint(stem, 0.95))
 		end
-		if id == "spring" then
-			for n = 1, math.floor((season.w - 30) / 70) do season.flower(season.x + n * 70 + 14 * math.sin(n * 2.3), bottom - 9, 2.4, n) end
-		end
+		for n = 1, math.floor((season.w - 30) / 70) do season.meadow[id](season.x + n * 70 + 14 * math.sin(n * 2.3), bottom - 9, n) end
 		return
 	end
 	for x = 0, season.w - 1, 4 do
 		local width = math.min(4, season.w - x)
 		local height, cut = 5.5 + 2.5 * math.sin(x * 0.021 + 1) + 2 * math.sin(x * 0.057), cutAt(x, width)
-		if height > cut then rect(p, x, season.h - height, width, height - cut, fallen and color.fallen or color.drift) end
+		if height > cut then rect(p, x, season.h - height, width, height - cut, id == "cosmos" and imgui.ImVec4(0.38, 0.41, 0.50, 1) or fallen and color.fallen or color.drift) end
 	end
 	if fallen then
 		for n = 1, math.floor((season.w - 30) / 17) do
@@ -2501,7 +2949,7 @@ end
 
 -- Сколько осталось до Нового года, а после него поздравление. В другие сезоны - ничего
 function season.countdown()
-	if not season.on or season.id ~= "newyear" then return end
+	if not season.on or not season.festive() then return end
 	local now = os.date("*t")
 	if now.month == 1 and now.day <= 14 then return L"ny_happy", tostring(now.year) end
 	if now.month ~= 12 then return end
@@ -2520,7 +2968,8 @@ function season.fir(cx, top, box)
 		draw:AddTriangleFilled(imgui.ImVec2(cx, top + y1), imgui.ImVec2(cx + half, top + y2), imgui.ImVec2(cx - half, top + y2), season.tint({ 0.07 + i * 0.02, 0.34 + i * 0.06, 0.20 + i * 0.03 }, 1))
 		for x = -half + 4, half - 4, 9 do draw:AddCircleFilled(imgui.ImVec2(cx + x, top + y2), 3.4, imgui.GetColorU32(color.drift), 10) end
 	end
-	if season.id ~= "newyear" then return end
+	if season.id == "defender" then season.star(cx, top + 12, 12, { 0.90, 0.20, 0.18 }) end
+	if not season.festive() then return end
 	for _, gift in ipairs({ { -66, 24, 1, 2 }, { 40, 20, 4, 1 } }) do
 		local x, size, paper, ribbon = unpack(gift)
 		box(x, 164 - size, size, size, season.lights[paper])
@@ -2588,6 +3037,7 @@ function season.tree(center)
 	local width = imgui.GetContentRegionAvailWidth()
 	local cx, top = p.x + (center and width / 2 or width - 74), p.y + bottom - TREE - pos.y
 	local function box(x, y, w, h, c) rect({ x = cx, y = top }, x, y, w, h, imgui.ImVec4(c[1], c[2], c[3], 1), 2) end
+	if season.scenes[season.id] then return season.scenes[season.id](cx, top, box) end
 	if season.id == "birthday" then return season.cake(cx, top, box) end
 	if season.snowy() then season.fir(cx, top, box) else season.leafy(cx, top, box) end
 end
@@ -3402,6 +3852,12 @@ local function drawStyleEditor()
 		imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
 		if toggle("##winter", season.on) then look.snow = not season.on settings.changed() end
 	end)
+	if season.on then
+		option(L"fall", L"fall_about", function(right, y)
+			imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+			if toggle("##fall", not season.still) then season.still = not season.still settings.changed() end
+		end)
+	end
 	colored(color.muted, L"clear")
 	imgui.PushItemWidth(260)
 	if imgui.SliderFloat("##clear", look.clear, 0, 80, "%.0f%%") then
@@ -3496,7 +3952,850 @@ local function drawGeneral()
 	imgui.EndChild()
 end
 
-local sections = { { id = "general", draw = drawGeneral }, { id = "chat", draw = drawChat }, { id = "look", draw = drawLook } }
+do -- своя карта
+---- Вкладка «Карта»: картинка игрока становится картой игры
+
+-- Карта игры - это 144 квадратика radar00.txd ... radar143.txd. Modloader берет их из своих папок, а если файл есть в двух,
+-- побеждает папка, которая раньше по алфавиту: «Map - Script List» важнее карты сервера «SRP@HD Game UI».
+-- Пока игра идет, эти файлы менять нельзя: modloader заметит замену, и карта станет черной. Поэтому готовим карту
+-- в maps\ready, а на место переносим при выходе из игры
+local memory = require "memory"
+local map = { files = {}, folder = getWorkingDirectory().."\\maps", state = nil, done = 0 }
+extra.map = map -- now - карта в игре, next - карта, которая встанет после выхода ("-" - вернуть обычную), file - выбрана в списке
+map.ready = map.folder.."\\ready"
+map.game = getWorkingDirectory():gsub("\\[^\\]+$", "").."\\modloader"
+map.active = map.game.."\\Map - Script List"
+
+map.able = pcall(ffi.cdef, [[
+	typedef struct {
+		unsigned long size; void* window; void* instance; const wchar_t* filter; void* custom; unsigned long customMax, filterIndex;
+		wchar_t* file; unsigned long fileMax; void* name; unsigned long nameMax; const wchar_t* folder; const wchar_t* caption;
+		unsigned long flags; unsigned short nameAt, endingAt; const wchar_t* ending; void* data; void* hook; void* dialog;
+		void* reserved; unsigned long reserved2, flagsEx;
+	} SL_OpenFile;
+	typedef struct { SL_OpenFile dialog; wchar_t file[1024], filter[64], caption[64]; } SL_OpenBox;
+	int __stdcall GetOpenFileNameW(SL_OpenFile* dialog);
+	void* __stdcall CreateThread(void* security, size_t stack, void* start, void* param, unsigned long flags, unsigned long* id);
+	unsigned long __stdcall WaitForSingleObject(void* handle, unsigned long ms);
+	int __stdcall GetExitCodeThread(void* handle, unsigned long* code);
+	int __stdcall CloseHandle(void* handle);
+	void* __stdcall GlobalAlloc(unsigned int flags, size_t size);
+	void* __stdcall GlobalFree(void* block);
+	int __stdcall CopyFileW(const wchar_t* from, const wchar_t* to, int keep);
+	int __stdcall RemoveDirectoryA(const char* path);
+	int __stdcall MultiByteToWideChar(unsigned int page, unsigned long flags, const char* text, int length, wchar_t* to, int size);
+	int __stdcall WideCharToMultiByte(unsigned int page, unsigned long flags, const wchar_t* text, int length, char* to, int size, const char* bad, int* used);
+
+	int __stdcall GdiplusStartup(uintptr_t* token, const void* input, void* output);
+	int __stdcall GdipCreateBitmapFromFile(const wchar_t* path, void** image);
+	int __stdcall GdipCreateBitmapFromScan0(int w, int h, int stride, int format, void* data, void** image);
+	int __stdcall GdipGetImageWidth(void* image, unsigned int* w);
+	int __stdcall GdipGetImageHeight(void* image, unsigned int* h);
+	int __stdcall GdipGetImageGraphicsContext(void* image, void** canvas);
+	int __stdcall GdipSetInterpolationMode(void* canvas, int mode);
+	int __stdcall GdipSetPixelOffsetMode(void* canvas, int mode);
+	int __stdcall GdipGraphicsClear(void* canvas, unsigned int color);
+	int __stdcall GdipCreateImageAttributes(void** attributes);
+	int __stdcall GdipSetImageAttributesWrapMode(void* attributes, int mode, unsigned int color, int clamp);
+	int __stdcall GdipDisposeImageAttributes(void* attributes);
+	int __stdcall GdipDrawImageRectRect(void* canvas, void* image, float x, float y, float w, float h, float fromX, float fromY, float fromW, float fromH, int unit, void* attributes, void* callback, void* data);
+	int __stdcall GdipSaveImageToFile(void* image, const wchar_t* path, const void* encoder, const void* params);
+	int __stdcall GdipDeleteGraphics(void* canvas);
+	int __stdcall GdipDisposeImage(void* image);
+
+	typedef struct { int pitch; unsigned char* bits; } SL_Locked;
+	int __stdcall D3DXCreateTexture(void* device, unsigned int w, unsigned int h, unsigned int levels, unsigned long usage, int format, int pool, void** texture);
+	int __stdcall D3DXLoadSurfaceFromMemory(void* surface, void* palette, void* rect, const void* data, int format, unsigned int pitch, void* palette2, const void* from, unsigned long filter, unsigned long key);
+	int __stdcall D3DXFilterTexture(void* texture, void* palette, unsigned int level, unsigned long filter);
+]])
+
+function map.exists() return doesFileExist(map.game:gsub("[^\\]+$", "").."modloader.asi") end
+
+-- Строки Windows: path в кодировке системы, как его отдает findFirstFile
+function map.wide(path)
+	local size = #path + 1
+	local to = ffi.new("wchar_t[?]", size)
+	ffi.C.MultiByteToWideChar(0, 0, path, -1, to, size)
+	return to
+end
+
+function map.tile(n) return ("radar%02d.txd"):format(n) end
+
+-- Удаляет карту из папки: сначала квадратики, потом пустую папку. Чужие файлы не трогает
+function map.clear(folder)
+	for n = 0, 143 do os.remove(folder.."\\"..map.tile(n)) end
+	ffi.C.RemoveDirectoryA(folder)
+	return not doesFileExist(folder.."\\"..map.tile(0))
+end
+
+-- После запуска игры смотрим, встала ли карта, которую ждали
+function map.settle()
+	local placed = doesFileExist(map.active.."\\"..map.tile(0))
+	if map.next == "-" then
+		if not placed then map.next = nil settings.changed() end
+	elseif map.next and not doesFileExist(map.ready.."\\"..map.tile(143)) then
+		map.now, map.next = placed and map.next or nil, nil
+		settings.changed()
+	end
+	if not placed then map.now = nil end
+end
+
+-- При выходе из игры modloader уже не следит за папкой
+function map.apply()
+	if not map.next then return end
+	if map.next ~= "-" and not doesFileExist(map.ready.."\\"..map.tile(143)) then return end
+	if not map.clear(map.active) or map.next == "-" then return end
+	os.rename(map.ready, map.active)
+end
+
+function map.list()
+	if not doesDirectoryExist(map.folder) then createDirectory(map.folder) end
+	map.files, map.listedAt = {}, os.clock()
+	for _, mask in ipairs({ "*.png", "*.jpg", "*.jpeg", "*.bmp" }) do
+		local handle, name = findFirstFile(map.folder.."\\"..mask)
+		while name do
+			map.files[#map.files + 1] = name
+			name = findNextFile(handle)
+		end
+		if handle then findClose(handle) end
+	end
+	table.sort(map.files, function(a, b) return a:lower() < b:lower() end)
+	local found = false
+	for _, name in ipairs(map.files) do found = found or name == map.file end
+	if not found then map.file = nil end
+end
+
+---- Картинка: читаем через GDI+, сжимаем через D3DX. Обе библиотеки уже есть у игрока
+
+function map.gdi()
+	if not map.plus then
+		local plus, token = ffi.load "gdiplus", ffi.new("uintptr_t[1]")
+		assert(plus.GdiplusStartup(token, ffi.new("unsigned int[4]", 1, 0, 0, 0), nil) == 0, "gdiplus")
+		map.plus = plus
+	end
+	return map.plus
+end
+
+-- Открывает картинку и передает ее в work. Возвращает ключ ошибки или то, что вернет work
+function map.open(...)
+	local ok, result = pcall(map.read, ...)
+	if ok then return result end
+	log("Карта: "..tostring(result))
+	return "map_failed"
+end
+
+function map.read(name, work)
+	local plus, image, side = map.gdi(), ffi.new("void*[1]"), ffi.new("unsigned int[2]")
+	if plus.GdipCreateBitmapFromFile(map.wide(map.folder.."\\"..name), image) ~= 0 then return "map_unread" end
+	plus.GdipGetImageWidth(image[0], side)
+	plus.GdipGetImageHeight(image[0], side + 1)
+	local w, h = side[0], side[1]
+	local ok, result = true, "map_square"
+	if math.min(w, h) >= 256 then
+		ok, result = pcall(function()
+			local toW, toH, pixels = w, h -- pixels держим до конца работы: картинка их не копирует
+			if w * h > 4e7 then
+				plus.GdipDisposeImage(image[0])
+				image[0] = nil
+				local small
+				small, pixels, toW, toH = map.shrink(plus, name, w, h)
+				image[0] = small[0]
+			end
+			local x, y, areaW, areaH = map.area(plus, image[0], toW, toH, name)
+			local answer = work(plus, image[0], x, y, areaW, areaH, w, h)
+			return answer, pixels
+		end)
+	end
+	if image[0] ~= nil then plus.GdipDisposeImage(image[0]) end
+	assert(ok, result)
+	return result
+end
+
+---- Подгонка: карта - квадрат, а картинка бывает любой
+
+map.fit = {} -- "stretch" для картинок, которые игрок решил растянуть, остальные обрезаем
+
+-- Огромную картинку целиком в память игры не взять: Windows уменьшает ее на ходу. Возвращает картинку GDI+, ее точки и размеры
+function map.shrink(plus, name, w, h)
+	pcall(ffi.cdef, [[
+		long __stdcall CoInitializeEx(void* reserved, unsigned long mode);
+		long __stdcall CoCreateInstance(const void* class, void* outer, unsigned long context, const void* iid, void** object);
+	]])
+	local function guid(text) -- байты в том порядке, в каком их хранит Windows
+		local data = text:gsub("%X", ""):gsub("%x%x", function(x) return string.char(tonumber(x, 16)) end)
+		return data:sub(1, 4):reverse()..data:sub(5, 6):reverse()..data:sub(7, 8):reverse()..data:sub(9)
+	end
+	local ole, held, slot = ffi.load "ole32", {}, ffi.new("void*[1]")
+	local function method(object, n, kind) return ffi.cast(kind, ffi.cast("void***", object)[0][n]) end
+	local function take(code, what)
+		assert(code >= 0 and slot[0] ~= nil, what)
+		held[#held + 1] = slot[0]
+		slot[0] = nil
+		return held[#held]
+	end
+	local scale = math.min(1, 6144 / math.min(w, h), math.sqrt(37.8e6 / (w * h)))
+	local toW, toH = math.floor(w * scale), math.floor(h * scale)
+	local pixels = ffi.new("unsigned char[?]", toW * toH * 4)
+	local ok, problem = pcall(function()
+		ole.CoInitializeEx(nil, 2)
+		local factory = take(ole.CoCreateInstance(guid "CACAF262-9370-4615-A13B-9F5539DA4C0A", nil, 1, guid "EC5EC8A9-C395-4314-9C77-54D7A935FF70", slot), "wic")
+		local decoder = take(method(factory, 3, "long (__stdcall *)(void*, const wchar_t*, void*, unsigned long, int, void**)")(factory, map.wide(map.folder.."\\"..name), nil, 0x80000000, 0, slot), "decoder")
+		local frame = take(method(decoder, 13, "long (__stdcall *)(void*, unsigned int, void**)")(decoder, 0, slot), "frame")
+		local scaler = take(method(factory, 11, "long (__stdcall *)(void*, void**)")(factory, slot), "scaler")
+		assert(method(scaler, 8, "long (__stdcall *)(void*, void*, unsigned int, unsigned int, int)")(scaler, frame, toW, toH, 3) >= 0, "scale")
+		local converter = take(method(factory, 10, "long (__stdcall *)(void*, void**)")(factory, slot), "converter")
+		assert(method(converter, 8, "long (__stdcall *)(void*, void*, const void*, int, void*, double, int)")(converter, scaler, guid "6FDDC324-4E03-4BFE-B185-3D77768DC90E", 0, nil, 0, 0) >= 0, "convert")
+		assert(method(converter, 7, "long (__stdcall *)(void*, void*, unsigned int, unsigned int, void*)")(converter, nil, toW * 4, toW * toH * 4, pixels) >= 0, "pixels")
+	end)
+	for i = #held, 1, -1 do method(held[i], 2, "unsigned long (__stdcall *)(void*)")(held[i]) end
+	assert(ok, problem)
+	local image = ffi.new("void*[1]")
+	assert(plus.GdipCreateBitmapFromScan0(toW, toH, toW * 4, 0x22009, pixels, image) == 0, "shrink")
+	return image, pixels, toW, toH
+end
+
+-- Сколько у картинки пустого края одного цвета с начала и с конца длинной стороны, в долях
+function map.margins(pixels, size, wide)
+	local function point(line, i) return wide and (i * size + line) * 4 or (line * size + i) * 4 end
+	local function count(from, step)
+		local first, n = point(from, 0), 0
+		while n < size do
+			for i = 0, size - 1 do
+				local at = point(from + n * step, i)
+				for c = 0, 2 do if math.abs(pixels[at + c] - pixels[first + c]) > 10 then return n end end
+			end
+			n = n + 1
+		end
+		return n
+	end
+	return count(0, 1) / size, count(size - 1, -1) / size
+end
+
+-- Какую часть картинки брать: x, y, ширина, высота. Почти квадратную берем целиком, вытянутую обрезаем по длинной стороне:
+-- сначала пустые края, а если их нет - поровну с обеих сторон
+function map.area(plus, image, w, h, name)
+	local extra = math.abs(w - h)
+	if extra <= math.max(w, h) * 0.03 or map.fit[name] == "stretch" then return 0, 0, w, h end
+	local square = map.canvas(plus, 512)
+	local ok, a, b = pcall(function()
+		square.draw(image, 0, 0, w, h)
+		local first, last = map.margins(square.pixels, 512, w > h)
+		-- край нашли примерно, теперь то же самое на узкой полоске вокруг него - до точки
+		local long, near = math.max(w, h), 1 / 64
+		local function exact(at, side)
+			if at < near or at > 1 - near then return at end
+			local from = (side == 1 and at - near or 1 - at - near) * long
+			if w > h then square.draw(image, from, 0, near * 2 * long, h) else square.draw(image, 0, from, w, near * 2 * long) end
+			local found = select(side, map.margins(square.pixels, 512, w > h))
+			return at - near + found * near * 2
+		end
+		return exact(first, 1), exact(last, 2)
+	end)
+	square.free()
+	assert(ok, a)
+	local cut = math.floor(extra * ((a + b > 0 and a < 1) and a / (a + b) or 0.5) + 0.5)
+	if w > h then return cut, 0, h, h end
+	return 0, cut, w, w
+end
+
+function map.drawFit(name, shown)
+	if not shown.long then return end
+	colored(color.muted, L"map_notsquare")
+	for i, way in ipairs({ "crop", "stretch" }) do
+		if i > 1 then imgui.SameLine() end
+		local value = way == "stretch" and way or nil
+		if tab(L("map_"..way).."##map_"..way, map.fit[name] == value, 96) and map.fit[name] ~= value and map.state ~= "building" then
+			map.fit[name], map.codes[name], map.shown, map.changed = value, nil, nil, name
+			if map.next == toUtf8(name) then map.cancel() end -- готовилась карта в прежнем виде
+		end
+	end
+	wrapped(L"map_checkdot")
+	imgui.Spacing()
+end
+
+-- Рисует часть картинки в квадрат size на size. Возвращает его точки (BGRX), холст и сам квадрат
+function map.canvas(plus, size)
+	local pixels, square, canvas, edge = ffi.new("unsigned char[?]", size * size * 4), ffi.new("void*[1]"), ffi.new("void*[1]"), ffi.new("void*[1]")
+	assert(plus.GdipCreateBitmapFromScan0(size, size, size * 4, 0x22009, pixels, square) == 0, "square")
+	assert(plus.GdipGetImageGraphicsContext(square[0], canvas) == 0, "canvas")
+	plus.GdipSetInterpolationMode(canvas[0], 7)
+	plus.GdipSetPixelOffsetMode(canvas[0], 4)
+	plus.GdipCreateImageAttributes(edge)
+	plus.GdipSetImageAttributesWrapMode(edge[0], 3, 0, 0) -- без этого края картинки смешиваются с черным
+	local self = { pixels = pixels, image = square[0] }
+	function self.draw(image, x, y, w, h)
+		plus.GdipGraphicsClear(canvas[0], 0xFF000000)
+		local code = plus.GdipDrawImageRectRect(canvas[0], image, 0, 0, size, size, x, y, w, h, 2, edge[0], nil, nil)
+		assert(code == 0, code == 3 and "memory" or "draw "..code)
+	end
+	function self.free()
+		plus.GdipDisposeImageAttributes(edge[0])
+		plus.GdipDeleteGraphics(canvas[0])
+		plus.GdipDisposeImage(square[0])
+	end
+	return self
+end
+
+-- Уменьшенная копия для меню: большая картинка заняла бы сотни мегабайт видеопамяти. Имя копии зависит от размера файла
+function map.look(name)
+	local shown = map.shown
+	if shown and shown.name == name then return shown end
+	shown = { name = name }
+	map.shown = shown
+	lua_thread.create(function()
+		wait(50) -- чтобы успела появиться надпись
+		shown.error = map.open(name, function(plus, image, x, y, w, h, fullW, fullH)
+			shown.w, shown.h, shown.side, shown.long = fullW, fullH, math.min(fullW, fullH), math.abs(fullW - fullH) > math.max(fullW, fullH) * 0.03
+			local folder = configFolder().."\\ScriptList"
+			if not doesDirectoryExist(folder) then createDirectory(folder) end
+			local file, square = folder.."\\map-preview.png", map.canvas(plus, 512)
+			local ok, problem = pcall(square.draw, image, x, y, w, h)
+			if ok then
+				local png = ffi.new("unsigned char[16]", 0x06, 0xF4, 0x7C, 0x55, 0x04, 0x1A, 0xD3, 0x11, 0x9A, 0x73, 0x00, 0x00, 0xF8, 0x1E, 0xF3, 0x2E)
+				os.remove(file)
+				ok, problem = plus.GdipSaveImageToFile(square.image, map.wide(file), png, nil) == 0, "preview"
+			end
+			square.free()
+			assert(ok, problem)
+			local texture = imgui.CreateTextureFromFile(file)
+			assert(texture and ffi.cast("void*", texture) ~= nil, "texture")
+			shown.texture, shown.u, shown.v = texture, 0, 0
+		end)
+	end)
+	return shown
+end
+
+-- Заголовок TXD: словарь с одной текстурой DXT1 512 на 512 и десятью уровнями
+function map.head(n)
+	local function int(v) return string.char(v % 256, math.floor(v / 256) % 256, math.floor(v / 65536) % 256, math.floor(v / 16777216)) end
+	local version, name = int(0x1803FFFF), "radar"..("%02d"):format(n)
+	return int(0x16)..int(174968)..version..int(1)..int(4)..version..int(1)..int(0x15)..int(174928)..version..int(1)..int(174904)..version
+		..int(9)..int(0x1106)..name..("\0"):rep(64 - #name)..int(0x8200).."DXT1"..int(0x02000200)..int(0x0804 * 65536 + 0x0A10),
+		int(3)..int(0)..version..int(3)..int(0)..version..("\0"):rep(176128 - 174980)
+end
+
+-- Режет картинку на квадратики, по одному за кадр, чтобы игра не замирала
+function map.cut(plus, image, x, y, w, h)
+	local d3dx = ffi.load "D3DX9_43"
+	local square, texture, parts = map.canvas(plus, 512), ffi.new("void*[1]"), {}
+	local ok, problem = pcall(function()
+		assert(d3dx.D3DXCreateTexture(ffi.cast("void*", getD3DDevicePtr()), 512, 512, 10, 0, 0x31545844, 2, texture) == 0, "texture")
+		local call = ffi.cast("void***", texture[0])[0]
+		local surfaceOf = ffi.cast("int (__stdcall *)(void*, unsigned int, void**)", call[18])
+		local lock = ffi.cast("int (__stdcall *)(void*, unsigned int, SL_Locked*, void*, unsigned long)", call[19])
+		local unlock = ffi.cast("int (__stdcall *)(void*, unsigned int)", call[20])
+		local all, surface, locked = ffi.new("long[4]", 0, 0, 512, 512), ffi.new("void*[1]"), ffi.new("SL_Locked")
+		for n = 0, 143 do
+			square.draw(image, x + n % 12 * w / 12, y + math.floor(n / 12) * h / 12, w / 12, h / 12)
+			assert(surfaceOf(texture[0], 0, surface) == 0, "surface")
+			local code = d3dx.D3DXLoadSurfaceFromMemory(surface[0], nil, nil, square.pixels, 22, 2048, nil, all, 1, 0)
+			ffi.cast("unsigned long (__stdcall *)(void*)", ffi.cast("void***", surface[0])[0][2])(surface[0])
+			assert(code == 0 and d3dx.D3DXFilterTexture(texture[0], nil, 0, 5) == 0, "compress")
+			local head, tail = map.head(n)
+			local data = { head }
+			for level = 0, 9 do
+				local blocks = math.max(1, 128 / 2 ^ level)
+				assert(lock(texture[0], level, locked, nil, 16) == 0, "lock")
+				local size = blocks * blocks * 8
+				data[#data + 1] = string.char(size % 256, math.floor(size / 256) % 256, math.floor(size / 65536), 0)
+				for y = 0, blocks - 1 do data[#data + 1] = ffi.string(locked.bits + y * locked.pitch, blocks * 8) end
+				unlock(texture[0], level)
+			end
+			data[#data + 1] = tail
+			local f = assert(io.open(map.ready.."\\"..map.tile(n), "wb"), "write")
+			local written = f:write(table.concat(data))
+			f:close()
+			assert(written, "write")
+			map.done = n + 1
+			wait(0)
+		end
+	end)
+	if texture[0] ~= nil then ffi.cast("unsigned long (__stdcall *)(void*)", ffi.cast("void***", texture[0])[0][2])(texture[0]) end
+	square.free()
+	assert(ok, problem)
+end
+
+function map.install(name)
+	if map.state == "building" then return end
+	map.state, map.done, map.next = "building", 0, nil
+	settings.changed()
+	lua_thread.create(function()
+		wait(50)
+		local ok, problem = pcall(function()
+			map.clear(map.ready)
+			if not doesDirectoryExist(map.ready) then createDirectory(map.ready) end
+			return map.open(name, map.cut)
+		end)
+		if not ok then log("Карта: "..tostring(problem)) problem = "map_failed" end
+		map.state = problem
+		if problem then return map.clear(map.ready) end
+		map.next = toUtf8(name)
+		settings.changed()
+	end)
+end
+
+-- Вернуть обычную карту или отменить ту, что ждет выхода
+function map.usual()
+	map.state = nil
+	map.clear(map.ready)
+	map.next = doesFileExist(map.active.."\\"..map.tile(0)) and "-" or nil
+	settings.changed()
+end
+
+-- Окно выбора файла открываем в своем потоке Windows: в потоке игры она бы замерла, и сервер нас отключил бы
+function map.ask()
+	if map.box then return end
+	local box = ffi.cast("SL_OpenBox*", ffi.C.GlobalAlloc(0x40, ffi.sizeof("SL_OpenBox")))
+	if box == nil then return end
+	local function put(to, text) for i = 1, #text do to[i - 1] = text:byte(i) end end
+	put(box.filter, "PNG, JPG, BMP\0*.png;*.jpg;*.jpeg;*.bmp\0")
+	put(box.caption, "Script List")
+	local d = box.dialog
+	d.size, d.filter, d.filterIndex, d.file, d.fileMax, d.caption = ffi.sizeof("SL_OpenFile"), box.filter, 1, box.file, 1024, box.caption
+	d.flags = 0x80000 + 0x1000 + 0x800 + 0x8 + 0x4 -- только существующий файл, папку игры не менять
+	local thread = ffi.C.CreateThread(nil, 0, ffi.cast("void*", ffi.load("comdlg32").GetOpenFileNameW), box, 0, nil)
+	if thread == nil then ffi.C.GlobalFree(box) return end
+	map.box = { box = box, thread = thread }
+end
+
+-- Закрыл ли игрок окно выбора
+function map.poll()
+	local open = map.box
+	if not open or ffi.C.WaitForSingleObject(open.thread, 0) ~= 0 then return end
+	map.box = nil
+	local code = ffi.new("unsigned long[1]")
+	ffi.C.GetExitCodeThread(open.thread, code)
+	ffi.C.CloseHandle(open.thread)
+	if code[0] ~= 0 then map.take(open.box.file) end
+	ffi.C.GlobalFree(open.box)
+end
+
+-- Копирует выбранный файл в папку карт. from - путь в UTF-16
+function map.take(from)
+	map.list()
+	local text = ffi.new("char[4096]")
+	ffi.C.WideCharToMultiByte(0, 0, from, -1, text, 4096, nil, nil)
+	local path = ffi.string(text)
+	local name, ending = (path:match("[^\\/]+$") or ""):match("^(.*)%.(%w+)$")
+	if not name or not ({ png = 1, jpg = 1, jpeg = 1, bmp = 1 })[ending:lower()] then map.state = "map_unread" return end
+	if path:lower() == (map.folder.."\\"..name.."."..ending):lower() then -- уже лежит в папке карт
+		map.file, map.state = name.."."..ending, nil
+		return
+	end
+	if name:find("[?%c]") then name = "map" end -- буквы, которых нет в кодировке системы
+	local target, n = name.."."..ending, 1
+	while doesFileExist(map.folder.."\\"..target) do
+		n = n + 1
+		target = ("%s (%d).%s"):format(name, n, ending)
+	end
+	map.state = ffi.C.CopyFileW(from, map.wide(map.folder.."\\"..target), 1) == 0 and "map_unread" or nil
+	map.list()
+	if not map.state then map.file = target end
+end
+
+-- Файл не стираем, а убираем в папку removed, как и скрипты
+function map.remove(name)
+	local folder = getWorkingDirectory().."\\removed"
+	if not doesDirectoryExist(folder) then createDirectory(folder) end
+	local target = folder.."\\"..name
+	if doesFileExist(target) then target = folder.."\\"..os.time().." "..name end
+	os.rename(map.folder.."\\"..name, target)
+	map.confirm = nil
+	map.list()
+end
+
+---- Коды карт: картинка лежит на нашем сервере 14 дней, друг скачивает ее по коду
+
+map.input, map.codes, map.MAX = imgui.ImBuffer(16), {}, 4 * 1024 * 1024
+
+function map.isPicture(data) return data and #data > 100 and (data:sub(1, 8) == "\137PNG\r\n\26\n" and "png" or data:sub(1, 3) == "\255\216\255" and "jpg") end
+
+-- Картинка для отправки: маленькую берем как есть, большую уменьшаем и сжимаем в JPG
+function map.pack(name)
+	local data = readFile(map.folder.."\\"..name)
+	local shown = map.shown
+	local ready = shown and shown.name == name and shown.w and not shown.long and math.max(shown.w, shown.h) <= 10000
+	if ready and map.isPicture(data) and #data <= map.MAX then return data end
+	data = nil
+	local file = configFolder().."\\ScriptList\\map-share.jpg"
+	local jpg = ffi.new("unsigned char[16]", 0x01, 0xF4, 0x7C, 0x55, 0x04, 0x1A, 0xD3, 0x11, 0x9A, 0x73, 0x00, 0x00, 0xF8, 0x1E, 0xF3, 0x2E)
+	local quality = ffi.new("struct { unsigned int count; unsigned char id[16]; unsigned int n, kind; void* value; }")
+	quality.count, quality.n, quality.kind = 1, 1, 4
+	for i, v in ipairs({ 0xB5, 0xE4, 0x5B, 0x1D, 0x4A, 0xFA, 0x2D, 0x45, 0x9C, 0xDD, 0x5D, 0xB3, 0x51, 0x05, 0xE7, 0xEB }) do quality.id[i - 1] = v end
+	local value = ffi.new("unsigned int[1]")
+	quality.value = value
+	local problem = map.open(name, function(plus, image, x, y, w, h)
+		for _, try in ipairs({ { 4096, 90 }, { 4096, 75 }, { 3072, 75 }, { 2048, 75 } }) do
+			local side = math.min(w, try[1])
+			local square = map.canvas(plus, side)
+			local ok, trouble = pcall(square.draw, image, x, y, w, h)
+			value[0] = try[2]
+			os.remove(file)
+			if ok then ok, trouble = plus.GdipSaveImageToFile(square.image, map.wide(file), jpg, quality) == 0, "save" end
+			square.free()
+			assert(ok, trouble)
+			data = readFile(file)
+			if data and #data <= map.MAX then break end
+			data = nil
+			wait(0)
+		end
+		os.remove(file)
+	end)
+	return data, problem
+end
+
+function map.share(name)
+	local share = { name = name, state = "sending" }
+	map.sharing = share
+	lua_thread.create(function()
+		wait(50)
+		local ok, data, problem = pcall(map.pack, name)
+		if not ok or not data then
+			if not ok then log("Карта: "..tostring(data)) end
+			share.state = problem or "map_failed"
+			return
+		end
+		local sent, code, body = pcall(post, submitUrl:gsub("/$", "").."/map", nil, data)
+		if not sent then log("Ошибка отправки: "..tostring(code)) end
+		map.codes[name] = sent and code == 200 and body and body:match('"code"%s*:%s*"(%w+)"') or nil
+		share.state = not map.codes[name] and (code == 429 and "limit" or "unsent") or nil
+	end)
+end
+
+function map.find()
+	local code = map.input.v:upper():gsub("[^%w]", "")
+	if #code ~= 6 then map.looking = "codeshort" return end
+	map.looking = "loading"
+	lua_thread.create(function()
+		wait(0)
+		local data = fetch(submitUrl:gsub("/$", "").."/map/"..code, 60)
+		local kind = map.isPicture(data)
+		if not kind then map.looking = "map_codebad" return end
+		map.list()
+		local name = "map "..code.."."..kind
+		writeFile(map.folder.."\\"..name, data)
+		map.list()
+		map.looking = doesFileExist(map.folder.."\\"..name) and "map_got" or "map_failed"
+		if map.looking == "map_got" then map.file, map.input.v, map.shown = name, "", nil end
+	end)
+end
+
+function map.drawInput()
+	if not submitUrl then return end
+	imgui.Separator()
+	colored(color.muted, L"friendcode")
+	local width = imgui.GetContentRegionAvailWidth()
+	imgui.PushItemWidth(width - 88)
+	imgui.InputText("##mapcode", map.input)
+	imgui.PopItemWidth()
+	imgui.SameLine()
+	if imgui.Button(L"find".."##findmap", imgui.ImVec2(80, 29)) and map.looking ~= "loading" then map.find() end
+	if map.looking == "loading" then return colored(color.muted, "...") end
+	if map.looking then
+		imgui.PushStyleColor(imgui.Col.Text, map.looking == "map_got" and color.running or color.stopped)
+		wrapped(L(map.looking))
+		imgui.PopStyleColor()
+	end
+end
+
+-- Справа от картинки
+function map.drawShare(name)
+	if not submitUrl then return end
+	local code, state = map.codes[name], map.sharing and map.sharing.name == name and map.sharing.state
+	if code then
+		colored(color.muted, L"map_code")
+		imgui.PushFont(fonts.header)
+		colored(color.accent, code)
+		imgui.PopFont()
+		if imgui.Button(L"copy".."##copymap", imgui.ImVec2(200, 32)) then
+			setClipboardText(code)
+			chat(L"map_copied":format(code))
+		end
+		imgui.Spacing()
+		return wrapped(L"map_codehint")
+	end
+	if state == "sending" then return colored(color.accent, L"sending") end
+	if imgui.Button(L"map_share".."##sharemap", imgui.ImVec2(200, 32)) then map.share(name) end
+	imgui.Spacing()
+	if state then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L(state))
+		imgui.PopStyleColor()
+	else
+		wrapped(L"map_sharehint")
+	end
+end
+
+---- Готовые карты: лежат на GitHub, игрок скачивает их одной кнопкой
+
+-- Список можно менять без новой версии скрипта: поле maps в scriptlist.json, там же name и path
+map.gifts = { { name = "karta ot Mia Twix", path = "maps/mia-twix.png" } }
+
+function map.offer(list)
+	if type(list) ~= "table" then return end
+	local gifts = {}
+	for _, v in ipairs(list) do
+		if type(v) == "table" and type(v.name) == "string" and type(v.path) == "string" and #v.name <= 40 and v.name:find("^%w[%w _%-]*$")
+			and (v.path:find("^maps/[%w_%-]+%.png$") or v.path:find("^maps/[%w_%-]+%.jpg$")) and #gifts < 10 then
+			gifts[#gifts + 1] = { name = v.name, path = v.path }
+		end
+	end
+	map.gifts, map.gift = gifts, nil
+end
+
+function map.giftFile(gift) return gift.name..gift.path:match("%.%w+$") end
+
+function map.hasGift(gift)
+	for _, name in ipairs(map.files) do if name:lower() == map.giftFile(gift):lower() then return true end end
+end
+
+function map.getGift(gift)
+	gift.state = "loading"
+	lua_thread.create(function()
+		wait(0)
+		local data = fetch(SOURCE..gift.path, 90)
+		if not map.isPicture(data) then gift.state = "failed" return end
+		map.list()
+		local name = map.giftFile(gift)
+		writeFile(map.folder.."\\"..name, data)
+		map.list()
+		gift.state = not doesFileExist(map.folder.."\\"..name) and "failed" or nil
+		if not gift.state and map.gift == gift then map.file, map.gift, map.shown = name, nil, nil end
+	end)
+end
+
+function map.drawGift(gift)
+	header(gift.name)
+	wrapped(L"map_gift")
+	imgui.Spacing()
+	if gift.state == "loading" then return colored(color.accent, L"map_giftwait") end
+	if solidButton(L"map_giftget".."##map_get", imgui.ImVec2(170, 32), color.accent, color.onAccent) then map.getGift(gift) end
+	if gift.state == "failed" then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L"map_giftbad")
+		imgui.PopStyleColor()
+	end
+end
+
+---- Рисование
+
+function map.drawList()
+	local width = imgui.GetContentRegionAvailWidth()
+	if solidButton(L(map.box and "map_opened" or "map_open").."##map_open", imgui.ImVec2(width, 32), color.accent, color.onAccent) then map.ask() end
+	if imgui.Button(L"map_folder".."##map_folder", imgui.ImVec2(width, 32)) then
+		pcall(function() ffi.load("shell32").ShellExecuteA(nil, "open", map.folder, nil, nil, 1) end)
+	end
+	imgui.Spacing()
+	local function note(name)
+		if map.next == (name or "-") then return L"map_wait", color.accent end
+		if map.now == name then return L"map_ingame", color.running end
+	end
+	local function choose(name, gift) map.file, map.gift, map.confirm = name, gift, nil if map.state ~= "building" then map.state = nil end end
+	if row("##map_usual", L"map_usual", not map.file and not map.gift, width, nil, note(nil)) then choose(nil) end
+	for i, name in ipairs(map.files) do
+		local text = toUtf8(name)
+		local mark, tint = note(text)
+		if row("##map_"..i, text:gsub("%.%w+$", ""), map.file == name, width, nil, mark, tint) then choose(name) end
+	end
+	for i, gift in ipairs(map.gifts) do
+		if not map.hasGift(gift) and row("##map_gift"..i, gift.name, map.gift == gift, width, nil, L"map_giftmark", color.accent) then choose(nil, gift) end
+	end
+	map.drawInput()
+end
+
+-- Где сейчас игрок. Штат - квадрат от -3000 до 3000, внутри зданий координаты другие
+function map.me(p, size)
+	local ok, x, y = pcall(function()
+		if getActiveInterior() ~= 0 then return end
+		return getCharCoordinates(PLAYER_PED)
+	end)
+	if not ok or not x or math.abs(x) > 3000 or math.abs(y) > 3000 then return end
+	local draw, at = imgui.GetWindowDrawList(), imgui.ImVec2(p.x + (x + 3000) / 6000 * size, p.y + (3000 - y) / 6000 * size)
+	draw:AddCircleFilled(at, 7, imgui.GetColorU32(imgui.ImVec4(1, 1, 1, 1)), 20)
+	draw:AddCircleFilled(at, 5, imgui.GetColorU32(imgui.ImVec4(0.90, 0.20, 0.20, 1)), 20)
+end
+
+function map.drawState()
+	if map.state == "building" then
+		local p, width = imgui.GetCursorScreenPos(), imgui.GetContentRegionAvailWidth()
+		rect(p, 0, 4, width, 8, color.track, 4)
+		if map.done > 2 then rect(p, 0, 4, width * map.done / 144, 8, color.accent, 4) end
+		imgui.Dummy(imgui.ImVec2(width, 14))
+		return colored(color.muted, L"map_building":format(map.done / 144 * 100))
+	end
+	if map.state then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L(map.state))
+		imgui.PopStyleColor()
+	end
+end
+
+function map.drawCard()
+	local busy = map.state == "building"
+	if not map.exists() or not map.able then return wrapped(L"map_noloader") end
+	if map.gift and not map.file then return map.drawGift(map.gift) end
+	if not map.file then
+		header(L"map_usual")
+		wrapped(L"map_hint")
+		imgui.Spacing()
+		if (map.now and map.next ~= "-" or map.next and map.next ~= "-") and not busy then
+			if solidButton(L"map_return".."##map_return", imgui.ImVec2(230, 32), color.accent, color.onAccent) then map.usual() end
+		end
+		if map.next then wrapped(L(map.next == "-" and "map_willreturn" or "map_ready")) end
+		return map.drawState()
+	end
+	local name, shown = toUtf8(map.file), map.look(map.file)
+	header((name:gsub("%.%w+$", "")))
+	if shown.error then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L(shown.error))
+		imgui.PopStyleColor()
+	elseif not shown.texture then
+		colored(color.muted, L"map_reading")
+	else
+		local size = math.max(180, math.min(imgui.GetContentRegionAvailWidth() - 230, imgui.GetWindowHeight() - 205))
+		local p = imgui.GetCursorScreenPos()
+		drawPicture(p, size, shown)
+		map.me(p, size)
+		imgui.Dummy(imgui.ImVec2(size, size))
+		imgui.SameLine(size + 32)
+		imgui.BeginGroup()
+			map.drawFit(map.file, shown)
+			map.drawShare(map.file)
+		imgui.EndGroup()
+		if busy or map.state then
+			map.drawState()
+		elseif map.next == name then
+			wrapped(L"map_ready")
+		else
+			colored(color.muted, L(shown.side < 3000 and "map_small" or "map_size"):format(shown.w, shown.h))
+		end
+		if not busy and map.next ~= name then
+			if map.now ~= name or map.next or map.changed == map.file then
+				if solidButton(L"map_install".."##map_install", imgui.ImVec2(170, 32), color.accent, color.onAccent) then map.install(map.file) end
+				imgui.SameLine()
+			end
+		end
+	end
+	if not busy then
+		if map.next == name then
+			if imgui.Button(L"map_cancel".."##map_cancel", imgui.ImVec2(170, 32)) then map.cancel() end
+			imgui.SameLine()
+		end
+		if solidButton(L(map.confirm and "sure" or "map_delete").."##map_delete", imgui.ImVec2(170, 32), color.danger, color.white) then
+			if map.confirm then map.remove(map.file) else map.confirm = true end
+		end
+	end
+end
+
+-- Передумал ставить: в игре остается то, что было
+function map.cancel()
+	map.next, map.state = nil, nil
+	map.clear(map.ready)
+	settings.changed()
+end
+
+---- Форма мини-карты
+-- Игра рисует мини-карту прямоугольником, закрывает углы маской и кладет сверху круглую рамку. Круг получается, если сделать ширину
+-- равной высоте. Квадрат - это еще и без маски, с прямой рамкой и со значками, которые упираются в стороны, а не в круг
+
+pcall(ffi.cdef, [[void* __stdcall VirtualAlloc(void* at, size_t size, unsigned long type, unsigned long protect);]])
+
+local function dword(v) return ffi.string(ffi.new("unsigned int[1]", v), 4) end
+local function address(p) return tonumber(ffi.cast("uintptr_t", p)) end
+local function jump(from, to) return dword((to - from - 5) % 2 ^ 32) end
+
+-- Замена CRadar::LimitRadarPoint: flag - адрес признака «открыта большая карта», old - сама функция игры для нее
+function map.limiter(at, flag, old)
+	return "\128\61"..dword(flag).."\0\116\5\233"..jump(at + 9, old) -- cmp byte [flag], 0 / je / jmp old
+		.."\139\76\36\4\217\65\4\217\225\217\1\217\225" -- st0 = |x|, st1 = |y|
+		.."\216\209\223\224\246\196\1\116\2\217\201\221\217" -- st0 = большее из двух, его и вернет функция
+		.."\217\232\216\217\223\224\246\196\1\116\14" -- не больше 1 - точка уже внутри
+		.."\217\1\216\241\217\25\217\65\4\216\241\217\89\4\195" -- x и y делим на большее
+end
+
+-- Рамка вместо круглой: четыре полоски. Игра вызывает ее там, где рисовала первую четверть круга
+function map.framer(rects, tint, draw)
+	local code = {}
+	for i = 0, 3 do code[#code + 1] = "\104"..dword(tint).."\104"..dword(rects + i * 16).."\184"..dword(draw).."\255\208\131\196\8" end
+	return table.concat(code).."\194\8\0"
+end
+
+local function readBytes(at)
+	local data = {}
+	for i = 0, 4 do data[#data + 1] = string.char(memory.getuint8(at + i, true)) end
+	return table.concat(data)
+end
+local function writeBytes(at, data) for i = 1, #data do memory.setuint8(at + i - 1, data:byte(i), true) end end
+
+function map.corners()
+	if map.patches then return true end
+	local LIMIT = 0x5832F0
+	for _, at in ipairs({ 0x5858A4, 0x58A823, 0x58A8CD, 0x58A977, 0x58AA25, LIMIT }) do
+		if readBytes(at):byte() ~= (at == LIMIT and 0xE9 or 0xE8) then log("Мини-карта: другая версия игры или чужая правка") return false end
+	end
+	if not map.code then
+		local code = ffi.C.VirtualAlloc(nil, 4096, 0x3000, 0x40)
+		if code == nil then return false end
+		map.code, map.rects, map.tint = address(code), ffi.cast("float*", ffi.cast("char*", code) + 512), ffi.cast("unsigned char*", code) + 600
+		map.tint[0], map.tint[1], map.tint[2], map.tint[3] = 10, 10, 10, 255
+	end
+	local old = (LIMIT + 5 + ffi.cast("const int*", ffi.cast("const char*", readBytes(LIMIT):sub(2).."\0"))[0]) % 2 ^ 32
+	local limiter, framer = map.limiter(map.code, 0xBA67A1, old), map.framer(address(map.rects), address(map.tint), 0x727B60)
+	ffi.copy(ffi.cast("void*", map.code), limiter, #limiter)
+	ffi.copy(ffi.cast("void*", map.code + 256), framer, #framer)
+	map.patches = {}
+	local function put(at, data) map.patches[#map.patches + 1] = { at = at, was = readBytes(at), data = data } writeBytes(at, data) end
+	put(0x5858A4, "\144\144\144\144\144") -- маска углов
+	put(0x58A823, "\232"..jump(0x58A823, map.code + 256))
+	for _, at in ipairs({ 0x58A8CD, 0x58A977, 0x58AA25 }) do put(at, "\131\196\8\144\144") end -- остальные четверти круга: add esp, 8
+	put(LIMIT, "\233"..jump(LIMIT, map.code))
+	return true
+end
+
+function map.restore()
+	for _, v in ipairs(map.patches or {}) do if readBytes(v.at) == v.data then writeBytes(v.at, v.was) end end
+	map.patches = nil
+end
+
+-- form: nil - как в игре, "round" - круглая, "square" - квадратная. stop - вернуть как было
+function map.shape(stop)
+	local WIDTH, HEIGHT = 0x866B78, 0x866B74
+	local form = not stop and map.form or nil
+	if not form and not map.width then return end
+	local w, h = getScreenResolution()
+	map.width = map.width or memory.getfloat(WIDTH, true)
+	local need = form and memory.getfloat(HEIGHT, true) * (h / 448) / (w / 640) or map.width
+	if math.abs(memory.getfloat(WIDTH, true) - need) > 0.01 then memory.setfloat(WIDTH, need, true) end
+	if not form then map.width = nil end
+	if form ~= "square" then return map.restore() end
+	if not map.corners() then map.form = "round" return end
+	local x, y, line = memory.getfloat(0x858A10, true) * w / 640, h - memory.getfloat(0x866B70, true) * h / 448, math.max(2, math.floor(h / 360 + 0.5))
+	local x2, y2 = x + need * w / 640, y + memory.getfloat(HEIGHT, true) * h / 448
+	for i, v in ipairs({ x - line, y - line, x2 + line, y, x - line, y2, x2 + line, y2 + line, x - line, y, x, y2, x2, y, x2 + line, y2 }) do map.rects[i - 1] = v end
+end
+
+function map.draw()
+	if map.box then map.poll() end
+	if not map.listedAt or os.clock() - map.listedAt > 2 then map.list() end -- файлы могли положить в папку руками
+	beginPanel("##maps", imgui.ImVec2(250, 0))
+		map.drawList()
+	imgui.EndChild()
+	imgui.SameLine()
+	beginPanel("##map", imgui.ImVec2(0, 0))
+		option(L"map_shape", L"map_shape_about", function(right, y)
+			for i, form in ipairs({ "usual", "round", "square" }) do
+				local value = form ~= "usual" and form or nil
+				imgui.SetCursorPos(imgui.ImVec2(right - 328 + (i - 1) * 112, y - 5))
+				if tab(L("map_form_"..form).."##map_form_"..form, map.form == value, 104) then map.form = value settings.changed() end
+			end
+		end)
+		map.drawCard()
+	imgui.EndChild()
+end
+end
+
+local sections = { { id = "general", draw = drawGeneral }, { id = "chat", draw = drawChat }, { id = "look", draw = drawLook }, { id = "map", draw = extra.map.draw } }
 local section = sections[1]
 
 local function drawSettings()
@@ -3683,6 +4982,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.4.2",
+		ru = { "Новые праздничные темы: 23 февраля, 8 марта, 1 апреля, День космонавтики, Пасха, 1 мая, День Победы, 1 сентября и Рождество", "Праздники зависят от языка меню: на украинском видны украинские, на русском русские", "Праздничные темы включаются сами в свои дни", "Падающий снег, лепестки и листья можно убрать: «Настройки», вкладка «Оформление»", "Своя карта для игры: «Настройки», вкладка «Карта»", "Готовая карта от Mia Twix: квадраты, заправки, работы и магазины", "Мини-карту можно сделать круглой или квадратной, а своей картой поделиться с другом по коду" },
+		uk = { "Нові святкові теми: 8 березня, 1 квітня, День космонавтики, Великдень, День пам'яті та перемоги, День вишиванки, День Незалежності, 1 вересня, День захисників і захисниць та Різдво", "Свята залежать від мови меню: українською видно українські, російською російські", "Святкові теми вмикаються самі у свої дні", "Падаючий сніг, пелюстки та листя можна прибрати в налаштуваннях оформлення", "Своя карта для гри: «Налаштування», вкладка «Карта»", "Готова карта від Mia Twix: квадрати, заправки, роботи й магазини", "Мінікарту можна зробити круглою або квадратною, а своєю картою поділитися з другом за кодом" },
+		en = { "New holiday themes: March 8, April Fools' Day, Cosmonautics Day, Easter, September 1 and Christmas", "Holidays depend on the menu language: Ukrainian and Russian have their own", "Holiday themes turn on by themselves on their days", "Falling snow, petals and leaves can be switched off in the appearance settings", "Your own game map: Settings, the Map tab", "A ready-made map by Mia Twix: squares, gas stations, jobs and shops", "The minimap can be round or square, and your map can be shared with a friend by a code" } },
 	{ "2.4.1",
 		ru = { "В карточке скрипта можно вернуть версию, которая была до обновления", "Если скрипт несколько раз подряд остановился из-за ошибки, меню предложит выключить его или написать автору", "Отзывы о скриптах: поставьте оценку и напишите пару слов", "Порядок списка: по категориям, оценке, скачиваниям или сначала новые", "Набором можно поделиться: друг вводит код и получает те же скрипты", "Объявления администраторов вверху меню", "Группы VK и Discord на этой странице", "Сезоны и праздники: весна, лето, осень, зима, Новый год, Хэллоуин, День влюбленных и день рождения сервера", "Тему сезона выбирают администраторы, она одна для всех. Свой стиль остается, вернуться к общей теме: «Настройки», вкладка «Оформление»" },
 		uk = { "У картці скрипта можна повернути версію, яка була до оновлення", "Якщо скрипт кілька разів поспіль зупинився через помилку, меню запропонує вимкнути його або написати автору", "Відгуки про скрипти: поставте оцінку й напишіть кілька слів", "Порядок списку: за категоріями, оцінкою, завантаженнями або спочатку нові", "Набором можна поділитися: друг вводить код і отримує ті самі скрипти", "Оголошення адміністраторів угорі меню", "Групи VK і Discord на цій сторінці", "Сезони та свята: весна, літо, осінь, зима, Новий рік, Гелловін, День закоханих і день народження сервера", "Тему сезону вибирають адміністратори, вона одна для всіх. Свій стиль лишається, повернутися до спільної теми: «Налаштування», вкладка «Оформлення»" },
@@ -4090,7 +5393,11 @@ if addEventHandler then
 end
 
 -- Курсор окна прячет поток imgui, а он остановится вместе со скриптом
-function onScriptTerminate(s)
+function onScriptTerminate(s, quit)
+	if s == thisScript() then
+		pcall(extra.map.shape, true)
+		if quit then pcall(extra.map.apply) end
+	end
 	if s == thisScript() and imgui.Process then
 		imgui.Process = false
 		showCursor(false, false)
@@ -4098,6 +5405,7 @@ function onScriptTerminate(s)
 end
 
 settings.load()
+extra.map.settle()
 readLog() -- до main, пока лог не дополнился новыми падениями: они придут и сами, через onSystemMessage
 
 -- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
@@ -4148,6 +5456,7 @@ function main()
 		freeCursor(window.v)
 		holdChat(window.v)
 		extra.tick()
+		extra.map.shape()
 		-- пока ползунок двигают, файл не трогаем
 		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then settings.save() end
 	end
