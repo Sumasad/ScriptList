@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.4.0")
+script_version("2.4.1")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -184,7 +184,9 @@ local texts = {
 		ready = "Это готовый стиль. Нажмите «Создать свой стиль»: появится копия, в которой можно изменить каждый цвет.",
 		badname = "Название пустое или уже занято.",
 		c_accent = "Выделение и кнопки", c_title = "Заголовок окна", c_bg = "Фон окна", c_panel = "Плитки и списки", c_text = "Текст",
-		round = "Скругление углов", clear = "Прозрачность", clear_about = "Действует на все стили. Надписи и кнопки остаются четкими.", delstyle = "Удалить стиль", newyear = "Новый год", winter = "Новогодние анимации", winter_about = "Снег, гирлянда и елка в любом стиле",
+		round = "Скругление углов", clear = "Прозрачность", clear_about = "Действует на все стили. Надписи и кнопки остаются четкими.", delstyle = "Удалить стиль", newyear = "Новый год", winter = "Сезонные анимации", winter_about = "Снег, лепестки, светлячки или листопад в любом стиле",
+		s_winter = "Зима", s_spring = "Весна", s_summer = "Лето", s_autumn = "Осень",
+		byseason = "Общая тема", season_now = "Эту тему для всех выбирают администраторы. Сейчас: %s.", season_off = "Эту тему для всех выбирают администраторы. Сейчас она обычная.",
 			ny_left = "До Нового года", ny_time = "%d д. %02d:%02d:%02d", ny_happy = "С Новым годом!", sure = "Точно удалить?",
 		title = "Список скриптов", categories = "Категории", scripts = "Скрипты",
 		job = "Работы", org = "Организация", other = "Другое",
@@ -228,6 +230,15 @@ local texts = {
 		clash = "Команда /%s есть и у скрипта «%s». Сработает только у одного из них.", clashother = "Команду /%s уже занял другой мод, например скрипт CLEO.", hasclash = "конфликт", fallback = "Команда /%s занята другим скриптом, поэтому меню открывает /%s.",
 		shots = "Скриншоты", novotes = "Оценок пока нет", gotcount = "Скачали: %d", yourvote = "Ваша оценка:", votethanks = "Спасибо за оценку!", votelimit = "Сегодня оценку больше изменить нельзя.", votefail = "Не удалось отправить оценку.",
 		report = "Сообщить об ошибке", reporton = "Ошибка в скрипте:", reportadds = "Вместе с текстом уйдут версия скрипта и последняя ошибка из лога:", reportclean = "Вместе с текстом уйдет версия скрипта. Ошибок в логе нет.", reportnot = "Писать не о скрипте",
+		h_halloween = "Хэллоуин", h_valentine = "День влюбленных", h_birthday = "День рождения сервера",
+		by_category = "По категориям", by_rating = "По оценке", by_got = "По скачиваниям", by_new = "Сначала новые",
+		rollback = "Вернуть версию %s", rolledback = "%s: возвращена версия %s. Новую можно поставить в карточке скрипта.",
+		crashchat = "%s останавливается из-за ошибки, раз подряд: %d. Выключить его или написать автору: {6AB1FF}/%s", crashmany = "Скрипт остановился из-за ошибки несколько раз подряд (%d). Его можно выключить, пока автор не исправит ошибку.",
+		turnitoff = "Выключить", tellauthor = "Отправить ошибку автору", crashtext = "Скрипт останавливается из-за ошибки, раз подряд: %d.",
+		reviews = "Отзывы", allreviews = "Все отзывы (%d)", reviewvote = "Поставьте оценку, чтобы написать отзыв.", reviewsent = "Отзыв отправлен. Он появится здесь после проверки.", reviewhint = "Отзыв, оценку и ваш ник увидят все игроки.",
+		setcode = "Код набора:", copy = "Скопировать", codecopied = "Код %s скопирован. Друг вводит его в меню: «Наборы», «Код от друга».", shareset = "Поделиться набором", shareempty = "В наборе нет скриптов из общего списка, поделиться нельзя.",
+		friendcode = "Код от друга", find = "Найти", codeshort = "В коде 6 букв и цифр.", codebad = "Набор не найден. Проверьте код и интернет.", gothint = "Скрипты, которых у вас нет, скачаются. Остальные ваши скрипты не изменятся.", acceptset = "Добавить и скачать", setadded = "Набор «%s» добавлен.",
+		groups = "Наши группы", linkcopied = "Открываю %s в браузере, ссылка скопирована.",
 	},
 	uk = {
 		settings = "Налаштування", chat = "Чат", show = "Показувати", paint = "Свій колір", hidden = "сховано",
@@ -249,7 +260,9 @@ local texts = {
 		ready = "Це готовий стиль. Натисніть «Створити свій стиль»: з'явиться копія, в якій можна змінити кожен колір.",
 		badname = "Назва порожня або вже зайнята.",
 		c_accent = "Виділення та кнопки", c_title = "Заголовок вікна", c_bg = "Фон вікна", c_panel = "Плитки та списки", c_text = "Текст",
-		round = "Заокруглення кутів", clear = "Прозорість", clear_about = "Діє на всі стилі. Написи й кнопки лишаються чіткими.", delstyle = "Видалити стиль", newyear = "Новий рік", winter = "Новорічні анімації", winter_about = "Сніг, гірлянда та ялинка в будь-якому стилі",
+		round = "Заокруглення кутів", clear = "Прозорість", clear_about = "Діє на всі стилі. Написи й кнопки лишаються чіткими.", delstyle = "Видалити стиль", newyear = "Новий рік", winter = "Сезонні анімації", winter_about = "Сніг, пелюстки, світлячки або листопад у будь-якому стилі",
+		s_winter = "Зима", s_spring = "Весна", s_summer = "Літо", s_autumn = "Осінь",
+		byseason = "Спільна тема", season_now = "Цю тему для всіх вибирають адміністратори. Зараз: %s.", season_off = "Цю тему для всіх вибирають адміністратори. Зараз вона звичайна.",
 			ny_left = "До Нового року", ny_time = "%d д. %02d:%02d:%02d", ny_happy = "З Новим роком!", sure = "Точно видалити?",
 		title = "Список скриптів", categories = "Категорії", scripts = "Скрипти",
 		job = "Роботи", org = "Організація", other = "Інше",
@@ -293,6 +306,15 @@ local texts = {
 		clash = "Команда /%s є і в скрипта «%s». Спрацює лише в одного з них.", clashother = "Команду /%s уже зайняв інший мод, наприклад скрипт CLEO.", hasclash = "конфлікт", fallback = "Команду /%s зайняв інший скрипт, тому меню відкриває /%s.",
 		shots = "Скриншоти", novotes = "Оцінок поки немає", gotcount = "Завантажили: %d", yourvote = "Ваша оцінка:", votethanks = "Дякуємо за оцінку!", votelimit = "Сьогодні оцінку більше змінити не можна.", votefail = "Не вдалося надіслати оцінку.",
 		report = "Повідомити про помилку", reporton = "Помилка у скрипті:", reportadds = "Разом із текстом надійде версія скрипта й остання помилка з логу:", reportclean = "Разом із текстом надійде версія скрипта. Помилок у логу немає.", reportnot = "Писати не про скрипт",
+		h_halloween = "Гелловін", h_valentine = "День закоханих", h_birthday = "День народження сервера",
+		by_category = "За категоріями", by_rating = "За оцінкою", by_got = "За завантаженнями", by_new = "Спочатку нові",
+		rollback = "Повернути версію %s", rolledback = "%s: повернуто версію %s. Нову можна поставити в картці скрипта.",
+		crashchat = "%s зупиняється через помилку, разів поспіль: %d. Вимкнути його або написати автору: {6AB1FF}/%s", crashmany = "Скрипт зупинився через помилку кілька разів поспіль (%d). Його можна вимкнути, поки автор не виправить помилку.",
+		turnitoff = "Вимкнути", tellauthor = "Надіслати помилку автору", crashtext = "Скрипт зупиняється через помилку, разів поспіль: %d.",
+		reviews = "Відгуки", allreviews = "Усі відгуки (%d)", reviewvote = "Поставте оцінку, щоб написати відгук.", reviewsent = "Відгук надіслано. Він з'явиться тут після перевірки.", reviewhint = "Відгук, оцінку і ваш нік побачать усі гравці.",
+		setcode = "Код набору:", copy = "Скопіювати", codecopied = "Код %s скопійовано. Друг вводить його в меню: «Набори», «Код від друга».", shareset = "Поділитися набором", shareempty = "У наборі немає скриптів зі спільного списку, поділитися не можна.",
+		friendcode = "Код від друга", find = "Знайти", codeshort = "У коді 6 літер і цифр.", codebad = "Набір не знайдено. Перевірте код та інтернет.", gothint = "Скрипти, яких у вас немає, завантажаться. Решта ваших скриптів не зміниться.", acceptset = "Додати й завантажити", setadded = "Набір «%s» додано.",
+		groups = "Наші групи", linkcopied = "Відкриваю %s у браузері, посилання скопійовано.",
 	},
 	en = {
 		settings = "Settings", chat = "Chat", show = "Show", paint = "Custom color", hidden = "hidden",
@@ -314,7 +336,9 @@ local texts = {
 		ready = "This is a built-in style. Press \"Create your own style\" to get a copy where you can change every color.",
 		badname = "The name is empty or already taken.",
 		c_accent = "Highlight and buttons", c_title = "Title bar", c_bg = "Window background", c_panel = "Tiles and lists", c_text = "Text",
-		round = "Corner rounding", clear = "Transparency", clear_about = "Works for every style. Text and buttons stay solid.", delstyle = "Delete style", newyear = "New Year", winter = "New Year animations", winter_about = "Snow, lights and a tree in any style",
+		round = "Corner rounding", clear = "Transparency", clear_about = "Works for every style. Text and buttons stay solid.", delstyle = "Delete style", newyear = "New Year", winter = "Seasonal animations", winter_about = "Snow, petals, fireflies or falling leaves in any style",
+		s_winter = "Winter", s_spring = "Spring", s_summer = "Summer", s_autumn = "Autumn",
+		byseason = "Shared theme", season_now = "The administrators choose this theme for everyone. Now: %s.", season_off = "The administrators choose this theme for everyone. Now it is the usual one.",
 			ny_left = "Until New Year", ny_time = "%d d. %02d:%02d:%02d", ny_happy = "Happy New Year!", sure = "Really delete?",
 		title = "Script list", categories = "Categories", scripts = "Scripts",
 		job = "Jobs", org = "Organization", other = "Other",
@@ -358,6 +382,15 @@ local texts = {
 		clash = "The command /%s is also used by \"%s\". Only one of them will get it.", clashother = "The command /%s is already taken by another mod, for example a CLEO script.", hasclash = "conflict", fallback = "The command /%s is taken by another script, so the menu opens with /%s.",
 		shots = "Screenshots", novotes = "No ratings yet", gotcount = "Downloads: %d", yourvote = "Your rating:", votethanks = "Thank you for the rating!", votelimit = "You cannot change the rating again today.", votefail = "Could not send the rating.",
 		report = "Report a bug", reporton = "Bug in the script:", reportadds = "The script version and its last error from the log are sent with the text:", reportclean = "The script version is sent with the text. There are no errors in the log.", reportnot = "Not about a script",
+		h_halloween = "Halloween", h_valentine = "Valentine's Day", h_birthday = "Server birthday",
+		by_category = "By category", by_rating = "By rating", by_got = "By downloads", by_new = "Newest first",
+		rollback = "Return to version %s", rolledback = "%s: version %s is back. You can install the new one from the script card.",
+		crashchat = "%s keeps stopping because of an error, times in a row: %d. Turn it off or tell the author: {6AB1FF}/%s", crashmany = "The script stopped because of an error several times in a row (%d). You can turn it off until the author fixes it.",
+		turnitoff = "Turn off", tellauthor = "Send the error to the author", crashtext = "The script keeps stopping because of an error, times in a row: %d.",
+		reviews = "Reviews", allreviews = "All reviews (%d)", reviewvote = "Rate the script to write a review.", reviewsent = "The review is sent. It will appear here after a check.", reviewhint = "All players will see the review, the rating and your nickname.",
+		setcode = "Set code:", copy = "Copy", codecopied = "The code %s is copied. Your friend enters it in the menu: \"Sets\", \"Code from a friend\".", shareset = "Share the set", shareempty = "The set has no scripts from the shared list, it cannot be shared.",
+		friendcode = "Code from a friend", find = "Find", codeshort = "A code has 6 letters and digits.", codebad = "The set is not found. Check the code and the internet.", gothint = "Scripts you do not have will be downloaded. Your other scripts stay as they are.", acceptset = "Add and download", setadded = "The set \"%s\" is added.",
+		groups = "Our groups", linkcopied = "Opening %s in the browser, the link is copied.",
 	},
 }
 
@@ -470,6 +503,81 @@ local function authorOf(s)
 	for _, name in ipairs(s and type(s.authors) == "table" and s.authors or {}) do names[#names + 1] = toUtf8(tostring(name)) end
 	return #names > 0 and table.concat(names, ", ") or nil
 end
+
+---- Объявление, ссылки на группы, порядок списка и защита от падений. Одна таблица: в файле почти исчерпан лимит в 200 local
+
+local extra = {
+	notice = nil, closed = nil, told = nil, links = {}, -- объявление для всех, какое закрыли крестиком и какое уже писали в чат
+	orders = { "category", "rating", "got", "new" }, order = "category",
+	deaths = {}, counted = {}, since = {}, warnings = {}, alarm = nil, session = "", startedAt = os.clock(), -- deaths: сколько раз подряд упал скрипт, counted: сколько падений из лога этой игры уже учтено
+	hold = {}, -- версия, от которой игрок отказался, вернув прошлую: имя скрипта - версия
+}
+local DEATHS = 3 -- после стольких падений подряд предлагаем выключить скрипт
+
+-- Падение скрипта. Считаем и между входами в игру: скрипт, который падает при запуске, иначе не заметить
+function extra.died(name)
+	if hidden[name] or name == "Script List" then return end
+	extra.deaths[name], extra.counted[name], extra.since[name] = (extra.deaths[name] or 0) + 1, (extra.counted[name] or 0) + 1, os.clock()
+	if extra.deaths[name] >= DEATHS then extra.warnings[name], extra.alarm = true, name end
+	settings.changed()
+end
+
+-- После обновления, возврата версии или выключения считаем заново
+function extra.forget(name)
+	extra.warnings[name] = nil
+	if extra.alarm == name then extra.alarm = nil end
+	if extra.deaths[name] then
+		extra.deaths[name] = nil
+		settings.changed()
+	end
+end
+
+-- Падения, записанные в лог до запуска Script List. Лог новый при каждом запуске игры, session - время его первой строки
+function extra.readDeaths(session, text)
+	if session ~= extra.session then extra.session, extra.counted = session, {} end
+	local found = {}
+	for name in text:gmatch("%(error%)%s+([^\r\n]-): Script died") do
+		name = toUtf8(name)
+		found[name] = (found[name] or 0) + 1
+	end
+	for name, count in pairs(found) do
+		for _ = (extra.counted[name] or 0) + 1, count do extra.died(name) end
+	end
+end
+
+-- Раз в полминуты: скрипт, который проработал 10 минут, больше не считается падающим
+function extra.tick()
+	for name in pairs(extra.warnings) do
+		extra.warnings[name] = nil
+		chat(L"crashchat":format(name, extra.deaths[name] or DEATHS, COMMAND))
+	end
+	if extra.checkedAt and os.clock() - extra.checkedAt < 30 then return end
+	extra.checkedAt = os.clock()
+	if not next(extra.deaths) then return end
+	for _, s in ipairs(script.list()) do
+		local name = toUtf8(tostring(s.name))
+		if extra.deaths[name] and not s.dead and os.clock() - math.max(extra.startedAt, extra.since[name] or 0) > 600 then extra.forget(name) end
+	end
+end
+
+-- Обрезает текст по словам. Чат SAMP не принимает строки длиннее 144 символов
+function extra.short(text, limit)
+	local count = 0
+	for at in text:gmatch("()[%z\1-\127\192-\255][\128-\191]*") do
+		count = count + 1
+		if count > limit then return (text:sub(1, at - 1):gsub("%s+%S*$", "")).."..." end
+	end
+	return text
+end
+
+-- Ссылки задают администраторы командой /links. Открываем только группы VK и приглашения Discord
+extra.patterns = {
+	vk = { "^https://vk%.com/[%w_%.]+$", "^https://vk%.ru/[%w_%.]+$" },
+	discord = { "^https://discord%.gg/[%w_%-]+$", "^https://discord%.com/invite/[%w_%-]+$" },
+}
+-- Наши группы, пока в общем списке нет своих ссылок. Те же адреса записаны в GROUPS бота
+extra.groups = { vk = "https://vk.ru/club244722750", discord = "https://discord.gg/6DXjGqZkwp" }
+extra.links = extra.groups
 
 local function readFile(path)
 	local f = io.open(path, "rb")
@@ -596,15 +704,18 @@ end
 function onSystemMessage(text, kind, sender)
 	local kinds = { [3] = "error", [5] = "system", [6] = "fatal", [7] = "exception" }
 	if not kinds[kind] or sender and sender.id == thisScript().id then return end
+	if kinds[kind] == "error" and sender and tostring(text):find("^Script died") then extra.died(toUtf8(tostring(sender.name))) end
 	noteMessage(kinds[kind], sender and toUtf8(tostring(sender.name)), toUtf8(tostring(text)))
 end
 
 local function readLog()
 	local f = io.open(getWorkingDirectory().."\\moonloader.log", "rb")
 	if not f then return end
+	local session = tostring(f:read(64)):match("^%[[%d:%.]+%]") or ""
 	if f:seek("end") > 300000 then f:seek("end", -300000) else f:seek("set") end
 	local text = f:read("*a") or ""
 	f:close()
+	extra.readDeaths(session, text)
 	for line in text:gmatch("[^\r\n]+") do
 		local kind, rest = line:match("^%[[%d:%.]+%] %((%w+)%)%s+(.*)$")
 		if kind == "system" or kind == "error" or kind == "exception" or kind == "fatal" then
@@ -626,7 +737,7 @@ local function scan()
 			if s.id ~= thisScript().id and not hidden[s.name] then running[toUtf8(s.name)] = s end
 		end
 	end
-	local present, disabled, removed = filesIn(dir), filesIn(dir.."\\disabled"), filesIn(dir.."\\removed")
+	local present, disabled, removed, old = filesIn(dir), filesIn(dir.."\\disabled"), filesIn(dir.."\\removed"), filesIn(dir.."\\removed\\old")
 	items = {}
 	for _, entry in ipairs(catalog) do
 		local function find(group) return group.names[entry.name] or group.files[entry.file:lower()] end
@@ -691,6 +802,8 @@ local function scan()
 	-- избранные вверху, удаленные внизу, внутри групп порядок прежний
 	local order = { {}, {}, {} }
 	for _, item in ipairs(items) do
+		local previous = old.files[item.file:lower()]
+		if previous and previous.name == item.name and item.status ~= "missing" and item.status ~= "deleted" then item.previous = previous end
 		if item.status == "stopped" then item.problem = errors[item.name] or errors[item.file] end
 		table.insert(order[item.status == "deleted" and 3 or favorites[item.name] and 1 or 2], item)
 	end
@@ -746,7 +859,9 @@ ffi.cdef [[
 		void* GetResponseHeader; void* GetAllResponseHeaders;
 		long (__stdcall *Send)(SL_Http*, SL_Variant body);
 		long (__stdcall *GetStatus)(SL_Http*, long* status);
-		void* StatusText; void* ResponseText; void* ResponseBody; void* ResponseStream; void* GetOption; void* PutOption;
+		void* StatusText;
+		long (__stdcall *ResponseText)(SL_Http*, void** text);
+		void* ResponseBody; void* ResponseStream; void* GetOption; void* PutOption;
 		long (__stdcall *WaitForResponse)(SL_Http*, SL_Variant timeout, short* done);
 		long (__stdcall *Abort)(SL_Http*);
 	} SL_HttpTable;
@@ -755,10 +870,12 @@ ffi.cdef [[
 	long __stdcall CoCreateInstance(const void* class, void* outer, unsigned long context, const void* interface, void** result);
 	void* __stdcall SysAllocStringLen(const wchar_t* text, unsigned int length);
 	void __stdcall SysFreeString(void* text);
+	unsigned int __stdcall SysStringLen(void* text);
+	void* __stdcall ShellExecuteA(void* window, const char* action, const char* file, const char* params, const char* folder, int show);
 ]]
 local ole32, oleaut32 = ffi.load "ole32", ffi.load "oleaut32"
 
--- Отправляет ASCII-текст POST-запросом. Возвращает код ответа или nil. Игру не останавливает,
+-- Отправляет ASCII-текст POST-запросом. Возвращает код ответа и его текст (только ASCII) или nil. Игру не останавливает,
 -- но вызывать можно только внутри lua_thread
 local function post(url, body)
 	ole32.CoInitializeEx(nil, 2)
@@ -782,7 +899,7 @@ local function post(url, body)
 		return v
 	end
 
-	local code
+	local code, answer
 	if http.call.Open(http, text"POST", text(url), variant(11, "flag", -1)) >= 0
 	and http.call.SetRequestHeader(http, text"Content-Type", text"application/json") >= 0
 	and http.call.Send(http, variant(8, "text", text(body))) >= 0 then
@@ -794,13 +911,20 @@ local function post(url, body)
 		end
 		if done[0] ~= 0 and http.call.GetStatus(http, status) >= 0 then
 			code = tonumber(status[0])
+			local body = ffi.new("void*[1]")
+			if http.call.ResponseText(http, body) >= 0 and body[0] ~= nil then
+				local wide, letters = ffi.cast("const wchar_t*", body[0]), {}
+				for i = 0, math.min(tonumber(oleaut32.SysStringLen(body[0])), 1000) - 1 do letters[i + 1] = wide[i] < 128 and string.char(wide[i]) or "?" end
+				answer = table.concat(letters)
+				oleaut32.SysFreeString(body[0])
+			end
 		else
 			http.call.Abort(http)
 		end
 	end
 	http.call.Release(http)
 	for _, s in ipairs(texts) do oleaut32.SysFreeString(s) end
-	return code
+	return code, answer
 end
 
 -- Оценки и число скачиваний хранит сервер. Пока он их не отдает, stats.ready = false и в меню их нет
@@ -849,8 +973,13 @@ function stats.work()
 		wait(250)
 		local job = submitUrl and table.remove(stats.queue, 1)
 		if job then
-			local ok, code = pcall(post, submitUrl, ('{"stat":"%s","stars":%d,"script":"%s"}'):format(job.kind, job.stars or 0, base64(job.name)))
-			if ok and code == 200 then
+			local review = job.kind == "review"
+			local _, id = sampGetPlayerIdByCharHandle(PLAYER_PED)
+			local ok, code = pcall(post, submitUrl, review and ('{"review":"%s","script":"%s","stars":%d,"nick":"%s"}'):format(base64(job.text), base64(job.name), job.stars, base64(sampGetPlayerNickname(id) or "")) or ('{"stat":"%s","stars":%d,"script":"%s"}'):format(job.kind, job.stars or 0, base64(job.name)))
+			if review then
+				stats.draft.note[job.name] = ok and (code == 200 and "reviewsent" or code == 429 and "limit") or "unsent"
+				if stats.draft.name == job.name and ok and code == 200 then stats.draft.text.v = "" end
+			elseif ok and code == 200 then
 				local data = stats.data[job.name] or { got = 0, votes = 0, sum = 0 }
 				stats.data[job.name] = data
 				if job.kind == "got" then
@@ -969,6 +1098,9 @@ local function addRemote(r)
 	end
 end
 
+-- Сезон: server - что выбрали в Discord (auto, off или название), id - какие анимации рисуем. Остальное у стилей, см. «Сезонные темы»
+local season = { server = "auto", on = false, styles = {}, defaults = {} }
+
 -- История версий и скриншоты из общего списка. В нем может быть что угодно, берем только правильные записи
 local function addExtras(data)
 	news, shots = {}, {}
@@ -984,6 +1116,47 @@ local function addExtras(data)
 			if type(path) == "string" and (path:find("^shots/[%w_%-]+%.png$") or path:find("^shots/[%w_%-]+%.jpg$")) and #shots[name] < 6 then table.insert(shots[name], path) end
 		end
 	end
+end
+
+-- Объявление, ссылки и отзывы из общего списка. Ошибочные записи пропускаем
+function extra.receive(data)
+	local n = data.notice
+	local good = type(n) == "table" and type(n.id) == "string" and type(n.ru) == "string" and type(n.till) == "string" and n.till >= os.date("%Y-%m-%d")
+	extra.notice = good and strings(n, { id = (n.id:gsub("%W", "")) }) or nil
+	extra.links = {}
+	for id, list in pairs(extra.patterns) do
+		local link = (type(data.links) == "table" and data.links or extra.groups)[id]
+		for _, pattern in ipairs(list) do if type(link) == "string" and link:find(pattern) then extra.links[id] = link end end
+	end
+	stats.reviews = {}
+	for name, list in pairs(type(data.reviews) == "table" and data.reviews or {}) do
+		stats.reviews[name] = {}
+		for _, v in ipairs(type(list) == "table" and list or {}) do
+			local stars = type(v) == "table" and tonumber(v.stars)
+			if stars and type(v.nick) == "string" and type(v.text) == "string" then
+				table.insert(stats.reviews[name], { nick = v.nick, text = v.text, stars = math.max(1, math.min(5, math.floor(stars))) })
+			end
+		end
+	end
+	-- в чат объявление пишем один раз
+	if extra.notice and extra.told ~= extra.notice.id then
+		extra.told = extra.notice.id
+		settings.changed()
+		local text = extra.notice[cfg.main.lang] or extra.notice.ru
+		chat((extra.short(text:gsub("[\r\n]+", " "):gsub("{%x%x%x%x%x%x}", ""), 100)))
+	end
+end
+
+-- Открывает группу в браузере. Ссылка остается и в буфере обмена, если браузер не откроется
+function extra.openLink(id)
+	local link = extra.links[id]
+	if not link then return end
+	lua_thread.create(function()
+		wait(0)
+		setClipboardText(link)
+		pcall(function() ffi.load("shell32").ShellExecuteA(nil, "open", link, nil, nil, 1) end)
+		chat(L"linkcopied":format((link:gsub("^https://", ""))))
+	end)
 end
 
 local loadedAt = nil -- когда список был получен в последний раз
@@ -1013,6 +1186,8 @@ local function loadList()
 			end
 		end
 		addExtras(data)
+		if season.receive(data) then settings.changed() end
+		extra.receive(data)
 		setSubmitUrl(data.submit)
 		listState, loadedAt = "ready", os.clock()
 		if not seen.ready then
@@ -1070,6 +1245,7 @@ end
 
 local function runFile(item, path)
 	errors[item.name], errors[item.file] = nil, nil
+	extra.since[item.name] = os.clock()
 	conflicts.readLog()
 	conflicts.since[item.name] = conflicts.size
 	script.load(path)
@@ -1122,6 +1298,7 @@ local function setPower(item, on)
 		if item.script then runFile(item, item.path) end
 		return "unmoved"
 	end
+	extra.forget(item.name)
 end
 
 local function startSwitch(item)
@@ -1176,6 +1353,79 @@ end
 function sets.select(set)
 	sets.open, sets.confirm = set, false
 	if set then sets.name.v = set.name end
+end
+
+---- Код набора: друг вводит его и получает те же скрипты. Сами наборы по кодам хранит сервер
+
+sets.input, sets.codes, sets.share, sets.got = imgui.ImBuffer(16), {}, {}, nil -- codes - код по содержимому набора, got - набор, найденный по коду
+
+-- Делиться можно только тем, что есть в общем списке: остального у друга не скачать
+function sets.shared(set)
+	local names = {}
+	for _, entry in ipairs(catalog) do if set.names[entry.name] and not entry.gone then names[#names + 1] = entry.name end end
+	table.sort(names)
+	return names, set.name.."\n"..table.concat(names, "\n")
+end
+
+function sets.makeCode(set)
+	local names, key = sets.shared(set)
+	sets.share = { key = key, state = "sending" }
+	local share = sets.share
+	lua_thread.create(function()
+		wait(0)
+		local ok, code, body = pcall(post, submitUrl, ('{"set":"%s","title":"%s"}'):format(base64(table.concat(names, "\n")), base64(set.name)))
+		local found = ok and code == 200 and body and body:match('"code"%s*:%s*"(%w+)"')
+		if not ok then log("Ошибка отправки: "..tostring(code)) end
+		if found then sets.codes[key] = found end
+		share.state = not found and (code == 429 and "limit" or "unsent") or nil
+	end)
+end
+
+function sets.cleanCode() return (sets.input.v:upper():gsub("[^%w]", "")) end
+
+function sets.find()
+	local code = sets.cleanCode()
+	sets.got, sets.looking = nil, "loading"
+	lua_thread.create(function()
+		wait(0)
+		local text = fetch(submitUrl:gsub("/$", "").."/set/"..code, 20)
+		local ok, data = false, nil
+		if text and text:find("^%s*{") then ok, data = pcall(decodeJson, text) end
+		if not ok or type(data) ~= "table" or type(data.name) ~= "string" or type(data.scripts) ~= "table" then
+			sets.looking = "codebad"
+			return
+		end
+		local got = { name = data.name:gsub("[|\r\n]", " "), names = {} }
+		for _, name in ipairs(data.scripts) do
+			for _, entry in ipairs(catalog) do if entry.name == name and not entry.gone then got.names[#got.names + 1] = name end end
+		end
+		sets.looking = #got.names == 0 and "codebad" or nil
+		sets.got = #got.names > 0 and got or nil
+		sets.open = not sets.got and sets.open or nil
+	end)
+end
+
+-- Добавляет найденный набор и скачивает то, чего у игрока нет. Ничего не выключает
+function sets.accept()
+	local set, need = { name = sets.got.name, names = {} }, {}
+	for _, name in ipairs(sets.got.names) do
+		set.names[name] = true
+		for _, item in ipairs(items) do
+			if item.name == name and item.status == "missing" and not isBusy(name) and (item.entry.url or item.entry.path) then need[#need + 1] = item end
+		end
+	end
+	for _, item in ipairs(need) do jobs[item.name] = "downloading" end
+	sets.made, sets.got, sets.input.v = true, nil, ""
+	sets.list[#sets.list + 1] = set
+	sets.select(set)
+	settings.changed()
+	lua_thread.create(function()
+		wait(0)
+		for _, item in ipairs(need) do jobs[item.name] = install(item.entry) end
+		fileInfo = {}
+		scan()
+		chat(L"setadded":format(set.name))
+	end)
 end
 
 ---- Клавиша меню
@@ -1247,15 +1497,17 @@ local builtinStyles = {
 	{ name = "Windows 7", accent = 0x2F7DC1, title = 0xB9D1EA, bg = 0xE8F0F9, panel = 0xFFFFFF, text = 0x1E2F45, round = 6 },
 	{ name = "Windows XP", accent = 0x316AC5, title = 0x0054E3, bg = 0xECE9D8, panel = 0xFFFFFF, text = 0x101010, round = 3 },
 	{ name = "Script List", accent = 0x6AB1FF, title = 0x263857, bg = 0x171A21, panel = 0x21242E, text = 0xEBF0F7, round = 6 },
-	{ name = "New Year", label = "newyear", accent = 0xF2C14E, title = 0x8E1B26, bg = 0x0E1F1A, panel = 0x17302A, text = 0xF4F8F6, round = 10 }, -- label: название на языке меню
+	{ name = "New Year", label = "newyear", season = "newyear", accent = 0xF2C14E, title = 0x8E1B26, bg = 0x0E1F1A, panel = 0x17302A, text = 0xF4F8F6, round = 10 }, -- label: название на языке меню
+	{ name = "Season Winter", label = "s_winter", season = "winter", accent = 0x7CC7F2, title = 0x1F4E79, bg = 0x101A26, panel = 0x1A2838, text = 0xEEF5FB, round = 10 },
+	{ name = "Season Spring", label = "s_spring", season = "spring", accent = 0xF28DB2, title = 0x3E7550, bg = 0x18211B, panel = 0x233027, text = 0xF3F8F2, round = 10 },
+	{ name = "Season Summer", label = "s_summer", season = "summer", accent = 0xFFC845, title = 0x0E6F7A, bg = 0x0F2226, panel = 0x18333A, text = 0xF3FAF8, round = 10 },
+	{ name = "Season Autumn", label = "s_autumn", season = "autumn", accent = 0xF08A3C, title = 0x7A3215, bg = 0x1F1611, panel = 0x2F221A, text = 0xFAF1E8, round = 10 },
+	{ name = "Holiday Halloween", label = "h_halloween", season = "halloween", accent = 0xFF8A1E, title = 0x4A2A6B, bg = 0x15111C, panel = 0x231B2E, text = 0xF5EFFA, round = 10 },
+	{ name = "Holiday Valentine", label = "h_valentine", season = "valentine", accent = 0xFF6B8F, title = 0x8E2347, bg = 0x22141B, panel = 0x332029, text = 0xFDF0F4, round = 10 },
+	{ name = "Holiday Birthday", label = "h_birthday", season = "birthday", accent = 0xFFC93C, title = 0x5A3FC0, bg = 0x171630, panel = 0x242246, text = 0xF4F3FF, round = 10 },
 }
 local customStyles = {}
--- Новогоднее оформление. look.snow: true или false - выбор игрока, nil - включается само с 15 декабря по 14 января
-local winter = { on = false }
-function winter.season()
-	local now = os.date("*t")
-	return now.month == 12 and now.day >= 15 or now.month == 1 and now.day <= 14
-end
+-- look.snow: сезонные анимации. true или false - выбор игрока, nil - включены, пока включены сезоны
 local look = {
 	style = builtinStyles[1], changed = true, -- changed: применить в начале следующего кадра; clear - прозрачность окна в процентах
 	name = imgui.ImBuffer(60), round = imgui.ImFloat(8), clear = imgui.ImFloat(2), confirm = false, badName = false,
@@ -1284,11 +1536,108 @@ local function findStyle(name, except)
 	end
 end
 
+---- Сезонные темы. Сезон и цвета задают в Discord командой /season, они приходят в scriptlist.json (поля season и themes)
+
+for _, style in ipairs(builtinStyles) do
+	if style.season then
+		season.styles[style.season], season.defaults[style.season] = style, {}
+		for _, key in ipairs(styleColors) do season.defaults[style.season][key] = style[key] end
+	end
+end
+
+function season.calendar()
+	local now = os.date("*t")
+	if now.month == 12 and now.day >= 15 or now.month == 1 and now.day <= 14 then return "newyear" end
+	return ({ "winter", "spring", "summer", "autumn" })[math.floor(now.month % 12 / 3) + 1]
+end
+
+-- Праздник в свои дни важнее сезона, потом сезон возвращается сам. Дни задают в Discord, они действуют каждый год
+season.days, season.holidays = {}, { "birthday", "valentine", "halloween" } -- days: праздник - { "10-25", "11-01" }
+function season.holiday()
+	local now = os.date("*t")
+	local today = ("%02d-%02d"):format(now.month, now.day)
+	for _, id in ipairs(season.holidays) do
+		local from, to = unpack(season.days[id] or {})
+		if from and (from <= to and today >= from and today <= to or from > to and (today >= from or today <= to)) then return id end
+	end
+end
+
+-- Какой сезон или праздник сейчас для всех, nil - сезоны выключены
+function season.current()
+	local holiday = season.holiday()
+	if holiday then return holiday end
+	if season.server == "auto" then return season.calendar() end
+	return season.server ~= "off" and season.server or nil
+end
+
+-- «Общая тема»: стоит у всех, кто не выбирал свой. look.auto - стиль, который запишем в настройки вместо сезонного
+function season.follow()
+	season.followed = season.current()
+	selectStyle(season.styles[season.followed] or builtinStyles[1])
+	look.auto = builtinStyles[1]
+end
+
+-- Берет сезон и цвета из общего списка или из своих настроек. Возвращает true, если что-то изменилось
+function season.receive(data)
+	local server = (data.season == "off" or season.styles[data.season]) and data.season or "auto"
+	local themes, changed = type(data.themes) == "table" and data.themes or {}, server ~= season.server
+	season.server = server
+	for _, id in ipairs(season.holidays) do
+		local days, old = type(data.holidays) == "table" and data.holidays[id], season.days[id] or {}
+		local from, to = type(days) == "table" and days[1], type(days) == "table" and days[2]
+		local good = type(from) == "string" and type(to) == "string" and from:find("^%d%d%-%d%d$") and to:find("^%d%d%-%d%d$")
+		if (good and from or nil) ~= old[1] or (good and to or nil) ~= old[2] then changed = true end
+		season.days[id] = good and { from, to } or nil
+	end
+	for id, style in pairs(season.styles) do
+		local theme = type(themes[id]) == "table" and themes[id] or {}
+		for _, key in ipairs(styleColors) do
+			local hex = type(theme[key]) == "string" and theme[key]:match("^#(%x%x%x%x%x%x)$")
+			local rgb = hex and tonumber(hex, 16) or season.defaults[id][key]
+			if style[key] ~= rgb then style[key], changed = rgb, true end
+		end
+	end
+	if not changed then return false end
+	if look.auto then season.follow() end
+	return true
+end
+
+-- Строки для настроек: последний сезон нужен при входе в игру, пока общий список еще не загружен
+function season.lines(lines)
+	if season.server ~= "auto" then lines[#lines + 1] = "season="..season.server end
+	for id, days in pairs(season.days) do lines[#lines + 1] = "holiday."..id.."="..days[1]..","..days[2] end
+	for id, style in pairs(season.styles) do
+		local own, hex = false, {}
+		for i, key in ipairs(styleColors) do
+			own = own or style[key] ~= season.defaults[id][key]
+			hex[i] = ("#%06X"):format(style[key])
+		end
+		if own then lines[#lines + 1] = "theme."..id.."="..table.concat(hex, ",") end
+	end
+end
+
+-- Раз в кадр: какие анимации рисовать. Игрок может их включить, даже если сезоны выключены
+function season.update()
+	local now = season.current()
+	if look.auto and season.followed ~= now then season.follow() end
+	season.id = now or season.calendar()
+	season.on = look.snow or look.snow == nil and now ~= nil
+end
+
 function settings.save()
 	settings.changedAt = nil
 	local lines = { "style="..(look.auto or look.style).name, ("clear=%d"):format(look.clear.v + 0.5) }
 	if look.picked then lines[#lines + 1] = "picked=1" end
 	if look.snow ~= nil then lines[#lines + 1] = "snow="..(look.snow and 1 or 0) end
+	season.lines(lines)
+	if extra.order ~= "category" then lines[#lines + 1] = "order="..extra.order end
+	if extra.told then lines[#lines + 1] = "notice="..extra.told end
+	if extra.closed then lines[#lines + 1] = "nonotice="..extra.closed end
+	if extra.session ~= "" and next(extra.counted) then lines[#lines + 1] = "log="..extra.session end
+	local fallen = {}
+	for _, list in ipairs({ extra.deaths, extra.counted }) do for name in pairs(list) do fallen[name] = true end end
+	for name in pairs(fallen) do lines[#lines + 1] = ("crash=%d,%d|%s"):format(extra.deaths[name] or 0, extra.counted[name] or 0, (name:gsub("[\r\n]", ""))) end
+	for name, version in pairs(extra.hold) do lines[#lines + 1] = "hold="..version:gsub("|", "").."|"..name end
 	for _, rule in ipairs(rules) do
 		lines[#lines + 1] = ("chat.%s=%d,%d,%06X"):format(rule.id, rule.show and 1 or 0, rule.paint and 1 or 0, rule.color)
 	end
@@ -1319,12 +1668,36 @@ function settings.load()
 	local f = io.open(settings.path, "rb")
 	local text = f and f:read("*a") or ""
 	if f then f:close() end
-	local active, clear
+	local active, clear, saved = nil, nil, { themes = {}, holidays = {} }
 	for line in text:gmatch("[^\r\n]+") do
 		local key, value = line:match("^([%w%.]+)=(.+)$")
 		if key == "style" then active = value end
 		if key == "clear" then clear = tonumber(value) end
 		if key == "picked" then look.picked = true end
+		if key == "season" then saved.season = value end
+		local holiday = key and key:match("^holiday%.(%a+)$")
+		if holiday then saved.holidays[holiday] = { value:match("^([^,]+),([^,]+)$") } end
+		if key == "order" then for _, id in ipairs(extra.orders) do if id == value then extra.order = id end end end
+		if key == "notice" then extra.told = value end
+		if key == "nonotice" then extra.closed = value end
+		if key == "log" then extra.session = value end
+		if key == "crash" then
+			local count, known, name = value:match("^(%d+),(%d+)|(.+)$")
+			if name then extra.deaths[name], extra.counted[name] = tonumber(count) > 0 and tonumber(count) or nil, tonumber(known) end
+		end
+		if key == "hold" then
+			local version, name = value:match("^([^|]+)|(.+)$")
+			if name then extra.hold[name] = version end
+		end
+		local themed = key and key:match("^theme%.(%a+)$")
+		if themed then
+			local theme, n = {}, 0
+			for hex in value:gmatch("#%x+") do
+				n = n + 1
+				if styleColors[n] then theme[styleColors[n]] = hex end
+			end
+			saved.themes[themed] = theme
+		end
 		if key == "snow" then look.snow = value == "1" end
 		if key == "key" and hotkey.names[tonumber(value)] then hotkey.key = tonumber(value) end
 		if key == "notify" then hotkey.notify = value ~= "0" end
@@ -1360,12 +1733,11 @@ function settings.load()
 		end
 	end
 	for _, rule in ipairs(rules) do rule.edit = toFloat3(rule.color) end
+	season.receive(saved)
 	selectStyle(active and findStyle(active) or builtinStyles[1])
-	-- кто стиль не выбирал, на праздники видит новогодний, а потом снова обычный. look.auto - стиль, к которому вернемся
-	if look.style == builtinStyles[1] and not look.picked and winter.season() then
-		selectStyle(findStyle("New Year"))
-		look.auto = builtinStyles[1]
-	end
+	-- общую тему видит тот, кто не выбирал свой стиль, и тот, у кого стоял «Новый год»: сезонных стилей в списке больше нет
+	if look.style.season then look.picked = nil end
+	if look.style.season or look.style == builtinStyles[1] and not look.picked then season.follow() end
 	-- до версии 2.1 непрозрачность хранилась у каждого своего стиля
 	clear = clear or look.style.oldAlpha and 100 - look.style.oldAlpha or look.clear.v
 	look.clear.v = math.max(0, math.min(80, clear))
@@ -1467,27 +1839,56 @@ function checkScripts()
 	fresh.announce()
 end
 
--- Прежняя версия остается в moonloader\removed\old. Возвращает ключ ошибки или nil
-local function updateScript(item)
-	local new, old = fresh.found[item.name], readFile(item.path)
+-- Ставит другой файл скрипта, нынешний остается в moonloader\removed\old. Возвращает ключ ошибки или nil
+function fresh.put(item, data)
+	local now = readFile(item.path)
 	local folder = getWorkingDirectory().."\\removed"
 	for _, path in ipairs({ folder, folder.."\\old" }) do if not doesDirectoryExist(path) then createDirectory(path) end end
-	-- без копии прежней версии файл не трогаем
-	if not old or not writeFile(folder.."\\old\\"..item.path:match("[^\\/]+$"), old) then return "denied" end
+	-- без копии нынешней версии файл не трогаем
+	if not now or not writeFile(folder.."\\old\\"..item.path:match("[^\\/]+$"), now) then return "denied" end
 	stopScript(item)
-	local written = writeFile(item.path, new.data)
-	if not written then writeFile(item.path, old) end
+	local written = writeFile(item.path, data)
+	if not written then writeFile(item.path, now) end
 	if item.status ~= "disabled" then runFile(item, item.path) end
 	if not written then return "denied" end
-	fresh.found[item.name] = nil
+	extra.forget(item.name)
+end
+
+-- Прежняя версия остается в moonloader\removed\old. Возвращает ключ ошибки или nil
+local function updateScript(item)
+	local new = fresh.found[item.name]
+	local problem = fresh.put(item, new.data)
+	if problem then return problem end
+	fresh.found[item.name], extra.hold[item.name] = nil, nil
+	settings.changed()
 	chat(L"updated":format(item.name, new.version))
+end
+
+-- Возвращает версию, которая была до обновления. Новую больше не предлагаем, пока не выйдет следующая
+function fresh.rollback(item)
+	local old, now = readFile(item.previous.path), readFile(item.path)
+	if not old or not loadstring(old) then return "broken" end
+	local problem = fresh.put(item, old)
+	if problem then return problem end
+	local version = toUtf8(versionOf(now) or "")
+	if version ~= "" then
+		fresh.found[item.name], extra.hold[item.name] = { version = version, data = now }, version
+		settings.changed()
+	end
+	chat(L"rolledback":format(item.name, item.previous.version))
+end
+
+-- Есть обновление, от которого игрок не отказывался
+function fresh.wanted(item)
+	local new = fresh.found[item.name]
+	return new ~= nil and extra.hold[item.name] ~= new.version
 end
 
 -- Скрипты, для которых есть обновление и которые сейчас ничем не заняты
 local function outdated()
 	local list = {}
 	for _, item in ipairs(items) do
-		if fresh.found[item.name] and not isBusy(item.name) and item.status ~= "missing" and item.status ~= "deleted" then list[#list + 1] = item end
+		if fresh.wanted(item) and not isBusy(item.name) and item.status ~= "missing" and item.status ~= "deleted" then list[#list + 1] = item end
 	end
 	return list
 end
@@ -1662,6 +2063,9 @@ local function applyStyle()
 	color.snow = light(bg) and { 0.40, 0.60, 0.86 } or { 1, 1, 1 }
 	color.drift = light(bg) and imgui.ImVec4(0.72, 0.84, 0.97, 0.95) or imgui.ImVec4(0.93, 0.96, 1, 0.92)
 	color.wire = vec(mix(bg, text, 0.45))
+	color.grass = light(bg) and { 0.36, 0.66, 0.34 } or { 0.26, 0.55, 0.28 }
+	color.firefly = light(bg) and { 0.93, 0.60, 0.05 } or { 1, 0.86, 0.42 }
+	color.fallen = imgui.ImVec4(0.45, 0.22, 0.09, 0.95)
 	color.rail = vec(mix(bg, light(bg) and { 0.35, 0.45, 0.6 } or { 0, 0, 0 }, light(bg) and 0.14 or 0.35), solid)
 
 	local style = imgui.GetStyle()
@@ -1864,54 +2268,185 @@ local function languageSlider(width)
 	for i, language in ipairs(languages) do drawFlag(language.id, math.floor(p.x + width / 2) - 12, math.floor(p.y + (i - 0.5) * step) - 7, 24, 15) end
 end
 
----- Новогоднее оформление: снег, гирлянда, сугроб и елка. Все рисуем под надписями, нажатиям оно не мешает
+---- Сезонное оформление: снег, лепестки, светлячки или листопад, украшения и дерево. Все рисуем под надписями, нажатиям оно не мешает
 
-winter.lights = { { 1, 0.27, 0.27 }, { 1, 0.80, 0.25 }, { 0.30, 0.85, 0.45 }, { 0.35, 0.68, 1 } }
-winter.flakes = {}
+season.lights = { { 1, 0.27, 0.27 }, { 1, 0.80, 0.25 }, { 0.30, 0.85, 0.45 }, { 0.35, 0.68, 1 } }
+season.petals = { { 0.98, 0.66, 0.78 }, { 1, 0.80, 0.88 }, { 0.94, 0.52, 0.68 } }
+season.leaves = { { 0.92, 0.47, 0.14 }, { 0.80, 0.24, 0.13 }, { 0.95, 0.70, 0.20 }, { 0.65, 0.38, 0.15 } }
+season.flakes = {}
 for i = 1, 80 do
 	local size = math.random()
-	winter.flakes[i] = { x = math.random(), y = math.random(), size = 1 + size * size * 4, speed = 14 + size * 22, phase = math.random() * 6.28 }
+	season.flakes[i] = { x = math.random(), y = math.random(), size = 1 + size * size * 4, speed = 14 + size * 22, phase = math.random() * 6.28 }
 end
 
-function winter.tint(c, alpha) return imgui.GetColorU32(imgui.ImVec4(c[1], c[2], c[3], alpha)) end
+function season.tint(c, alpha) return imgui.GetColorU32(imgui.ImVec4(c[1], c[2], c[3], alpha)) end
 
--- Снежинки живут в координатах всего окна, поэтому летят через плитки не прерываясь. Каждая плитка рисует только свои
-function winter.snow(alpha)
-	if not winter.on then return end
-	local draw, now, pos = imgui.GetWindowDrawList(), os.clock(), imgui.GetWindowPos()
+function season.snowy() return season.id == "newyear" or season.id == "winter" end
+
+function season.dot(x, y, radius, c, alpha)
+	imgui.GetWindowDrawList():AddCircleFilled(imgui.ImVec2(x, y), radius, season.tint(c, alpha or 1), radius > 12 and 36 or 14)
+end
+
+-- Лист или лепесток: ромб вокруг точки, angle - поворот, wide - ширина относительно длины
+function season.leaf(x, y, size, angle, wide, c, alpha)
+	local draw, tint = imgui.GetWindowDrawList(), season.tint(c, alpha)
+	local dx, dy = math.cos(angle) * size, math.sin(angle) * size
+	local nx, ny = -dy * wide, dx * wide
+	local tip, tail = imgui.ImVec2(x + dx, y + dy), imgui.ImVec2(x - dx, y - dy)
+	draw:AddTriangleFilled(tip, imgui.ImVec2(x + nx, y + ny), tail, tint)
+	draw:AddTriangleFilled(tip, tail, imgui.ImVec2(x - nx, y - ny), tint)
+end
+
+function season.snowflake(x, y, f, alpha, now)
+	local draw, tint = imgui.GetWindowDrawList(), season.tint(color.snow, alpha)
+	if f.size < 2.6 then return draw:AddCircleFilled(imgui.ImVec2(x, y), f.size, tint, 8) end
+	for i = 0, 2 do
+		local a = now * 0.5 + f.phase + i * math.pi / 3
+		local dx, dy = math.cos(a) * f.size, math.sin(a) * f.size
+		draw:AddLine(imgui.ImVec2(x - dx, y - dy), imgui.ImVec2(x + dx, y + dy), tint, 1.2)
+	end
+end
+
+---- Праздники: сердечки, летучие мыши с тыквами и конфетти с тортом
+
+season.hearts = { { 0.96, 0.36, 0.50 }, { 1, 0.58, 0.70 }, { 0.86, 0.20, 0.36 } }
+season.night = { { 1, 0.54, 0.12 }, { 0.62, 0.42, 0.86 }, { 0.80, 0.36, 0.08 } }
+
+function season.heart(x, y, size, c, alpha)
+	season.dot(x - size * 0.5, y, size * 0.58, c, alpha)
+	season.dot(x + size * 0.5, y, size * 0.58, c, alpha)
+	imgui.GetWindowDrawList():AddTriangleFilled(imgui.ImVec2(x - size * 1.02, y + size * 0.26), imgui.ImVec2(x + size * 1.02, y + size * 0.26), imgui.ImVec2(x, y + size * 1.3), season.tint(c, alpha or 1))
+end
+
+function season.bat(x, y, size, phase, c, alpha)
+	local draw, tint, flap = imgui.GetWindowDrawList(), season.tint(c, alpha), math.sin(os.clock() * 8 + phase) * size * 0.8
+	draw:AddTriangleFilled(imgui.ImVec2(x - size * 1.7, y - flap), imgui.ImVec2(x, y - size * 0.35), imgui.ImVec2(x, y + size * 0.45), tint)
+	draw:AddTriangleFilled(imgui.ImVec2(x, y - size * 0.35), imgui.ImVec2(x + size * 1.7, y - flap), imgui.ImVec2(x, y + size * 0.45), tint)
+	season.dot(x, y, size * 0.4, c, alpha)
+end
+
+function season.pumpkin(x, y, radius)
+	local dark, glow = { 0.16, 0.07, 0.02 }, 0.75 + 0.25 * math.sin(os.clock() * 3 + x)
+	season.dot(x, y - radius * 0.95, radius * 0.22, { 0.35, 0.55, 0.20 })
+	season.dot(x - radius * 0.45, y, radius * 0.75, { 0.88, 0.42, 0.08 })
+	season.dot(x + radius * 0.45, y, radius * 0.75, { 0.88, 0.42, 0.08 })
+	season.dot(x, y, radius * 0.8, { 1, 0.54, 0.12 })
+	if radius < 7 then return end
+	for _, side in ipairs({ -1, 1 }) do season.dot(x + side * radius * 0.38, y - radius * 0.15, radius * 0.17, { 1, 0.86 * glow, 0.30 }) end
+	rect({ x = x, y = y }, -radius * 0.45, radius * 0.28, radius * 0.9, math.max(1.5, radius * 0.16), imgui.ImVec4(dark[1], dark[2], dark[3], 1), 1)
+end
+
+-- Полоса сердечек или конфетти внизу окна
+function season.scatter()
+	local bottom = season.y + season.h
+	if season.id == "valentine" then
+		for n = 1, math.floor((season.w - 24) / 26) do season.heart(season.x + n * 26, bottom - 10 - 2 * math.sin(n * 1.9), 3.6, season.hearts[n % #season.hearts + 1], 0.95) end
+		return
+	end
+	for n = 1, math.floor((season.w - 24) / 9) do
+		season.leaf(season.x + 6 + n * 9, bottom - 5 - 3 * math.abs(math.sin(n * 2.3)), 3.6, n * 1.7, 0.6, season.lights[n % #season.lights + 1], 0.95)
+	end
+end
+
+-- Торт со свечами. box рисует прямоугольник от середины
+function season.cake(cx, top, box)
+	local now, cream = os.clock(), { 1, 0.96, 0.90 }
+	box(-64, 158, 128, 6, { 0.80, 0.83, 0.90 })
+	for _, layer in ipairs({ { -52, 114, 104, 44, { 0.93, 0.48, 0.62 } }, { -35, 76, 70, 38, { 0.55, 0.42, 0.86 } } }) do
+		local x, y, w, h, c = unpack(layer)
+		box(x, y, w, h, c)
+		box(x, y, w, 9, cream)
+		for drop = x + 6, x + w - 6, 12 do season.dot(cx + drop, top + y + 9, 4.5, cream) end
+		for n = 1, math.floor(w / 17) do season.dot(cx + x + n * 17 - 4, top + y + h - 12, 2.8, season.lights[n % #season.lights + 1]) end
+	end
+	for n, x in ipairs({ -22, 0, 22 }) do
+		box(x - 2, 54, 4, 22, season.lights[n])
+		local wind = math.sin(now * 5 + n * 2) * 1.2
+		season.dot(cx + x + wind, top + 48, 7, { 1, 0.75, 0.25 }, 0.25)
+		season.dot(cx + x + wind, top + 48, 3.4, { 1, 0.80, 0.30 })
+	end
+end
+
+-- Частицы живут в координатах всего окна, поэтому летят через плитки не прерываясь. Каждая плитка рисует только свои
+function season.fall(alpha)
+	if not season.on then return end
+	local now, pos, id = os.clock(), imgui.GetWindowPos(), season.id
 	local right, bottom = pos.x + imgui.GetWindowWidth(), pos.y + imgui.GetWindowHeight()
-	for _, f in ipairs(winter.flakes) do
-		local x = winter.x + f.x * winter.w + math.sin(now * 0.6 + f.phase) * 14
-		local y = winter.y + (f.y * winter.h + now * f.speed) % winter.h
+	local rises = id == "summer" or id == "valentine" -- светлячки и сердечки поднимаются
+	local snowy, sway = season.snowy(), id == "autumn" and 30 or id == "spring" and 22 or 14
+	for i, f in ipairs(season.flakes) do
+		if not snowy and i > 40 then break end -- лепестки и листья крупнее снежинок, их вдвое меньше
+		local x = season.x + f.x * season.w + math.sin(now * 0.6 + f.phase) * sway
+		local way = (f.y * season.h + now * f.speed * (id == "summer" and 0.45 or 1)) % season.h
+		local y = season.y + (rises and season.h - way or way)
 		if x > pos.x and x < right and y > pos.y and y < bottom then
-			local tint = winter.tint(color.snow, alpha * math.min(1, (winter.y + winter.h - y) / 60)) -- у сугроба тает
-			if f.size < 2.6 then
-				draw:AddCircleFilled(imgui.ImVec2(x, y), f.size, tint, 8)
+			local part = alpha * math.min(1, (season.y + season.h - y) / 60, rises and (y - season.y) / 60 or 1) -- у земли тает
+			if snowy then
+				season.snowflake(x, y, f, part, now)
+			elseif id == "summer" then
+				local glow, c = 0.35 + 0.65 * math.abs(math.sin(now * 0.9 + f.phase)), color.firefly
+				season.dot(x, y, 2 + f.size * 1.5, c, part * 0.35 * glow)
+				season.dot(x, y, 0.8 + f.size * 0.4, c, math.min(1, part * 1.8) * glow)
+			elseif id == "valentine" then
+				-- сердечко из трех частей: у прозрачного были бы видны стыки, поэтому подмешиваем цвет фона
+				local c, back, k = season.hearts[i % #season.hearts + 1], color.panel, math.min(1, part * 1.3)
+				season.heart(x, y, 2 + f.size * 0.9, { back.x + (c[1] - back.x) * k, back.y + (c[2] - back.y) * k, back.z + (c[3] - back.z) * k })
+			elseif id == "halloween" and i % 3 == 0 then
+				season.bat(x, y, 3.5 + f.size, f.phase, season.night[2], math.min(1, part * 1.8))
+			elseif id == "birthday" then
+				season.leaf(x, y, 2.5 + f.size * 0.6, now * 1.6 + f.phase, 0.65 * (0.3 + 0.7 * math.abs(math.cos(now * 2 + f.phase))), season.lights[i % #season.lights + 1], math.min(1, part * 1.6))
 			else
-				for i = 0, 2 do
-					local a = now * 0.5 + f.phase + i * math.pi / 3
-					local dx, dy = math.cos(a) * f.size, math.sin(a) * f.size
-					draw:AddLine(imgui.ImVec2(x - dx, y - dy), imgui.ImVec2(x + dx, y + dy), tint, 1.2)
-				end
+				local spring = id == "spring"
+				local list, turn = spring and season.petals or season.leaves, 0.4 + 0.6 * math.abs(math.cos(now * 1.1 + f.phase))
+				season.leaf(x, y, 3.5 + f.size * 0.9, now * 0.5 + f.phase, (spring and 0.75 or 0.5) * turn, list[i % #list + 1], math.min(1, part * 1.6))
 			end
 		end
 	end
 end
 
-function winter.bulb(x, y, radius, n)
-	local draw, c = imgui.GetWindowDrawList(), winter.lights[n % #winter.lights + 1]
+function season.bulb(x, y, radius, n)
+	local c = season.lights[n % #season.lights + 1]
 	local power = 0.5 + 0.5 * math.sin(os.clock() * 2.6 + n * 1.9)
-	draw:AddCircleFilled(imgui.ImVec2(x, y), radius * 2.2, winter.tint(c, 0.28 * power), 16)
-	draw:AddCircleFilled(imgui.ImVec2(x, y), radius, winter.tint(c, 0.45 + 0.55 * power), 12)
+	season.dot(x, y, radius * 2.2, c, 0.28 * power)
+	season.dot(x, y, radius, c, 0.45 + 0.55 * power)
 end
 
--- Гирлянда под заголовком и сугроб внизу окна
-function winter.decorate()
-	if not winter.on then return end
-	local draw, spans = imgui.GetWindowDrawList(), math.max(1, math.floor((winter.w - RAIL) / 84))
-	local step, wire, n = (winter.w - RAIL - 12) / spans, imgui.GetColorU32(color.wire), 0
+function season.flower(x, y, radius, n)
+	local c = season.petals[n % #season.petals + 1]
+	for i = 0, 4 do
+		local a = i * 1.257 - 1.57
+		season.dot(x + math.cos(a) * radius, y + math.sin(a) * radius, radius * 0.75, c)
+	end
+	season.dot(x, y, radius * 0.6, { 1, 0.80, 0.25 })
+end
+
+-- Что висит на нити под заголовком
+function season.hang(x, y, n)
+	local id = season.id
+	if id == "newyear" then return season.bulb(x, y + 1, 2.6, n) end
+	if id == "spring" then return season.flower(x, y + 1, 2.8, n) end
+	if id == "halloween" then return season.pumpkin(x, y + 4, 4.2) end
+	if id == "valentine" then return season.heart(x, y + 2, 3.6, season.hearts[n % #season.hearts + 1]) end
+	local wind = math.sin(os.clock() * 1.5 + n) * 0.25
+	if id == "autumn" then return season.leaf(x + wind * 4, y + 5, 6, 1.57 + wind, 0.5, season.leaves[n % #season.leaves + 1], 1) end
+	imgui.GetWindowDrawList():AddTriangleFilled(imgui.ImVec2(x - 6, y), imgui.ImVec2(x + 6, y), imgui.ImVec2(x + wind * 6, y + 10), season.tint(season.lights[n % #season.lights + 1], 0.9))
+end
+
+-- Украшение под заголовком: нить с лампочками, цветами, флажками или листьями, а зимой сосульки
+function season.top()
+	local draw = imgui.GetWindowDrawList()
+	if season.id == "winter" then
+		for x = RAIL + 4, season.w - 10, 9 do
+			local height = 6 + 4 * math.sin(x * 0.9) + 3 * math.sin(x * 0.13)
+			if height > 1 then draw:AddTriangleFilled(imgui.ImVec2(season.x + x, season.y), imgui.ImVec2(season.x + x + 7, season.y), imgui.ImVec2(season.x + x + 3.5, season.y + height), imgui.GetColorU32(color.drift)) end
+		end
+		return
+	end
+	local spans = math.max(1, math.floor((season.w - RAIL) / 84))
+	local step, n = (season.w - RAIL - 12) / spans, 0
+	local wire = season.id == "spring" and season.tint(color.grass, 1) or imgui.GetColorU32(color.wire)
 	for i = 0, spans - 1 do
-		local function point(t) return winter.x + RAIL + 6 + (i + t) * step, winter.y + 1 + 24 * t * (1 - t) end
+		local function point(t) return season.x + RAIL + 6 + (i + t) * step, season.y + 1 + 24 * t * (1 - t) end
 		for part = 0, 7 do
 			local ax, ay = point(part / 8)
 			local bx, by = point((part + 1) / 8)
@@ -1920,22 +2455,53 @@ function winter.decorate()
 		for _, t in ipairs({ 1 / 6, 1 / 2, 5 / 6 }) do
 			local x, y = point(t)
 			n = n + 1
-			winter.bulb(x, y + 1, 2.6, n)
+			season.hang(x, y, n)
 		end
-	end
-
-	local p, round = imgui.ImVec2(winter.x, winter.y), look.style.round
-	for x = 0, winter.w - 1, 4 do
-		local width = math.min(4, winter.w - x)
-		local height = 5.5 + 2.5 * math.sin(x * 0.021 + 1) + 2 * math.sin(x * 0.057)
-		local edge = math.min(x, winter.w - x - width) -- по углам окна сугроб повторяет скругление
-		local cut = edge < round and round - math.sqrt(round ^ 2 - (round - edge) ^ 2) or 0
-		if height > cut then rect(p, x, winter.h - height, width, height - cut, color.drift) end
 	end
 end
 
--- Сколько осталось до Нового года, а после него поздравление. В другие месяцы - ничего
-function winter.countdown()
+-- Низ окна: сугроб, трава или опавшие листья. По углам окна повторяет скругление
+function season.ground()
+	local p, round, id = imgui.ImVec2(season.x, season.y), look.style.round, season.id
+	if id == "valentine" or id == "birthday" then return season.scatter() end
+	local fallen = id == "autumn" or id == "halloween"
+	local function cutAt(x, width)
+		local edge = math.min(x, season.w - x - width)
+		return edge < round and round - math.sqrt(round ^ 2 - (round - edge) ^ 2) or 0
+	end
+	if id == "spring" or id == "summer" then
+		local draw, now, bottom = imgui.GetWindowDrawList(), os.clock(), season.y + season.h
+		for x = 3, season.w - 4, 5 do
+			local base, height = bottom - cutAt(x - 2, 4), 7 + 2.5 * math.sin(x * 1.7) + 2 * math.sin(x * 0.061)
+			local bend = math.sin(now * 1.2 + x * 0.05) * 1.8
+			draw:AddTriangleFilled(imgui.ImVec2(season.x + x - 2, base), imgui.ImVec2(season.x + x + bend, base - height), imgui.ImVec2(season.x + x + 2, base), season.tint(color.grass, 0.95))
+		end
+		if id == "spring" then
+			for n = 1, math.floor((season.w - 30) / 70) do season.flower(season.x + n * 70 + 14 * math.sin(n * 2.3), bottom - 9, 2.4, n) end
+		end
+		return
+	end
+	for x = 0, season.w - 1, 4 do
+		local width = math.min(4, season.w - x)
+		local height, cut = 5.5 + 2.5 * math.sin(x * 0.021 + 1) + 2 * math.sin(x * 0.057), cutAt(x, width)
+		if height > cut then rect(p, x, season.h - height, width, height - cut, fallen and color.fallen or color.drift) end
+	end
+	if fallen then
+		for n = 1, math.floor((season.w - 30) / 17) do
+			season.leaf(season.x + n * 17, season.y + season.h - 7 - 2 * math.sin(n * 1.9), 6, math.sin(n * 2.7) * 0.9, 0.5, season.leaves[n % #season.leaves + 1], 1)
+		end
+	end
+end
+
+function season.decorate()
+	if not season.on then return end
+	season.top()
+	season.ground()
+end
+
+-- Сколько осталось до Нового года, а после него поздравление. В другие сезоны - ничего
+function season.countdown()
+	if not season.on or season.id ~= "newyear" then return end
 	local now = os.date("*t")
 	if now.month == 1 and now.day <= 14 then return L"ny_happy", tostring(now.year) end
 	if now.month ~= 12 then return end
@@ -1943,38 +2509,93 @@ function winter.countdown()
 	return L"ny_left", L"ny_time":format(math.floor(left / 86400), math.floor(left / 3600) % 24, math.floor(left / 60) % 60, left % 60)
 end
 
-local TREE = 172
--- Елка внизу справа, если там хватает места. center - посередине, когда скрипт не выбран
-function winter.tree(center)
-	if not winter.on then return end
-	local pos, p, bottom = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), imgui.GetWindowHeight()
-	if bottom - pos.y < TREE then return end
-	local width = imgui.GetContentRegionAvailWidth()
-	local draw, cx, top = imgui.GetWindowDrawList(), p.x + (center and width / 2 or width - 74), p.y + bottom - TREE - pos.y
-	local function box(x, y, w, h, c) rect({ x = cx, y = top }, x, y, w, h, imgui.ImVec4(c[1], c[2], c[3], 1), 2) end
+season.balls = { { 0, 40 }, { -14, 53 }, { 15, 52 }, { -6, 76 }, { 21, 90 }, { -27, 93 }, { 2, 94 }, { -16, 118 }, { 19, 121 }, { -42, 138 }, { 42, 137 }, { 0, 134 } }
 
+-- Ель: зимой просто в снегу, на Новый год с шарами, звездой и подарками. box рисует прямоугольник от середины дерева
+function season.fir(cx, top, box)
+	local draw = imgui.GetWindowDrawList()
 	box(-8, 146, 16, 18, { 0.42, 0.27, 0.16 })
 	for i, layer in ipairs({ { 80, 148, 66 }, { 44, 104, 50 }, { 14, 62, 34 } }) do
 		local y1, y2, half = unpack(layer)
-		draw:AddTriangleFilled(imgui.ImVec2(cx, top + y1), imgui.ImVec2(cx + half, top + y2), imgui.ImVec2(cx - half, top + y2), winter.tint({ 0.07 + i * 0.02, 0.34 + i * 0.06, 0.20 + i * 0.03 }, 1))
+		draw:AddTriangleFilled(imgui.ImVec2(cx, top + y1), imgui.ImVec2(cx + half, top + y2), imgui.ImVec2(cx - half, top + y2), season.tint({ 0.07 + i * 0.02, 0.34 + i * 0.06, 0.20 + i * 0.03 }, 1))
 		for x = -half + 4, half - 4, 9 do draw:AddCircleFilled(imgui.ImVec2(cx + x, top + y2), 3.4, imgui.GetColorU32(color.drift), 10) end
 	end
+	if season.id ~= "newyear" then return end
 	for _, gift in ipairs({ { -66, 24, 1, 2 }, { 40, 20, 4, 1 } }) do
 		local x, size, paper, ribbon = unpack(gift)
-		box(x, 164 - size, size, size, winter.lights[paper])
-		box(x + size / 2 - 2, 164 - size, 4, size, winter.lights[ribbon])
-		box(x, 162 - size / 2, size, 4, winter.lights[ribbon])
+		box(x, 164 - size, size, size, season.lights[paper])
+		box(x + size / 2 - 2, 164 - size, 4, size, season.lights[ribbon])
+		box(x, 162 - size / 2, size, 4, season.lights[ribbon])
 	end
-	for n, ball in ipairs({ { 0, 40 }, { -14, 53 }, { 15, 52 }, { -6, 76 }, { 21, 90 }, { -27, 93 }, { 2, 94 }, { -16, 118 }, { 19, 121 }, { -42, 138 }, { 42, 137 }, { 0, 134 } }) do
-		winter.bulb(cx + ball[1], top + ball[2], 3.2, n)
-	end
+	for n, ball in ipairs(season.balls) do season.bulb(cx + ball[1], top + ball[2], 3.2, n) end
 	drawStar(imgui.ImVec2(cx, top + 13), 11 + math.sin(os.clock() * 2), imgui.ImVec4(1, 0.82, 0.30, 1))
+end
+
+season.crowns = { -- крона: темный и светлый цвет
+	spring = { { 0.86, 0.47, 0.62 }, { 0.96, 0.66, 0.78 } },
+	summer = { { 0.16, 0.46, 0.22 }, { 0.27, 0.62, 0.30 } },
+	autumn = { { 0.74, 0.32, 0.10 }, { 0.90, 0.50, 0.16 } },
+	halloween = { { 0.30, 0.18, 0.42 }, { 0.40, 0.25, 0.54 } },
+	valentine = { { 0.80, 0.26, 0.42 }, { 0.93, 0.45, 0.58 } },
+}
+
+-- Дерево с круглой кроной: весной цветет, летом с яблоками и солнцем, осенью под ним лежат листья
+function season.leafy(cx, top, box)
+	local id, now = season.id, os.clock()
+	local dark, light = unpack(season.crowns[id])
+	if id == "summer" then
+		local x, y = cx + 48, top + 28
+		for i = 0, 7 do
+			local a = now * 0.25 + i * math.pi / 4
+			imgui.GetWindowDrawList():AddLine(imgui.ImVec2(x + math.cos(a) * 17, y + math.sin(a) * 17), imgui.ImVec2(x + math.cos(a) * 23, y + math.sin(a) * 23), season.tint({ 1, 0.80, 0.25 }, 1), 2)
+		end
+		season.dot(x, y, 13, { 1, 0.82, 0.28 })
+	end
+	box(-7, 96, 14, 68, { 0.42, 0.27, 0.16 })
+	for _, part in ipairs({ { -31, 82, 27 }, { 31, 82, 27 }, { 0, 92, 30 }, { 0, 52, 37 } }) do season.dot(cx + part[1], top + part[2], part[3], dark) end
+	for _, part in ipairs({ { -34, 76, 17 }, { 26, 75, 17 }, { -6, 45, 24 }, { -2, 84, 15 } }) do season.dot(cx + part[1], top + part[2], part[3], light) end
+	for n, spot in ipairs({ { -10, 30 }, { 14, 38 }, { -22, 52 }, { 4, 60 }, { 26, 62 }, { -42, 80 }, { -18, 84 }, { 12, 88 }, { 40, 84 }, { -4, 108 } }) do
+		local x, y = cx + spot[1], top + spot[2]
+		if id == "spring" then
+			season.flower(x, y, 3.2, n + 1)
+		elseif id == "valentine" then
+			season.heart(x, y, 4, { 1, 0.86, 0.90 })
+		elseif id == "halloween" then
+			if n % 3 == 1 then season.bat(x, y, 6, n, { 0.95, 0.55, 0.20 }, 1) end
+		elseif id == "autumn" then
+			season.leaf(x, y, 6, n * 1.3, 0.5, season.leaves[n % #season.leaves + 1], 1)
+		elseif n % 2 == 0 then
+			season.dot(x, y, 4.2, { 0.86, 0.20, 0.16 })
+		end
+	end
+	for n = 1, 9 do
+		local x, y = cx - 62 + n * 12.5, top + 161 + math.sin(n * 2.1) * 2
+		if id == "spring" then season.leaf(x, y, 3.5, n, 0.7, season.petals[n % #season.petals + 1], 1) end
+		if id == "autumn" then season.leaf(x, y, 6.5, math.sin(n * 2.7) * 0.9, 0.5, season.leaves[n % #season.leaves + 1], 1) end
+	end
+	if id == "halloween" then
+		season.pumpkin(cx - 36, top + 151, 16)
+		season.pumpkin(cx + 32, top + 154, 12)
+	end
+end
+
+-- Дерево внизу справа, если там хватает места. center - посередине, когда скрипт не выбран
+function season.tree(center)
+	if not season.on then return end
+	local TREE = 172
+	local pos, p, bottom = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), imgui.GetWindowHeight()
+	if bottom - pos.y < TREE then return end
+	local width = imgui.GetContentRegionAvailWidth()
+	local cx, top = p.x + (center and width / 2 or width - 74), p.y + bottom - TREE - pos.y
+	local function box(x, y, w, h, c) rect({ x = cx, y = top }, x, y, w, h, imgui.ImVec4(c[1], c[2], c[3], 1), 2) end
+	if season.id == "birthday" then return season.cake(cx, top, box) end
+	if season.snowy() then season.fir(cx, top, box) else season.leafy(cx, top, box) end
 end
 
 -- Плитка с рамкой: снег ложится на ее фон, а надписи остаются сверху
 local function beginPanel(id, size)
 	imgui.BeginChild(id, size, true)
-	winter.snow(0.32)
+	season.fall(0.32)
 end
 
 ---- Страница «Скрипты»
@@ -2022,10 +2643,84 @@ local function drawSearch()
 	end
 end
 
--- Скрипты по категориям. found: что показывать при поиске, иначе показываем все
+-- Порядок списка. Возвращает номера в items; nil - обычный порядок по категориям
+function extra.sorted()
+	if extra.order == "category" then return nil end
+	local age, value, order = {}, {}, {}
+	for i, entry in ipairs(catalog) do age[entry.name] = i end -- новые скрипты добавляются в конец общего списка
+	for i, item in ipairs(items) do
+		local data = stats.data[item.name]
+		order[i] = i
+		if item.status == "deleted" or not item.entry then value[i] = -2
+		elseif extra.order == "new" then value[i] = (item.isNew and 1000 or 0) + age[item.name]
+		elseif extra.order == "got" then value[i] = data and data.got or -1
+		-- одна пятерка не должна обгонять десятки хороших оценок, поэтому добавляем всем три средние
+		else value[i] = data and data.votes > 0 and (data.sum + 10.5) / (data.votes + 3) or -1 end
+	end
+	table.sort(order, function(a, b) if value[a] ~= value[b] then return value[a] > value[b] end return a < b end)
+	return order
+end
+
+-- Выпадающее меню порядка: строка с нынешним вариантом, под ней все четыре
+function extra.drawOrder()
+	local pos, p, width, height = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), imgui.GetContentRegionAvailWidth(), 30
+	local clicked = imgui.InvisibleButton("##order", imgui.ImVec2(width, height))
+	local hovered, after = imgui.IsItemHovered(), imgui.GetCursorPos()
+	rect(p, 0, 0, width, height, hovered and color.selected or color.hover, look.style.round / 2)
+	textAt(pos.x + 10, pos.y + 5, color.text, L("by_"..extra.order))
+	local x, y = p.x + width - 18, p.y + height / 2
+	imgui.GetWindowDrawList():AddTriangleFilled(imgui.ImVec2(x - 5, y - 3), imgui.ImVec2(x + 5, y - 3), imgui.ImVec2(x, y + 3), imgui.GetColorU32(color.muted))
+	imgui.SetCursorPos(after)
+	if clicked then
+		imgui.OpenPopup("##orders")
+		extra.choosing = true
+	end
+	if not extra.choosing then return end -- место задаем только открытому меню, иначе оно досталось бы следующему окну
+	imgui.SetNextWindowPos(imgui.ImVec2(p.x, p.y + height + 4), imgui.Cond.Always, imgui.ImVec2(0, 0))
+	if not imgui.BeginPopup("##orders") then
+		extra.choosing = false
+		return
+	end
+	for _, id in ipairs(extra.orders) do
+		if row("##by_"..id, L("by_"..id), extra.order == id, width - 24) then
+			extra.order = id
+			settings.changed()
+			imgui.CloseCurrentPopup()
+		end
+	end
+	imgui.EndPopup()
+end
+-- Строка списка. i - место в items, оно же входит в имя кнопки
+function extra.drawItem(i)
+	local item = items[i]
+	local idle = item.status == "missing" or item.status == "disabled" or item.status == "deleted"
+	local note, noteTint, data = item.version, nil, item.entry and stats.data[item.name]
+	if extra.order == "rating" then note = data and data.votes > 0 and ("%.1f"):format(data.sum / data.votes) or "" end
+	if extra.order == "got" then note = data and tostring(data.got) or "" end
+	if item.problem then note, noteTint = L"haserror", color.stopped
+	elseif fresh.wanted(item) and item.status ~= "missing" then note, noteTint = L"hasupdate", color.accent
+	elseif item.isNew then note, noteTint = L"isnew", color.accent
+	elseif item.status == "running" and #item.clash > 0 then note, noteTint = L"hasclash", color.stopped end
+	local dot = item.status == "running" and color.running or item.status == "stopped" and color.stopped or color.track
+	if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), idle and color.muted, note, noteTint, favorites[item.name], dot) then
+		selected, confirming = item.name, nil
+		if item.isNew then
+			item.isNew, seen.names[item.name] = false, true
+			settings.changed()
+		end
+	end
+end
+
+-- Скрипты по категориям или одним списком по оценке, скачиваниям и новизне. found: что показывать при поиске, иначе показываем все
 local function drawScripts(found)
-	local empty = true
-	for _, id in ipairs(categories) do
+	local empty, order = true, extra.sorted()
+	for _, i in ipairs(order or {}) do
+		if not found or found[items[i]] then
+			extra.drawItem(i)
+			empty = false
+		end
+	end
+	for _, id in ipairs(order and {} or categories) do
 		local titled = false
 		for i, item in ipairs(items) do
 			if item.category == id and (not found or found[item]) then
@@ -2034,20 +2729,7 @@ local function drawScripts(found)
 					colored(color.muted, L(id))
 					empty, titled = false, true
 				end
-				local idle = item.status == "missing" or item.status == "disabled" or item.status == "deleted"
-				local note, noteTint = item.version, nil
-				if item.problem then note, noteTint = L"haserror", color.stopped
-				elseif fresh.found[item.name] and item.status ~= "missing" then note, noteTint = L"hasupdate", color.accent
-				elseif item.isNew then note, noteTint = L"isnew", color.accent
-				elseif item.status == "running" and #item.clash > 0 then note, noteTint = L"hasclash", color.stopped end
-				local dot = item.status == "running" and color.running or item.status == "stopped" and color.stopped or color.track
-				if row(item.name.."##script"..i, item.name, selected == item.name, imgui.GetContentRegionAvailWidth(), idle and color.muted, note, noteTint, favorites[item.name], dot) then
-					selected, confirming = item.name, nil
-					if item.isNew then
-						item.isNew, seen.names[item.name] = false, true
-						settings.changed()
-					end
-				end
+				extra.drawItem(i)
 			end
 		end
 	end
@@ -2250,6 +2932,9 @@ local function drawActions(item)
 			imgui.SameLine()
 		end
 		if askButton(item, "remove", "remove", "confirm") then startRemoval(item) end
+		if item.previous and item.previous.version ~= "" and isNewer(item.version, item.previous.version) and confirming ~= item.name then
+			if imgui.Button(L"rollback":format(item.previous.version).."##rollback", imgui.ImVec2(348, 32)) then startJob(item.name, function() return fresh.rollback(item) end) end
+		end
 	end
 end
 
@@ -2271,12 +2956,99 @@ local function drawCommands(item)
 	imgui.SetCursorPos(imgui.ImVec2(pos.x, bottom + 8))
 end
 
+---- Отзывы в карточке скрипта и предложение выключить падающий скрипт
+
+stats.draft = { text = imgui.ImBuffer(400), name = nil, note = {}, all = false } -- note - ключ текста под полем, all - показать все отзывы
+
+function stats.drawReviews(item)
+	if not item.entry then return end
+	local draft, list = stats.draft, stats.reviews and stats.reviews[item.name] or {}
+	if draft.name ~= item.name then draft.name, draft.text.v, draft.all = item.name, "", false end
+	local owned = submitUrl and stats.ready and (item.status == "running" or item.status == "stopped" or item.status == "disabled")
+	if #list == 0 and not owned then return end
+	imgui.Spacing()
+	colored(color.muted, L"reviews")
+	for i, v in ipairs(list) do
+		if i > 3 and not draft.all then break end
+		local pos, p = imgui.GetCursorPos(), imgui.GetCursorScreenPos()
+		colored(color.accent, v.nick)
+		local left = imgui.CalcTextSize(v.nick).x + 18
+		for star = 1, 5 do drawStar(imgui.ImVec2(p.x + left + (star - 1) * 15, p.y + 11), 6, star <= v.stars and color.accent or color.track) end
+		imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 24))
+		wrapped(v.text)
+	end
+	if #list > 3 and not draft.all and imgui.Button(L"allreviews":format(#list).."##allreviews", imgui.ImVec2(210, 30)) then draft.all = true end
+	if not owned then return end
+	local note = draft.note[item.name]
+	if note == "sending" then return colored(color.accent, L"sending") end
+	if note == "reviewsent" then return colored(color.running, L"reviewsent") end
+	if not stats.mine[item.name] then return colored(color.muted, L"reviewvote") end
+	imgui.PushItemWidth(imgui.GetContentRegionAvailWidth() - 138)
+	imgui.InputText("##review", draft.text)
+	imgui.PopItemWidth()
+	imgui.SameLine()
+	if imgui.Button(L"send".."##sendreview", imgui.ImVec2(130, 29)) then
+		if #draft.text.v:gsub("%s", "") < 5 then
+			draft.note[item.name] = "ideaempty"
+		else
+			draft.note[item.name] = "sending"
+			table.insert(stats.queue, { kind = "review", name = item.name, stars = stats.mine[item.name], text = draft.text.v })
+		end
+	end
+	if note then colored(color.stopped, L(note)) end
+	imgui.PushStyleColor(imgui.Col.Text, color.muted)
+	wrapped(L"reviewhint")
+	imgui.PopStyleColor()
+end
+
+-- Скрипт упал несколько раз подряд: выключить его или написать автору
+function extra.drawAlarm(item)
+	local count = extra.deaths[item.name]
+	if not count or count < DEATHS then return end
+	imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+	wrapped(L"crashmany":format(count))
+	imgui.PopStyleColor()
+	if item.status ~= "disabled" and item.status ~= "missing" and item.status ~= "deleted" then
+		if solidButton(L"turnitoff".."##turnitoff", imgui.ImVec2(170, 32), color.danger, color.white) then startSwitch(item) end
+		imgui.SameLine()
+	end
+	if imgui.Button(L"tellauthor".."##tellauthor", imgui.ImVec2(250, 32)) then
+		idea.about(item)
+		if idea.text.v == "" then idea.text.v = L"crashtext":format(count) end
+	end
+	imgui.Separator()
+end
+
+-- Полоска с объявлением вверху страницы. Крестик прячет ее до следующего объявления
+function extra.drawNotice()
+	local n = extra.notice
+	if not n or extra.closed == n.id then return end
+	local pos, p, width = imgui.GetCursorPos(), imgui.GetCursorScreenPos(), imgui.GetContentRegionAvailWidth()
+	if extra.height then
+		rect(p, 0, 0, width, extra.height, color.selected, look.style.round)
+		rect(p, 0, 8, 3, extra.height - 16, color.accent, 1.5)
+	end
+	imgui.SetCursorPos(imgui.ImVec2(pos.x + 14, pos.y + 9))
+	imgui.PushTextWrapPos(pos.x + width - 44)
+	imgui.TextUnformatted(translated(n))
+	imgui.PopTextWrapPos()
+	local bottom = math.max(imgui.GetCursorPos().y + 3, pos.y + 38)
+	extra.height = bottom - pos.y
+	imgui.SetCursorPos(imgui.ImVec2(pos.x + width - 34, pos.y + 5))
+	if imgui.Button("×##closenotice", imgui.ImVec2(28, 28)) then
+		extra.closed = n.id
+		settings.changed()
+	end
+	imgui.SetCursorPos(imgui.ImVec2(pos.x, bottom + 10))
+end
+
 local function drawDetails()
+	extra.drawNotice()
 	local item
 	for _, v in ipairs(items) do if v.name == selected then item = v end end
 	if not item then
 		wrapped(L"choose")
-		return winter.tree(true)
+		return season.tree(true)
 	end
 
 	local pos, busy = imgui.GetCursorPos(), isBusy(item.name)
@@ -2303,6 +3075,7 @@ local function drawDetails()
 	end
 	imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 80))
 	if not busy then
+		extra.drawAlarm(item)
 		if item.status == "stopped" then drawProblem(item) end
 		if fresh.found[item.name] and item.status ~= "missing" and item.status ~= "deleted" then drawUpdateScript(item) end
 	end
@@ -2322,6 +3095,7 @@ local function drawDetails()
 		drawActions(item)
 	end
 	drawShots(item)
+	stats.drawReviews(item)
 	if #item.commands > 0 then drawCommands(item) end
 
 	imgui.Spacing()
@@ -2340,7 +3114,7 @@ local function drawDetails()
 		if imgui.Button(L"report".."##report", imgui.ImVec2(230, 32)) then idea.about(item) end
 	end
 	if history and card.news == item.name then drawNews(item) end
-	winter.tree()
+	season.tree()
 end
 
 -- Слева список на своей колонке, справа выбранный скрипт прямо на фоне окна
@@ -2348,6 +3122,7 @@ local function drawList()
 	imgui.SetCursorPos(imgui.ImVec2(RAIL + 10, TITLE + 16))
 	imgui.BeginChild("##scripts", imgui.ImVec2(LIST - 20, -14), false)
 		drawSearch()
+		extra.drawOrder()
 		local count = #outdated()
 		if count > 0 and solidButton(L"updateall":format(count).."##updateall", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32), color.accent, color.onAccent) then updateAll() end
 		imgui.Spacing()
@@ -2516,7 +3291,7 @@ local function drawIdea()
 				sendIdea()
 			end
 		end
-		winter.tree()
+		season.tree()
 	imgui.EndChild()
 end
 
@@ -2574,22 +3349,32 @@ end
 
 ---- «Настройки», вкладка «Оформление»
 
+-- Строка со стилем и его цветами. Возвращает true, если на нее нажали
+local function styleRow(id, text, style, active)
+	local p, width = imgui.GetCursorScreenPos(), imgui.GetContentRegionAvailWidth()
+	local clicked = row(id, text, active, width)
+	for n, key in ipairs({ "bg", "panel", "accent" }) do
+		local value = toFloat3(style[key]) -- держим сам объект: .v указывает внутрь него
+		local c = value.v
+		local center, draw = imgui.ImVec2(p.x + width - 58 + n * 15, p.y + 17), imgui.GetWindowDrawList()
+		draw:AddCircleFilled(center, 6.5, imgui.GetColorU32(color.track), 20)
+		draw:AddCircleFilled(center, 5.5, imgui.GetColorU32(imgui.ImVec4(c[1], c[2], c[3], 1)), 20)
+	end
+	return clicked and not active
+end
+
 local function drawStyleList()
+	if styleRow("##byseason", L"byseason", season.styles[season.current()] or builtinStyles[1], look.auto ~= nil) then
+		look.picked = nil
+		season.follow()
+		settings.changed()
+	end
 	for li, list in ipairs({ builtinStyles, customStyles }) do
 		for i, style in ipairs(list) do
-			local p, id = imgui.GetCursorScreenPos(), "##style"..li.."_"..i
-			local width = imgui.GetContentRegionAvailWidth()
-			if row(id, styleName(style), look.style == style, width) and look.style ~= style then
+			if not style.season and styleRow("##style"..li.."_"..i, styleName(style), style, look.style == style and not look.auto) then
 				selectStyle(style)
 				look.picked = true
 				settings.changed()
-			end
-			for n, key in ipairs({ "bg", "panel", "accent" }) do
-				local value = toFloat3(style[key]) -- держим сам объект: .v указывает внутрь него
-				local c = value.v
-				local center, draw = imgui.ImVec2(p.x + width - 58 + n * 15, p.y + 17), imgui.GetWindowDrawList()
-				draw:AddCircleFilled(center, 6.5, imgui.GetColorU32(color.track), 20)
-				draw:AddCircleFilled(center, 5.5, imgui.GetColorU32(imgui.ImVec4(c[1], c[2], c[3], 1)), 20)
 			end
 		end
 	end
@@ -2597,7 +3382,7 @@ local function drawStyleList()
 	if solidButton(L"newstyle".."##add", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32), color.accent, color.onAccent) then
 		local n, copy = 1, {}
 		while findStyle(L"mystyle".." "..n) do n = n + 1 end
-		for key, value in pairs(look.style) do copy[key] = value end
+		for key, value in pairs(look.auto or look.style) do copy[key] = value end -- у общей темы берем обычные цвета
 		copy.name, copy.label, look.picked = L"mystyle".." "..n, nil, true
 		customStyles[#customStyles + 1] = copy
 		selectStyle(copy)
@@ -2608,10 +3393,14 @@ end
 local function drawStyleEditor()
 	local index, style = nil, look.style
 	for i, s in ipairs(customStyles) do if s == style then index = i end end
-	header(styleName(style))
+	header(look.auto and L"byseason" or styleName(style))
+	if look.auto then
+		local now = season.current()
+		wrapped(now and L"season_now":format(styleName(season.styles[now])) or L"season_off")
+	end
 	option(L"winter", L"winter_about", function(right, y)
 		imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
-		if toggle("##winter", winter.on) then look.snow = not winter.on settings.changed() end
+		if toggle("##winter", season.on) then look.snow = not season.on settings.changed() end
 	end)
 	colored(color.muted, L"clear")
 	imgui.PushItemWidth(260)
@@ -2703,7 +3492,7 @@ local function drawGeneral()
 			imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
 			if toggle("##notify", hotkey.notify) then hotkey.notify = not hotkey.notify settings.changed() end
 		end)
-		winter.tree()
+		season.tree()
 	imgui.EndChild()
 end
 
@@ -2725,6 +3514,68 @@ local function namesOf(list)
 	local names = {}
 	for _, item in ipairs(list) do names[#names + 1] = item.name end
 	return table.concat(names, ", ")
+end
+
+-- Код, по которому друг получит такой же набор
+function sets.drawShare(set)
+	local names, key = sets.shared(set)
+	local code, state = sets.codes[key], sets.share.key == key and sets.share.state
+	if not submitUrl then return end
+	if code then
+		colored(color.muted, L"setcode")
+		imgui.SameLine()
+		colored(color.accent, code)
+		imgui.SameLine()
+		if imgui.Button(L"copy".."##copycode", imgui.ImVec2(130, 30)) then
+			setClipboardText(code)
+			chat(L"codecopied":format(code))
+		end
+	elseif state == "sending" then
+		colored(color.accent, L"sending")
+	elseif #names == 0 then
+		colored(color.muted, L"shareempty")
+	else
+		if state then colored(color.stopped, L(state)) end
+		if imgui.Button(L"shareset".."##shareset", imgui.ImVec2(200, 32)) then sets.makeCode(set) end
+	end
+end
+
+-- Поле для кода от друга, под списком наборов
+function sets.drawInput()
+	if not submitUrl then return end
+	imgui.Separator()
+	colored(color.muted, L"friendcode")
+	local width = imgui.GetContentRegionAvailWidth()
+	imgui.PushItemWidth(width - 108)
+	imgui.InputText("##setcode", sets.input)
+	imgui.PopItemWidth()
+	imgui.SameLine()
+	if imgui.Button(L"find".."##findset", imgui.ImVec2(100, 29)) and sets.looking ~= "loading" then
+		if #sets.cleanCode() == 6 then sets.find() else sets.looking = "codeshort" end
+	end
+	if sets.looking == "loading" then colored(color.muted, "...")
+	elseif sets.looking then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L(sets.looking))
+		imgui.PopStyleColor()
+	end
+end
+
+-- Набор, найденный по коду: что в нем и что придется скачать
+function sets.drawGot()
+	header(sets.got.name)
+	wrapped(L"gothint")
+	imgui.Spacing()
+	for _, name in ipairs(sets.got.names) do
+		local pos = imgui.GetCursorPos()
+		textAt(pos.x, pos.y, color.text, name)
+		for _, item in ipairs(items) do if item.name == name then textAt(pos.x + 18 + imgui.CalcTextSize(name).x, pos.y, color[item.status], L(item.status)) end end
+		imgui.SetCursorPos(imgui.ImVec2(pos.x, pos.y + 26))
+	end
+	imgui.Spacing()
+	if solidButton(L"acceptset".."##acceptset", imgui.ImVec2(230, 32), color.accent, color.onAccent) then return sets.accept() end
+	imgui.SameLine()
+	if imgui.Button(L"cancel".."##cancelset", imgui.ImVec2(130, 32)) then sets.got = nil end
 end
 
 local function drawSet(set)
@@ -2753,6 +3604,7 @@ local function drawSet(set)
 		wrapped(L"setmissing".." "..namesOf(missing))
 		imgui.PopStyleColor()
 	end
+	sets.drawShare(set)
 	imgui.Separator()
 
 	colored(color.muted, L"inset")
@@ -2800,10 +3652,11 @@ local function drawSets()
 			settings.changed()
 		end
 		if not sets.busy and #sets.plan() > 0 and imgui.Button(L"enableall".."##enableall", size) then sets.apply() end
+		sets.drawInput()
 	imgui.EndChild()
 	imgui.SameLine()
 	beginPanel("##set", imgui.ImVec2(0, 0))
-		if sets.open then drawSet(sets.open) else wrapped(L"pickset") winter.tree(true) end
+		if sets.got and not sets.open then sets.drawGot() elseif sets.open then drawSet(sets.open) else wrapped(L"pickset") season.tree(true) end
 	imgui.EndChild()
 end
 
@@ -2830,6 +3683,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.4.1",
+		ru = { "В карточке скрипта можно вернуть версию, которая была до обновления", "Если скрипт несколько раз подряд остановился из-за ошибки, меню предложит выключить его или написать автору", "Отзывы о скриптах: поставьте оценку и напишите пару слов", "Порядок списка: по категориям, оценке, скачиваниям или сначала новые", "Набором можно поделиться: друг вводит код и получает те же скрипты", "Объявления администраторов вверху меню", "Группы VK и Discord на этой странице", "Сезоны и праздники: весна, лето, осень, зима, Новый год, Хэллоуин, День влюбленных и день рождения сервера", "Тему сезона выбирают администраторы, она одна для всех. Свой стиль остается, вернуться к общей теме: «Настройки», вкладка «Оформление»" },
+		uk = { "У картці скрипта можна повернути версію, яка була до оновлення", "Якщо скрипт кілька разів поспіль зупинився через помилку, меню запропонує вимкнути його або написати автору", "Відгуки про скрипти: поставте оцінку й напишіть кілька слів", "Порядок списку: за категоріями, оцінкою, завантаженнями або спочатку нові", "Набором можна поділитися: друг вводить код і отримує ті самі скрипти", "Оголошення адміністраторів угорі меню", "Групи VK і Discord на цій сторінці", "Сезони та свята: весна, літо, осінь, зима, Новий рік, Гелловін, День закоханих і день народження сервера", "Тему сезону вибирають адміністратори, вона одна для всіх. Свій стиль лишається, повернутися до спільної теми: «Налаштування», вкладка «Оформлення»" },
+		en = { "On the script card you can return to the version you had before the update", "If a script stops because of an error several times in a row, the menu offers to turn it off or tell the author", "Script reviews: rate a script and write a few words", "List order: by category, rating, downloads or newest first", "Share a set: a friend enters the code and gets the same scripts", "Announcements from the administrators on top of the menu", "VK and Discord groups on this page", "Seasons and holidays: spring, summer, autumn, winter, New Year, Halloween, Valentine's Day and the server birthday", "The administrators choose the season theme, it is the same for everyone. Your own style stays, to go back to the shared theme: \"Settings\", \"Appearance\" tab" } },
 	{ "2.4.0",
 		ru = { "Наборы скриптов: нужные включаются, а остальные выключаются одним нажатием", "Предупреждение, если команду скрипта уже занял другой скрипт", "Сообщение в чате при входе, если есть обновления, и команда /open update", "Клавиша для открытия меню: «Настройки», вкладка «Основное»", "В карточке скрипта: оценка, число скачиваний, скриншоты и история версий", "Кнопка «Сообщить об ошибке» сама добавляет версию скрипта и последнюю ошибку" },
 		uk = { "Набори скриптів: потрібні вмикаються, а решта вимикається одним натисканням", "Попередження, якщо команду скрипта вже зайняв інший скрипт", "Повідомлення в чаті при вході, якщо є оновлення, і команда /open update", "Клавіша для відкриття меню: «Налаштування», вкладка «Основне»", "У картці скрипта: оцінка, кількість завантажень, скриншоти та історія версій", "Кнопка «Повідомити про помилку» сама додає версію скрипта й останню помилку" },
@@ -2907,6 +3764,15 @@ local function drawAbout()
 			colored(color.muted, L(line[1]))
 			colored(color.accent, line[2])
 		end
+		if extra.links.vk or extra.links.discord then
+			imgui.Spacing()
+			colored(color.muted, L"groups")
+			local both = extra.links.vk and extra.links.discord
+			local size = imgui.ImVec2((imgui.GetContentRegionAvailWidth() - (both and 8 or 0)) / (both and 2 or 1), 32)
+			if extra.links.vk and solidButton("VK##vk", size, imgui.ImVec4(0, 0.47, 1, 1), color.white) then extra.openLink("vk") end
+			if both then imgui.SameLine() end
+			if extra.links.discord and solidButton("Discord##discord", size, imgui.ImVec4(0.35, 0.40, 0.95, 1), color.white) then extra.openLink("discord") end
+		end
 		imgui.Spacing()
 		drawUpdate()
 		if imgui.Button(L"restart".."##restart", imgui.ImVec2(imgui.GetContentRegionAvailWidth(), 32)) then lua_thread.create(restart) end
@@ -2952,8 +3818,8 @@ local function drawTitle()
 	topBar(p, RAIL, width - RAIL, TITLE, color.title, false, true)
 	local name = L"title".." "..thisScript().version
 	textAt(RAIL + 14, 8, color.onTitle, name)
-	local left, value = winter.countdown()
-	if winter.on and left then
+	local left, value = season.countdown()
+	if left then
 		local text = left.." "..value
 		local x = width - 108 - imgui.CalcTextSize(text).x
 		if x > RAIL + 40 + imgui.CalcTextSize(name).x then textAt(x, 8, color.onTitle, text) end
@@ -3078,6 +3944,7 @@ function imgui.OnDrawFrame()
 		return
 	end
 	if not scannedAt or os.clock() - scannedAt > 1 then scan() end
+	season.update()
 	if look.changed then
 		look.changed = false
 		applyStyle()
@@ -3113,12 +3980,10 @@ function imgui.OnDrawFrame()
 			rect(corner, RAIL + LIST, TITLE, 1, height - TITLE, color.border)
 		end
 
-		winter.on = look.snow
-		if winter.on == nil then winter.on = winter.season() end
-		winter.x, winter.y, winter.w, winter.h = corner.x, corner.y + TITLE, width, height - TITLE
-		winter.snow(0.45)
+		season.x, season.y, season.w, season.h = corner.x, corner.y + TITLE, width, height - TITLE
+		season.fall(0.45)
 		drawTitle()
-		winter.decorate()
+		season.decorate()
 		drawRail()
 
 		-- стек цветов внутри окна обязан вернуться к исходному до EndChild, иначе ImGui закрывает игру
@@ -3131,6 +3996,7 @@ function imgui.OnDrawFrame()
 				imgui.SetCursorPos(imgui.ImVec2(RAIL + 18, TITLE + 16))
 				imgui.BeginChild("##content", imgui.ImVec2(-18, -16), false)
 					imgui.PushStyleColor(imgui.Col.ChildWindowBg, color.panel)
+					extra.drawNotice()
 					header(L(v.text))
 					v.draw()
 					imgui.PopStyleColor()
@@ -3232,6 +4098,7 @@ function onScriptTerminate(s)
 end
 
 settings.load()
+readLog() -- до main, пока лог не дополнился новыми падениями: они придут и сами, через onSystemMessage
 
 -- После перезапуска с открытым меню игра через миг снова показывает курсор, поэтому первые две секунды убираем его и здесь
 local freed = { count = 0 }
@@ -3247,6 +4114,7 @@ function hotkey.toggle()
 	window.v = not window.v
 	hotkey.waiting = false
 	if window.v then
+		if extra.alarm then page, selected, extra.alarm = "list", extra.alarm, nil end
 		fileInfo = {}
 		loadList()
 	end
@@ -3279,6 +4147,7 @@ function main()
 		imgui.Process = window.v
 		freeCursor(window.v)
 		holdChat(window.v)
+		extra.tick()
 		-- пока ползунок двигают, файл не трогаем
 		if settings.changedAt and os.clock() - settings.changedAt > 0.5 then settings.save() end
 	end
