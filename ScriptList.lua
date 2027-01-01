@@ -1,5 +1,5 @@
 script_name("Script List")
-script_version("2.5.0")
+script_version("2.6.0")
 script_description("Список скриптов: для чего нужен каждый и какие у него команды. Меню: /open")
 
 local COMMAND = "open" -- команда, которая открывает меню
@@ -196,6 +196,14 @@ local texts = {
 		map_gift = "Готовая карта. Скачайте ее, посмотрите и установите.", map_giftget = "Скачать", map_giftmark = "скачать", map_giftwait = "Скачиваю карту...", map_giftbad = "Не удалось скачать карту. Проверьте интернет и попробуйте еще раз.",
 		map_share = "Поделиться картой", map_sharehint = "Друг получит код и скачает карту прямо в меню.", map_code = "Код карты", map_codehint = "Друг вводит код здесь же, в поле «Код от друга». Код работает 14 дней.",
 		map_copied = "Код карты %s скопирован. Друг вводит его в меню: «Настройки», «Карта», «Код от друга».", map_codebad = "Карта не найдена. Проверьте код и интернет.", map_got = "Карта скачана.",
+		nav = "Навигатор", nav_tab_find = "Поиск", nav_tab_options = "Настройки", nav_hint = "Напишите место: казино, азс лс, больница. Ближние сверху.", nav_now = "Маршрут: %s", nav_stop = "Убрать маршрут", nav_notfound = "Ничего не найдено: %s",
+		nav_on = "Вести по дорогам", nav_on_about = "Линия на мини-карте и на карте Esc", nav_server = "Вести к чекпоинтам", nav_server_about = "Когда сервер ставит чекпоинт и нет вашей метки", nav_hints = "Подсказки о поворотах", nav_hints_about = "Стрелка и расстояние над мини-картой",
+		nav_gps = "Команда /gps", nav_gps_about = "Открывает этот навигатор, а не GPS сервера", nav_servergps = "GPS сервера", nav_key = "Большая мини-карта", nav_key_about = "Нажмите, чтобы открыть или убрать", nav_size = "Размер большой карты", nav_size_about = "Во сколько раз увеличить", nav_badkey = "Эта клавиша не подходит: она занята меню или чатом. Можно F2, F3, F9, F11, F12, Insert, Page Up, Page Down, Pause, Scroll Lock.",
+		nav_note = "В чате: /gps казино - метка и маршрут к ближнему месту, /gps off - убрать. Метка, которую вы ставите на карте Esc, тоже получает маршрут.",
+		nav_m = "%d м", nav_km = "%.1f км", nav_going = "Маршрут: %s. Убрать: {6AB1FF}/nav off", nav_here = "Вы на месте: %s.", nav_stopped = "Маршрут убран.", nav_none = "Маршрута сейчас нет.", nav_noroad = "Дороги к этому месту нет", nav_building = "Строю маршрут",
+		nav_left = "Через %s налево", nav_right = "Через %s направо", nav_uturn = "Через %s разворот", nav_straight = "Прямо по дороге", nav_checkpoint = "Чекпоинт", nav_mark = "Метка на карте",
+		gps_take = "Взять с сервера", gps_again = "Обновить места", gps_server = "GPS сервера", gps_progress = "Собрано мест: %d", gps_started = "Собираю места из GPS сервера. Это займет пару минут, окно можно закрыть.", gps_done = "Мест из GPS сервера: %d. Ищите их в навигаторе или командой {6AB1FF}/gps название",
+		gps_asking = "Спрашиваю у сервера, где это: %s", gps_nomark = "Сервер не дал метку этого места. Откройте его кнопкой «GPS сервера».", gps_empty = "GPS сервера не ответил. Попробуйте еще раз.", gps_busy = "Подождите, идет обмен с GPS сервера.", gps_work = "Сейчас стоит чекпоинт сервера. Закончите с ним, чтобы не потерять его.",
 		map_again = "Установить заново", map_auto = "Карта по сезону", map_auto_about = "Сама ставит карту Mia Twix для времени года", map_autoready = "Карта для нового сезона готова. Она появится, когда вы выйдете из игры и зайдете снова.",
 		marks = "Мои метки", marks_show = "Показывать в игре", marks_show_about = "Флажки в меню Esc и на мини-карте рядом с местом", marks_point = "Место, выбранное на карте", marks_here = "Там, где вы сейчас", marks_inside = "Вы в здании. Нажмите на карту.",
 		marks_add = "Поставить метку", marks_mine = "Взять мое место", marks_none = "Меток пока нет. Напишите название и нажмите кнопку. Чтобы выбрать другое место, нажмите на карту.",
@@ -295,6 +303,14 @@ local texts = {
 		map_gift = "Готова карта. Завантажте її, подивіться і встановіть.", map_giftget = "Завантажити", map_giftmark = "завантажити", map_giftwait = "Завантажую карту...", map_giftbad = "Не вдалося завантажити карту. Перевірте інтернет і спробуйте ще раз.",
 		map_share = "Поділитися картою", map_sharehint = "Друг отримає код і завантажить карту прямо в меню.", map_code = "Код карти", map_codehint = "Друг вводить код тут же, у полі «Код від друга». Код працює 14 днів.",
 		map_copied = "Код карти %s скопійовано. Друг вводить його в меню: «Налаштування», «Карта», «Код від друга».", map_codebad = "Карту не знайдено. Перевірте код та інтернет.", map_got = "Карту завантажено.",
+		nav = "Навігатор", nav_tab_find = "Пошук", nav_tab_options = "Налаштування", nav_hint = "Напишіть місце: казино, азс лс, лікарня. Ближчі зверху.", nav_now = "Маршрут: %s", nav_stop = "Прибрати маршрут", nav_notfound = "Нічого не знайдено: %s",
+		nav_on = "Вести дорогами", nav_on_about = "Лінія на мінікарті й на карті Esc", nav_server = "Вести до чекпоінтів", nav_server_about = "Коли сервер ставить чекпоінт і немає вашої мітки", nav_hints = "Підказки про повороти", nav_hints_about = "Стрілка й відстань над мінікартою",
+		nav_gps = "Команда /gps", nav_gps_about = "Відкриває цей навігатор, а не GPS сервера", nav_servergps = "GPS сервера", nav_key = "Велика мінікарта", nav_key_about = "Натисніть, щоб відкрити або прибрати", nav_size = "Розмір великої карти", nav_size_about = "У скільки разів збільшити", nav_badkey = "Ця клавіша не підходить: вона зайнята меню або чатом. Можна F2, F3, F9, F11, F12, Insert, Page Up, Page Down, Pause, Scroll Lock.",
+		nav_note = "У чаті: /gps казино - мітка й маршрут до ближчого місця, /gps off - прибрати. Мітка, яку ви ставите на карті Esc, теж отримує маршрут.",
+		nav_m = "%d м", nav_km = "%.1f км", nav_going = "Маршрут: %s. Прибрати: {6AB1FF}/nav off", nav_here = "Ви на місці: %s.", nav_stopped = "Маршрут прибрано.", nav_none = "Маршруту зараз немає.", nav_noroad = "Дороги до цього місця немає", nav_building = "Будую маршрут",
+		nav_left = "Через %s ліворуч", nav_right = "Через %s праворуч", nav_uturn = "Через %s розворот", nav_straight = "Прямо дорогою", nav_checkpoint = "Чекпоінт", nav_mark = "Мітка на карті",
+		gps_take = "Взяти з сервера", gps_again = "Оновити місця", gps_server = "GPS сервера", gps_progress = "Зібрано місць: %d", gps_started = "Збираю місця з GPS сервера. Це займе кілька хвилин, вікно можна закрити.", gps_done = "Місць з GPS сервера: %d. Шукайте їх у навігаторі або командою {6AB1FF}/gps назва",
+		gps_asking = "Питаю в сервера, де це: %s", gps_nomark = "Сервер не дав мітку цього місця. Відкрийте його кнопкою «GPS сервера».", gps_empty = "GPS сервера не відповів. Спробуйте ще раз.", gps_busy = "Зачекайте, триває обмін з GPS сервера.", gps_work = "Зараз стоїть чекпоінт сервера. Завершіть з ним, щоб не втратити його.",
 		map_again = "Встановити знову", map_auto = "Карта за сезоном", map_auto_about = "Сама ставить карту Mia Twix для пори року", map_autoready = "Карта для нового сезону готова. Вона з'явиться, коли ви вийдете з гри й зайдете знову.",
 		marks = "Мої мітки", marks_show = "Показувати у грі", marks_show_about = "Прапорці в меню Esc і на мінікарті поруч із місцем", marks_point = "Місце, вибране на карті", marks_here = "Там, де ви зараз", marks_inside = "Ви в будівлі. Натисніть на карту.",
 		marks_add = "Поставити мітку", marks_mine = "Взяти моє місце", marks_none = "Міток поки немає. Напишіть назву й натисніть кнопку. Щоб вибрати інше місце, натисніть на карту.",
@@ -394,6 +410,14 @@ local texts = {
 		map_gift = "A ready-made map. Download it, have a look and install it.", map_giftget = "Download", map_giftmark = "download", map_giftwait = "Downloading the map...", map_giftbad = "Could not download the map. Check the internet and try again.",
 		map_share = "Share the map", map_sharehint = "Your friend gets a code and downloads the map right in the menu.", map_code = "Map code", map_codehint = "Your friend enters it here, in \"Code from a friend\". The code works for 14 days.",
 		map_copied = "The map code %s is copied. Your friend enters it in the menu: Settings, Map, \"Code from a friend\".", map_codebad = "Map not found. Check the code and the internet.", map_got = "The map is downloaded.",
+		nav = "Navigator", nav_tab_find = "Search", nav_tab_options = "Settings", nav_hint = "Type a place: casino, gas ls, hospital. Nearest first.", nav_now = "Route: %s", nav_stop = "Remove the route", nav_notfound = "Nothing found: %s",
+		nav_on = "Follow the roads", nav_on_about = "A line on the minimap and on the Esc map", nav_server = "Lead to checkpoints", nav_server_about = "When the server sets a checkpoint and you have no mark", nav_hints = "Turn hints", nav_hints_about = "An arrow and the distance above the minimap",
+		nav_gps = "The /gps command", nav_gps_about = "Opens this navigator, not the server GPS", nav_servergps = "Server GPS", nav_key = "Big minimap", nav_key_about = "Press to open or close", nav_size = "Size of the big map", nav_size_about = "How many times larger", nav_badkey = "This key does not fit: the menu or the chat uses it. You can use F2, F3, F9, F11, F12, Insert, Page Up, Page Down, Pause, Scroll Lock.",
+		nav_note = "In the chat: /gps casino - a mark and a route to the nearest place, /gps off - remove it. A mark you place on the Esc map gets a route too.",
+		nav_m = "%d m", nav_km = "%.1f km", nav_going = "Route: %s. Remove it: {6AB1FF}/nav off", nav_here = "You are there: %s.", nav_stopped = "The route is removed.", nav_none = "There is no route now.", nav_noroad = "There is no road to this place", nav_building = "Building the route",
+		nav_left = "In %s turn left", nav_right = "In %s turn right", nav_uturn = "In %s make a U-turn", nav_straight = "Straight along the road", nav_checkpoint = "Checkpoint", nav_mark = "Mark on the map",
+		gps_take = "Take from server", gps_again = "Update places", gps_server = "server GPS", gps_progress = "Places taken: %d", gps_started = "Collecting places from the server GPS. It takes a couple of minutes, you can close the window.", gps_done = "Places from the server GPS: %d. Find them in the navigator or with {6AB1FF}/gps name",
+		gps_asking = "Asking the server where it is: %s", gps_nomark = "The server gave no mark for this place. Open it with the Server GPS button.", gps_empty = "The server GPS did not answer. Try again.", gps_busy = "Wait, the server GPS is being read.", gps_work = "A server checkpoint is set now. Finish it first so that you do not lose it.",
 		map_again = "Install again", map_auto = "Map by season", map_auto_about = "Puts the Mia Twix map for the time of year by itself", map_autoready = "The map for the new season is ready. It will appear after you leave the game and start it again.",
 		marks = "My marks", marks_show = "Show in the game", marks_show_about = "Flags in the Esc menu and on the minimap when you are near", marks_point = "The place chosen on the map", marks_here = "Where you are now", marks_inside = "You are inside. Click the map.",
 		marks_add = "Place a mark", marks_mine = "Use my place", marks_none = "No marks yet. Type a name and press the button. To choose another place, click the map.",
@@ -1771,6 +1795,7 @@ function settings.save()
 	if extra.map.now then lines[#lines + 1] = "map="..extra.map.now end
 	if extra.map.next then lines[#lines + 1] = "mapnext="..extra.map.next end
 	if extra.map.form then lines[#lines + 1] = "mapform="..extra.map.form end
+	extra.nav.lines(lines)
 	if extra.map.auto then lines[#lines + 1] = "mapauto=1" end
 	if extra.map.hideMarks then lines[#lines + 1] = "marks=0" end
 	for _, v in ipairs(extra.map.marks) do lines[#lines + 1] = ("mark=%d,%d|%s"):format(v.x, v.y, v.name) end
@@ -1849,6 +1874,7 @@ function settings.load()
 		if key == "mapnext" then extra.map.next = value end
 		if key == "mapform" and (value == "round" or value == "square") then extra.map.form = value end
 		if key == "square" and value == "1" then extra.map.form = "square" end -- так было в первой пробной версии
+		if key == "nav" then extra.nav.take(value) end
 		if key == "mapauto" then extra.map.auto = value == "1" or nil end
 		if key == "marks" then extra.map.hideMarks = value == "0" end
 		if key == "mark" then
@@ -2164,7 +2190,13 @@ end
 
 -- Строки чата приходят от сервера в RPC 93: цвет RGBA, длина, текст. false - строку не показывать
 function onReceiveRpc(id, stream)
+	if extra.nav.rpc[id] ~= nil then
+		return extra.nav.onRpc(id, stream)
+	end
+	if id == 61 then return extra.nav.gpsList.read(stream) end
+	if id == 56 then return extra.nav.gpsList.onIcon(stream) end
 	if id ~= 93 then return end
+	extra.nav.gpsList.onMessage(stream)
 	local active = false
 	for _, rule in ipairs(rules) do active = active or not rule.show or rule.paint end
 	if not active then return end
@@ -4631,8 +4663,9 @@ function map.drawList()
 		if map.next == (name or "-") then return L"map_wait", color.accent end
 		if map.now == name then return L"map_ingame", color.running end
 	end
-	local function choose(name, gift) map.file, map.gift, map.confirm, map.marksOpen = name, gift, nil, nil if map.state ~= "building" then map.state = nil end end
-	local plain = not map.file and not map.gift
+	local function choose(name, gift) map.file, map.gift, map.confirm, map.marksOpen, map.navOpen = name, gift, nil, nil, nil if map.state ~= "building" then map.state = nil end end
+	if row("##map_nav", L"nav", not map.file and not map.gift and map.navOpen, width) then choose(nil) map.navOpen = true end
+	local plain = not map.file and not map.gift and not map.navOpen
 	if row("##map_marks", L"marks", plain and map.marksOpen, width, nil, #map.marks > 0 and tostring(#map.marks)) then choose(nil) map.marksOpen = true end
 	if row("##map_usual", L"map_usual", plain and not map.marksOpen, width, nil, note(nil)) then choose(nil) end
 	for i, name in ipairs(map.files) do
@@ -4909,7 +4942,7 @@ function map.drawMarks()
 	local mark = map.mark
 	if mark then
 		if solidButton(L"marks_go".."##marks_go", imgui.ImVec2(170, 32), color.accent, color.onAccent) then
-			if pcall(placeWaypoint, mark.x, mark.y, 0) then chat(L"marks_going") end
+			extra.nav.go(mark.x, mark.y, mark.name)
 		end
 		imgui.SameLine()
 		if solidButton(L(map.markConfirm and "sure" or "marks_delete").."##marks_delete", imgui.ImVec2(170, 32), color.danger, color.white) then
@@ -5040,14 +5073,20 @@ end
 
 -- form: nil - как в игре, "round" - круглая, "square" - квадратная. stop - вернуть как было
 function map.shape(stop)
-	local WIDTH, HEIGHT = 0x866B78, 0x866B74
+	local WIDTH, HEIGHT, TOP = 0x866B78, 0x866B74, 0x866B70
 	local form = not stop and map.form or nil
-	if not form and not map.width then return end
+	if stop then extra.nav.range(0) end
+	local zoom = stop and 1 or extra.nav.zoom()
+	if not form and zoom == 1 and not map.was then return end
 	local w, h = getScreenResolution()
-	map.width = map.width or memory.getfloat(WIDTH, true)
-	local need = form and memory.getfloat(HEIGHT, true) * (h / 448) / (w / 640) or map.width
-	if math.abs(memory.getfloat(WIDTH, true) - need) > 0.01 then memory.setfloat(WIDTH, need, true) end
-	if not form then map.width = nil end
+	local function put(at, v) if math.abs(memory.getfloat(at, true) - v) > 0.01 then memory.setfloat(at, v, true) end end
+	map.was = map.was or { w = memory.getfloat(WIDTH, true), h = memory.getfloat(HEIGHT, true), top = memory.getfloat(TOP, true) }
+	local tall = map.was.h * zoom
+	local need = form and tall * (h / 448) / (w / 640) or map.was.w * zoom
+	put(WIDTH, need)
+	put(HEIGHT, tall)
+	put(TOP, map.was.top + tall - map.was.h) -- растет вверх, нижний край на месте
+	if not form and zoom == 1 then map.was = nil end
 	if form ~= "square" then return map.restore() end
 	if not map.corners() then map.form = "round" return end
 	local x, y, line = memory.getfloat(0x858A10, true) * w / 640, h - memory.getfloat(0x866B70, true) * h / 448, math.max(2, math.floor(h / 360 + 0.5))
@@ -5063,7 +5102,9 @@ function map.draw()
 	imgui.EndChild()
 	imgui.SameLine()
 	beginPanel("##map", imgui.ImVec2(0, 0))
-	if map.marksOpen and not map.file and not map.gift then
+	if map.navOpen and not map.file and not map.gift then
+		extra.nav.drawPage()
+	elseif map.marksOpen and not map.file and not map.gift then
 		map.drawMarks()
 	else
 		option(L"map_shape", L"map_shape_about", function(right, y)
@@ -5082,6 +5123,1348 @@ function map.draw()
 		map.drawCard()
 	end
 	imgui.EndChild()
+end
+end
+
+---- Навигатор: поиск места, маршрут по дорогам на мини-карте и большая мини-карта
+
+do
+local memory = require "memory"
+local map, floor, sqrt, abs = extra.map, math.floor, math.sqrt, math.abs
+local nav = { on = true, server = true, hints = true, gps = true, key = 0x72, part = "find", search = imgui.ImBuffer(60), size = 1.8, t = 0 }
+extra.nav = nav -- on - вести по дорогам, server - и к чекпоинтам, hints - подсказки о поворотах, key - клавиша большой мини-карты, big - она включена
+
+---- Места: вид, название, x, y. Слова вида помогают поиску: «заправка» найдет все АЗС
+nav.kinds = {
+	police = "полиция пд коп поліція police pd", fbi = "фбр fbi", hall = "мэрия правительство мерія city hall", bank = "банк bank", army = "армия военные армія army", hospital = "больница больничка мчс госпиталь лікарня hospital",
+	news = "новости сми радио новини news", school = "автошкола права лицензия driving school", gang = "банда гетто gang", mafia = "мафия мафія mafia", bikers = "байкеры мото байкери bikers mc", fuel = "азс заправка бензин топливо пальне gas fuel station",
+	shop = "магазин супермаркет крамниця shop store", guns = "оружие оружейный аммо зброя ammunation guns", clothes = "одежда скины магазин одяг clothes", burger = "бургерная бургер еда закусочная їжа burger food", chicken = "клакин курица еда закусочная їжа cluckin chicken food",
+	pizza = "пицца пиццерия еда піца їжа pizza food", bar = "бар клуб bar club", casino = "казино casino", cars = "автосалон машины салон авто cars dealer", tuning = "сто тюнинг ремонт тюнінг tuning repair", farm = "ферма зерно farm", work = "работа робота work job",
+	pier = "причал лодки пристань човни pier boats", yacht = "яхты яхта yacht", fish = "рыбалка рыбацкий рыболовный рыбный удочка риболовля fishing", port = "порт port", airport = "аэропорт самолет аеропорт airport", station = "вокзал жд поезд поїзд station train",
+	sport = "спорт ивент спортзал sport event", church = "церковь свадьба церква church", hides = "шкуры охота сдача шкур полювання hides hunting",
+}
+nav.places = {}
+for x, y, kind, name in ([[
+-2956 -475 pier Причал SF Ocean|-2673 275 chicken Cluckin' Flats|-2666 631 hospital Больница SF|-2628 211 guns Оружие SF|-2626 1414 bar Клуб Jizzy|-2625 -2318 fish Рыболовный магазин|-2509 2314 bar Бар Tierra Robada
+-2443 776 work Хот-доги|-2440 1025 shop 24/7 Juniper|-2436 524 fbi ФБР|-2391 970 fuel АЗС Juniper|-2352 1014 burger Burger Juniper|-2338 -165 burger Burger Garcia|-2253 -2847 pier Причал Angel Pine|-2245 -86 bar Misty
+-2241 -2577 fuel АЗС Angel Pine|-2234 2421 pier Причал Bayside|-2194 297 work Инкассаторы|-2115 -442 sport Дерби|-2107 -2305 bikers Pagans MC|-2094 -2463 guns Оружие Angel Pine|-2056 453 news SF News|-2028 -100 school Автошкола
+-2028 161 fuel АЗС Doherty|-1991 1119 church Церковь|-1978 -2455 work Лесопилка 2|-1975 297 cars Автосалон SF [C/D]|-1974 118 station Вокзал SF|-1934 2391 bikers Bandidos MC|-1878 -1703 work Склад угля 2|-1818 619 chicken Cluckin' Downtown
+-1814 1207 tuning СТО SF|-1810 947 pizza Pizza Financial|-1723 1362 pizza Pizza Esplanade|-1723 1436 pier Причал SF Pier 69|-1719 129 port Порт SF|-1695 936 clothes Одежда SF|-1685 406 fuel АЗС Easter|-1646 450 shop 24/7 Easter
+-1643 1206 cars Автосалон SF [A/B]|-1613 -2710 fuel АЗС Whetstone|-1607 713 police SFPD|-1559 -2733 shop 24/7 Whetstone|-1527 493 army Армия SF (КПП)|-1515 2526 hospital Больница El Quebrados|-1511 2611 guns Оружие El Quebrados
+-1473 1866 fuel АЗС Tierra Robada|-1422 -314 airport Аэропорт SF|-1330 2679 fuel АЗС El Quebrados|-1276 2702 bikers Mongols MC|-1215 1831 chicken Cluckin' Tierra Robada|-1185 -2064 fish Рыбалка: горная река|-1072 -1184 farm Ферма 2
+-1060 -668 work Нефтезавод 2|-521 -548 work Склад продуктов|-449 -64 work Лесопилка 1|-384 -1433 farm Ферма 0|-320 1056 hospital Больница Fort Carson|-320 1325 bikers Outlaws MC|-319 1796 bikers Vagos MC|-316 832 guns Оружие Fort Carson
+-228 2605 bikers Free Souls MC|-102 -1177 fuel АЗС Flint|-102 1 farm Ферма 1|-91 1380 bar Lil' Probe Inn|-59 -1137 shop 24/7 Flint|-49 -275 work Склад алкоголя|-24 65 farm Ферма 3|23 -2645 bikers Highwaymen MC
+64 1185 fuel АЗС Fort Carson|131 1933 army Армия LV (КПП)|171 1178 chicken Cluckin' Fort Carson|239 -176 guns Оружие Blueberry|252 1427 work Нефтезавод 1|460 -1499 clothes Одежда LS|546 -1315 cars Автосалон LS [N]
+595 -229 fish Рыбалка: равнинная река|611 1696 fuel АЗС Bone County|615 859 work Склад угля 1|655 1736 bikers Warlocks MC|656 -562 fuel АЗС Dillimore|692 1969 bar Big Spread Ranch|697 -454 bikers Hell's Angels MC
+724 -1658 pier Причал LS Marina|776 1872 guns Оружие LV-West|810 -1615 burger Burger Marina|839 -1977 yacht Яхт-клуб|854 -586 tuning СТО Dillimore|864 -23 hides Сдача шкур|925 -1351 chicken Cluckin' Marina|957 1733 mafia Russian Mafia
+979 -896 shop 24/7 Mulholland|1014 -943 fuel АЗС Mulholland|1157 2074 burger Burger Redsands West|1175 -1322 hospital Больница LS (All Saints)|1197 -918 burger Burger Vinewood|1239 328 hospital Больница Montgomery
+1304 275 bikers Sons of Silence MC|1366 -1279 guns Оружие LS|1382 462 fuel АЗС Montgomery|1396 -1691 bank Банк|1456 2774 mafia Yakuza|1475 723 mafia La Cosa Nostra|1475 -1771 hall Мэрия|1554 -1674 police LSPD|1594 2184 fuel АЗС Redsands
+1606 1821 hospital Больница LV|1609 2241 shop 24/7 Redsands|1626 573 pier Причал LV West|1641 -2334 airport Аэропорт LS|1649 -1703 news LS News|1654 2193 tuning СТО LV|1666 2251 casino Казино Bellagio|1671 1449 airport Аэропорт LV
+1688 -2109 gang Varios Los Aztecas|1740 -1888 station Вокзал LS|1835 -1680 bar Alhambra|1869 2334 bar Comedy Club|1871 2074 burger Burger Redsands East|1905 -1804 shop 24/7 Idlewood|1920 166 farm Ферма 4|1946 -1761 fuel АЗС Idlewood
+1951 -2181 sport Гонки|2033 -1403 hospital Больница LS (County)|2103 -1804 pizza Pizza Idlewood|2103 -101 pier Причал Palomino Creek|2108 2499 sport Спортзал LV|2108 2226 pizza Pizza Strip|2110 919 fuel АЗС Come-A-Lot
+2145 2747 fuel АЗС Prickle Pine|2159 -1790 gang The Rifa|2162 946 guns Оружие LV|2167 2506 shop 24/7 Emerald|2170 2800 burger Burger Spinybed|2185 1400 cars Автосалон LV [A/B]|2212 2467 fuel АЗС Emerald Isle|2223 -2232 work Грузчики
+2256 2805 work Аренда грузовиков|2260 -67 bar Sobrino de Botin|2262 -2566 work Приём металла|2286 2433 police LVPD|2291 525 pier Причал LV Rockshore|2307 -2413 pier Причал LS Ocean Docks|2309 -1642 bar Бар Grove Street
+2326 2115 casino Казино 4 дракона|2332 64 guns Оружие Palomino|2371 2165 casino Казино Калигула|2391 2045 chicken Cluckin' Old Venturas|2397 -1897 chicken Cluckin' Willowfield|2398 -1979 guns Оружие Ghetto|2415 -1514 chicken Cluckin' East LS
+2419 -1218 bar Pig Pen|2447 -1465 work Угонщики|2471 2035 burger Burger Old Venturas|2474 1230 bar Amnesia|2497 -1668 gang Grove Street|2537 2086 guns Оружие LV-North|2600 -2231 port Порт LS|2606 2800 sport Пейнтбол|2626 1093 fuel АЗС Julius
+2636 -2005 gang The Ballas|2642 1196 news LV News|2672 1130 shop 24/7 Julius|2719 -2455 army Склад армии LS|2781 -1605 gang Los Santos Vagos|2818 1292 station Вокзал LV|2843 2415 chicken Cluckin' Creek|2884 2457 shop 24/7 Creek
+]]):gmatch("(%-?%d+) (%-?%d+) (%a+) ([^|\n]+)") do
+	nav.places[#nav.places + 1] = { x = tonumber(x), y = tonumber(y), kind = kind, name = name }
+end
+
+-- Слова, по которым ищут место: название, вид и город
+function nav.words(place)
+	if place.words then return place.words end
+	local city = not place.x and "" or place.x < -1200 and place.y > -1200 and place.y < 1700 and "sf сф сан фиерро san fierro" or place.x > 870 and place.y > 590 and "lv лв лас вентурас las venturas" or place.x > 44 and place.y < -850 and "ls лс лос сантос los santos" or ""
+	place.words = " "..lower(place.name):gsub("[%[%]%(%):/]", " ").." "..lower(place.name).." "..(nav.kinds[place.kind] or "")..(place.more or "").." "..city
+	if not place.x then -- город виден только из названия: [LS], LS Bank, Склад ЛС
+		for _, v in ipairs({ { "ls", "лс", "лос сантос los santos" }, { "sf", "сф", "сан фиерро san fierro" }, { "lv", "лв", "лас вентурас las venturas" } }) do
+			if (place.words.." "):find(" "..v[1].." ", 1, true) or (place.words.." "):find(" "..v[2].." ", 1, true) then place.words = place.words.." "..table.concat(v, " ") end
+		end
+	end
+	if not place.kind:find("bank") and lower(place.name):find("bank", 1, true) then place.words = place.words.." "..nav.kinds.bank end
+	place.words = place.words:gsub("([\208\209][\128-\191])e", "%1е") -- сервер пишет «Приeм» с латинской e
+	return place.words
+end
+
+-- Места, где у каждого слова запроса есть свое начало слова. Ближние сверху
+function nav.find(text, x, y)
+	local found, want = {}, {}
+	for word in lower(text):gsub("ё", "е"):gmatch("%S+") do want[#want + 1] = " "..word end
+	local function look(place)
+		local words = nav.words(place):gsub("ё", "е")
+		for _, word in ipairs(want) do if not words:find(word, 1, true) then return end end
+		found[#found + 1] = { place = place, far = x and place.x and sqrt((place.x - x) ^ 2 + (place.y - y) ^ 2) }
+	end
+	for _, mark in ipairs(map.marks) do look({ x = mark.x, y = mark.y, name = mark.name, kind = "mark" }) end
+	for _, place in ipairs(nav.gpsList.places) do look(place) end
+	for _, place in ipairs(nav.places) do if not place.twin then look(place) end end
+	table.sort(found, function(a, b)
+		if a.far ~= b.far then return (a.far or 1e9) < (b.far or 1e9) end
+		return a.place.name < b.place.name
+	end)
+	return found
+end
+
+---- Дороги. Игра хранит их в 64 файлах внутри models\gta3.img: точки, связи между ними и число полос в каждую сторону
+
+-- Читает файлы по одному: работает внутри сопрограммы, yield отдает кадр игре
+function nav.read()
+	local files, folder = {}, getGameDirectory()
+	local img = io.open(folder.."\\models\\gta3.img", "rb")
+	if img then
+		if img:read(4) == "VER2" then
+			local function u32(s, at) local a, b, c, d = s:byte(at, at + 3) return a + b * 256 + c * 65536 + d * 16777216 end
+			local list = img:read(u32(img:read(4), 1) * 32)
+			local low = list:lower()
+			for a = 0, 63 do
+				local at = low:find("nodes"..a..".dat\0", 1, true)
+				if at and (at - 9) % 32 == 0 then
+					img:seek("set", u32(list, at - 8) * 2048)
+					files[a] = img:read((list:byte(at - 4) + list:byte(at - 3) * 256) * 2048)
+				end
+				if a % 4 == 3 then coroutine.yield() end
+			end
+		end
+		img:close()
+	end
+	for a = 0, 63 do
+		if not files[a] then
+			local f = assert(io.open(folder.."\\data\\Paths\\NODES"..a..".DAT", "rb"), "no roads "..a)
+			files[a] = f:read("*a")
+			f:close()
+		end
+	end
+	return files
+end
+
+function nav.load()
+	local files, base, count, head = nav.read(), {}, 0, {}
+	for a = 0, 63 do
+		local h = ffi.cast("const int*", files[a])
+		head[a] = { nodes = h[0], cars = h[1], navi = h[3], links = h[4] }
+		assert(#files[a] >= 20 + h[0] * 28 + h[3] * 14 + h[4] * 7 + 768, "roads "..a)
+		base[a], count = count, count + h[1]
+	end
+	local r = { n = count, base = base, head = head, x = ffi.new("float[?]", count), y = ffi.new("float[?]", count), z = ffi.new("float[?]", count), first = ffi.new("int[?]", count + 1) }
+	local max = 0
+	for a = 0, 63 do max = max + head[a].links end
+	r.to, r.from, r.back, r.len, r.lanes, r.side, r.k = ffi.new("int[?]", max), ffi.new("int[?]", max), ffi.new("int[?]", max), ffi.new("float[?]", max), ffi.new("uint8_t[?]", max), ffi.new("float[?]", max), ffi.new("float[?]", max)
+	local function i16(p, at) return ffi.cast("const int16_t*", p + at)[0] end
+	local function u16(p, at) return ffi.cast("const uint16_t*", p + at)[0] end
+	local function u32(p, at) return ffi.cast("const uint32_t*", p + at)[0] end
+	local raw = {}
+	for a = 0, 63 do
+		raw[a] = ffi.cast("const uint8_t*", files[a])
+		for i = 0, head[a].cars - 1 do
+			local p, v = raw[a] + 20 + i * 28, base[a] + i
+			r.x[v], r.y[v], r.z[v] = i16(p, 8) / 8, i16(p, 10) / 8, i16(p, 12) / 8
+		end
+	end
+	local e = 0
+	for a = 0, 63 do
+		local h, file = head[a], raw[a]
+		local links = 20 + h.nodes * 28 + h.navi * 14
+		local navis = links + h.links * 4 + 768
+		for i = 0, h.cars - 1 do
+			local p, v = file + 20 + i * 28, base[a] + i
+			r.first[v] = e
+			local flags, start = u32(p, 24), u16(p, 16)
+			local boat = floor(flags / 128) % 2 == 1
+			for l = start, start + (boat and 0 or flags % 16) - 1 do
+				local ta, tn, n = u16(file, links + l * 4), u16(file, links + l * 4 + 2), u16(file, navis + l * 2)
+				local na, ni = floor(n / 1024), n % 1024
+				if ta < 64 and tn < head[ta].cars and ni < head[na].navi then
+					local q, w = raw[na] + 20 + head[na].nodes * 28 + ni * 14, base[ta] + tn
+					local two = u32(raw[ta] + 20 + tn * 28, 24)
+					local dx, dy, lane = r.x[w] - r.x[v], r.y[w] - r.y[v], u32(q, 10)
+					local toward = ffi.cast("const int8_t*", q + 8)
+					-- первое число полос - в сторону стрелки навигационной точки, второе - навстречу ей
+					local same, other = floor(lane / 256) % 8, floor(lane / 2048) % 8
+					if toward[0] * dx + toward[1] * dy < 0 then same, other = other, same end
+					if same == 0 and other == 0 then same, other = 1, 1 end
+					if floor(two / 128) % 2 == 0 then
+						r.to[e], r.from[e], r.len[e], r.lanes[e] = w, v, sqrt(dx * dx + dy * dy), same
+						r.side[e] = other > 0 and same * 2.5 + lane % 256 / 16 or 0 -- насколько правее середины дороги ехать
+						r.k[e] = floor(two / 8192) % 2 == 1 and 0.8 or floor(two / 256) % 2 == 1 and 1.6 or 1 -- трасса быстрее, проселок медленнее
+						e = e + 1
+					end
+				end
+			end
+		end
+		if a % 8 == 7 then coroutine.yield() end
+	end
+	r.first[count], r.e = e, e
+	for i = 0, e - 1 do
+		r.back[i] = -1
+		for f = r.first[r.to[i]], r.first[r.to[i] + 1] - 1 do if r.to[f] == r.from[i] then r.back[i] = f end end
+	end
+	r.cost, r.seen, r.prev = ffi.new("float[?]", e), ffi.new("int[?]", e), ffi.new("int[?]", e)
+	r.run = 0
+	nav.connect(r)
+	nav.roads = r
+	return r
+end
+
+-- Отмечает дороги, с которых по правилам можно попасть на все остальные и обратно. Дворы с въездом только по встречной сюда не входят
+function nav.connect(r)
+	local function spread(start, forward)
+		local reach, queue, at = ffi.new("uint8_t[?]", r.n), { start }, 1
+		reach[start] = 1
+		while queue[at] do
+			local v = queue[at]
+			at = at + 1
+			for e = r.first[v], r.first[v + 1] - 1 do
+				local w, way = r.to[e], forward and e or r.back[e]
+				if way >= 0 and r.lanes[way] > 0 and reach[w] == 0 then
+					reach[w] = 1
+					queue[#queue + 1] = w
+				end
+			end
+		end
+		return reach
+	end
+	r.main = ffi.new("uint8_t[?]", r.e)
+	for try = 0, 9 do
+		local start, count = floor(r.n * (try + 0.5) / 10), 0
+		local out = spread(start, true)
+		coroutine.yield()
+		local back = spread(start, false)
+		coroutine.yield()
+		for e = 0, r.e - 1 do
+			local v, w = r.from[e], r.to[e]
+			r.main[e] = r.lanes[e] > 0 and out[v] + back[v] + out[w] + back[w] == 4 and 1 or 0
+			count = count + r.main[e]
+		end
+		if count > r.e / 2 then return end
+	end
+end
+
+-- Куски дорог рядом с местом: { e, t - место на куске от 0 до 1, d - сколько до него, left - место слева от дороги }
+function nav.near(x, y, z, any)
+	local r, found, best = nav.roads, {}, 1e9
+	local function check(a)
+		local first, last = r.base[a], r.base[a] + r.head[a].cars
+		for e = r.first[first], r.first[last] - 1 do
+			if r.lanes[e] > 0 and (any or r.main[e] == 1) then
+				local v, w = r.from[e], r.to[e]
+				local ax, ay = r.x[v], r.y[v]
+				local dx, dy, len = r.x[w] - ax, r.y[w] - ay, r.len[e]
+				local t = len > 0 and math.max(0, math.min(1, ((x - ax) * dx + (y - ay) * dy) / (len * len))) or 0
+				local px, py = x - ax - dx * t, y - ay - dy * t
+				local d = sqrt(px * px + py * py)
+				if z then d = d + math.max(0, abs(r.z[v] + (r.z[w] - r.z[v]) * t - z) - 4) * 3 end -- мост над дорогой - другая дорога
+				if d < best + 12 then
+					if d < best then best = d end
+					found[#found + 1] = { e = e, t = t, d = d, left = dx * py - dy * px > 0 }
+				end
+			end
+		end
+	end
+	local cx, cy = math.max(0, math.min(7, floor((x + 3000) / 750))), math.max(0, math.min(7, floor((y + 3000) / 750)))
+	for reach = 1, 7 do
+		for ay = math.max(0, cy - reach), math.min(7, cy + reach) do
+			for ax = math.max(0, cx - reach), math.min(7, cx + reach) do
+				if reach == 1 or abs(ax - cx) == reach or abs(ay - cy) == reach then check(ay * 8 + ax) end
+			end
+		end
+		if best < reach * 750 - 375 then break end
+	end
+	local near = {}
+	for _, v in ipairs(found) do if v.d < best + 12 then near[#near + 1] = v end end
+	if best > 400 and not any then return nav.near(x, y, z, true) end -- остров или сельская дорога без связи с остальными
+	return near
+end
+
+-- Самый дешевый путь. Идем по кускам дорог, а не по точкам: так видно развороты. wrong - разрешить встречку, если иначе никак.
+-- hx, hy - куда смотрит машина. Возвращает список кусков и места на первом и последнем
+function nav.path(starts, goals, hx, hy, tx, ty, wrong)
+	local r = nav.roads
+	r.run = r.run + 1
+	local run, heap, where, size, turns = r.run, {}, {}, 0, 0
+	local to, from, x, y, len, lanes, first, k, cost, seen, prev = r.to, r.from, r.x, r.y, r.len, r.lanes, r.first, r.k, r.cost, r.seen, r.prev
+	local function push(f, e)
+		size = size + 1
+		local i = size
+		while i > 1 do
+			local up = floor(i / 2)
+			if heap[up] <= f then break end
+			heap[i], where[i] = heap[up], where[up]
+			i = up
+		end
+		heap[i], where[i] = f, e
+	end
+	local function pop()
+		local f, e, lf, le = heap[1], where[1], heap[size], where[size]
+		size = size - 1
+		local i = 1
+		while true do
+			local d = i * 2
+			if d > size then break end
+			if d < size and heap[d + 1] < heap[d] then d = d + 1 end
+			if heap[d] >= lf then break end
+			heap[i], where[i] = heap[d], where[d]
+			i = d
+		end
+		if size > 0 then heap[i], where[i] = lf, le end
+		return f, e
+	end
+	local function guess(e) local dx, dy = x[to[e]] - tx, y[to[e]] - ty return sqrt(dx * dx + dy * dy) * 0.8 end
+	local goal, best, last, direct = {}, 1e18, nil, nil
+	for _, g in ipairs(goals) do
+		local two = r.back[g.e] >= 0 and lanes[r.back[g.e]] > 0
+		goal[g.e] = { t = g.t, cost = g.d * 3 + (two and g.left and 80 or 0) } -- лучше подъехать по своей стороне
+	end
+	for _, s in ipairs(starts) do
+		local e = s.e
+		local dot = hx and len[e] > 0 and (hx * (x[to[e]] - x[from[e]]) + hy * (y[to[e]] - y[from[e]])) / len[e] or 1
+		local c = s.d * 3 + (dot < -0.2 and 500 or dot < 0.5 and 40 or 0)
+		local g = goal[e]
+		if g and g.t >= s.t then
+			local all = c + (g.t - s.t) * len[e] * k[e] + g.cost
+			if all < best then best, last, direct = all, e, s end
+		end
+		c = c + (1 - s.t) * len[e] * k[e]
+		if seen[e] ~= run or c < cost[e] then
+			seen[e], cost[e], prev[e] = run, c, -1
+			push(c + guess(e), e)
+		end
+	end
+	local done = {}
+	while size > 0 do
+		local f, e = pop()
+		if f >= best then break end
+		if not done[e] then
+			done[e] = true
+			turns = turns + 1
+			if turns % 2500 == 0 then coroutine.yield() end
+			local v, u, c = to[e], from[e], cost[e]
+			local dx, dy, l = x[v] - x[u], y[v] - y[u], len[e]
+			for n = first[v], first[v + 1] - 1 do
+				if (lanes[n] > 0 or wrong) and not done[n] then
+					local step, w = len[n] * k[n], to[n]
+					local extra = 0
+					if lanes[n] == 0 then extra = 200 + step * 8 end
+					if w == u then extra = extra + (first[v + 1] - first[v] == 1 and 60 or 600) -- разворот: в тупике можно, на дороге - в последнюю очередь
+					elseif l > 0 and len[n] > 0 then
+						local ex, ey = x[w] - x[v], y[w] - y[v]
+						if (dx * ex + dy * ey) / (l * len[n]) < 0.5 then extra = extra + (dx * ey - dy * ex > 0 and 25 or 12) end -- левый поворот дольше правого
+					end
+					local g = goal[n]
+					if g then
+						local all = c + extra + step * g.t + g.cost
+						if all < best then best, last, direct = all, n, nil r.before = e end
+					end
+					local now = c + step + extra
+					if seen[n] ~= run or now < cost[n] then
+						seen[n], cost[n], prev[n] = run, now, e
+						push(now + guess(n), n)
+					end
+				end
+			end
+		end
+	end
+	if not last then return end
+	if direct then return { last }, direct.t, goal[last].t, best end
+	local path, e = { last }, r.before
+	while e >= 0 do
+		table.insert(path, 1, e)
+		e = prev[e]
+		if #path > 5000 then return end
+	end
+	local t = 0
+	for _, s in ipairs(starts) do if s.e == path[1] then t = s.t end end
+	return path, t, goal[last].t, best
+end
+
+-- Линия по своей полосе: точки { x, y, s - сколько метров от начала } и повороты { s, kind }
+function nav.line(path, ts, tg)
+	local r, points, total = nav.roads, {}, 0
+	local function add(x, y, node)
+		local last = points[#points]
+		if last then
+			local step = sqrt((x - last.x) ^ 2 + (y - last.y) ^ 2)
+			if step < 0.5 and not node then return end
+			total = total + step
+		end
+		points[#points + 1] = { x = x, y = y, s = total, node = node }
+	end
+	local function dir(e)
+		local v, w, l = r.from[e], r.to[e], r.len[e]
+		if l <= 0 then return 0, 0 end
+		return (r.x[w] - r.x[v]) / l, (r.y[w] - r.y[v]) / l
+	end
+	local function on(e, t)
+		local dx, dy = dir(e)
+		local v = r.from[e]
+		add(r.x[v] + dx * r.len[e] * t + dy * r.side[e], r.y[v] + dy * r.len[e] * t - dx * r.side[e])
+	end
+	on(path[1], ts)
+	for i = 1, #path - 1 do
+		local a, b, v = path[i], path[i + 1], r.to[path[i]]
+		local ax, ay = dir(a)
+		local bx, by = dir(b)
+		local sa, sb, dot, x, y = r.side[a], r.side[b], ax * bx + ay * by, r.x[v], r.y[v]
+		if r.to[b] == r.from[a] or dot < -0.6 then -- разворот
+			add(x + ay * sa, y - ax * sa)
+			add(x + by * sb, y - bx * sb, r.to[b] == r.from[a] and "uturn" or r.first[v + 1] - r.first[v])
+		else
+			local m = math.max(0.5, 1 + dot)
+			add(x + (ay * sa + by * sb) / m, y - (ax * sa + bx * sb) / m, r.first[v + 1] - r.first[v])
+		end
+	end
+	on(path[#path], tg)
+	local turns = {}
+	local function back(i, far) local s = points[i].s while i > 1 and s - points[i].s < far do i = i - 1 end return points[i] end
+	local function ahead(i, far) local s = points[i].s while i < #points and points[i].s - s < far do i = i + 1 end return points[i] end
+	for i = 2, #points - 1 do
+		local p = points[i]
+		if p.node == "uturn" then
+			turns[#turns + 1] = { s = p.s, kind = "uturn", angle = 3 }
+		elseif p.node and p.node >= 3 then
+			local a, b = back(i, 20), ahead(i, 20)
+			local ax, ay, bx, by = p.x - a.x, p.y - a.y, b.x - p.x, b.y - p.y
+			local angle = math.atan2(ax * by - ay * bx, ax * bx + ay * by)
+			if abs(angle) > 0.7 then
+				local last, turn = turns[#turns], { s = p.s, kind = abs(angle) > 2.6 and "uturn" or angle > 0 and "left" or "right", angle = abs(angle) }
+				if last and p.s - last.s < 35 then -- один большой перекресток из нескольких точек
+					if turn.angle > last.angle then turn.s = last.s turns[#turns] = turn end
+				else turns[#turns + 1] = turn end
+			end
+		end
+	end
+	return points, turns, total
+end
+
+---- Цель
+
+function nav.metres(far)
+	if far < 1000 then return L"nav_m":format(math.max(0, floor(far / 10 + 0.5) * 10)) end
+	return L"nav_km":format(far / 1000)
+end
+
+-- Метка на карте игры - одна, поэтому место из поиска ставит ее же
+function nav.go(x, y, name)
+	nav.named = { x = x, y = y, name = name }
+	if not pcall(placeWaypoint, x, y, 0) then return false end
+	nav.askedAt = nil
+	nav.aim({ x = x, y = y, name = name, kind = "point" })
+	nav.placedAt = os.clock()
+	chat(L(nav.on and "nav_going" or "marks_going"):format(name))
+	return true
+end
+
+function nav.aim(target)
+	nav.target, nav.route, nav.job, nav.lostAt, nav.failed = target, nil, nil, nil, nil
+	nav.builtAt = nil
+end
+
+function nav.stop()
+	local now, point = nav.target, nav.point
+	if now and now.kind == "point" then
+		pcall(removeWaypoint)
+		if point and abs(point.x - now.x) + abs(point.y - now.y) < 40 then nav.point = nil end -- метка GPS сервера на том же месте
+	else nav.point = nil end
+	nav.named, nav.placedAt = nil, nil
+	nav.aim(nil)
+end
+
+-- Чекпоинты сервера: 107 и 38 ставят обычный и гоночный, 37 и 39 убирают. Их видят и другие скрипты, поэтому чтение возвращаем в начало
+nav.rpc = { [107] = 0, [38] = 1, [37] = false, [39] = false }
+function nav.onRpc(id, stream)
+	local skip = nav.rpc[id]
+	if not skip then
+		if nav.point and nav.point.rpc == (id == 37 and 107 or 38) then nav.point = nil end
+		return
+	end
+	if skip == 1 then raknetBitStreamReadInt8(stream) end
+	local x, y = raknetBitStreamReadFloat(stream), raknetBitStreamReadFloat(stream)
+	raknetBitStreamResetReadPointer(stream)
+	if x and y and abs(x) <= 3000 and abs(y) <= 3000 then 
+		local point = { x = x, y = y, kind = "server", rpc = id }
+		local before = nav.point
+		nav.point = point
+		local hide, name = nav.gpsList.marked(x, y)
+		point.name = name
+		if hide then nav.point = before return false end
+	else nav.point = nil end
+end
+
+-- Раз в полсекунды: куда сейчас ведем. Метка игрока важнее чекпоинта
+function nav.watch()
+	if nav.askedAt and os.clock() - nav.askedAt < 0.5 then return end
+	nav.askedAt = os.clock()
+	local ok, has, x, y = pcall(getTargetBlipCoordinates)
+	local now = nav.target
+	if ok and has and x and abs(x) <= 3000 and abs(y) <= 3000 then
+		if not now or now.kind ~= "point" or abs(now.x - x) + abs(now.y - y) > 40 then
+			if nav.placedAt and os.clock() - nav.placedAt < 1 then return end -- игра еще ставит нашу метку
+			local own = nav.named
+			nav.aim({ x = x, y = y, kind = "point", name = own and abs(own.x - x) + abs(own.y - y) < 40 and own.name or nil })
+		end
+		return
+	end
+	if now and now.kind == "point" and nav.placedAt and os.clock() - nav.placedAt < 1 then return end
+	local point = nav.server and nav.point or nil
+	if point and (not now or now.kind ~= "server" or now.x ~= point.x or now.y ~= point.y) then return nav.aim({ x = point.x, y = point.y, kind = "server", name = point.name }) end
+	if not point and now then nav.aim(nil) end
+end
+
+-- Машина или игрок: место и куда смотрит
+function nav.me()
+	local ok, x, y, z, heading, car, speed = pcall(function()
+		if getActiveInterior() ~= 0 then return end
+		local car = isCharInAnyCar(PLAYER_PED) and storeCarCharIsInNoSave(PLAYER_PED)
+		local x, y, z = getCharCoordinates(PLAYER_PED)
+		return x, y, z, car and getCarHeading(car) or getCharHeading(PLAYER_PED), car and true, car and getCarSpeed(car) or 0
+	end)
+	if not ok or not x or abs(x) > 3000 or abs(y) > 3000 then return end
+	heading = math.rad(heading)
+	return { x = x, y = y, z = z, hx = -math.sin(heading), hy = math.cos(heading), car = car, speed = speed }
+end
+
+-- Считаем маршрут по частям, кадр за кадром. Потоки MoonLoader здесь не нужны
+function nav.build(me)
+	local target = nav.target
+	nav.builtAt = os.clock()
+	nav.job = coroutine.create(function()
+		if not nav.roads then nav.load() end
+		local starts, goals = nav.near(me.x, me.y, me.z), nav.near(target.x, target.y)
+		if #starts == 0 or #goals == 0 then return end
+		local hx, hy = me.car and me.hx or nil, me.car and me.hy or nil
+		local path, ts, tg = nav.path(starts, goals, hx, hy, target.x, target.y)
+		if not path then path, ts, tg = nav.path(starts, goals, hx, hy, target.x, target.y, true) end
+		if not path then return end
+		local points, turns, total = nav.line(path, ts, tg)
+		return { points = points, turns = turns, total = total, at = 1, s = 0 }
+	end)
+end
+
+-- Где игрок на линии: смотрим только вперед и чуть назад, чтобы на развязке не перескочить
+function nav.progress(route, me)
+	local best, at, s, hx, hy = 1e9, route.at, route.s, 0, 0
+	for i = math.max(1, route.at - 2), #route.points - 1 do
+		local a, b = route.points[i], route.points[i + 1]
+		if a.s > route.s + 400 then break end
+		local dx, dy, len = b.x - a.x, b.y - a.y, b.s - a.s
+		if len > 0 then
+			local t = math.max(0, math.min(1, ((me.x - a.x) * dx + (me.y - a.y) * dy) / (len * len)))
+			local d = sqrt((me.x - a.x - dx * t) ^ 2 + (me.y - a.y - dy * t) ^ 2)
+			if d < best - 0.5 then best, at, s, hx, hy = d, i, a.s + len * t, dx / len, dy / len end
+		end
+	end
+	route.at, route.s = at, s
+	return best, me.hx * hx + me.hy * hy
+end
+
+function nav.tick()
+	nav.gpsList.tick()
+	nav.watch()
+	local target = nav.target
+	if not target or not nav.on or nav.failed then nav.job = nil return end
+	local me = nav.me()
+	if not me then return end
+	local far = sqrt((target.x - me.x) ^ 2 + (target.y - me.y) ^ 2)
+	if far < 25 and target.kind == "point" then
+		if nav.named then chat(L"nav_here":format(nav.named.name)) end
+		return nav.stop()
+	end
+	if nav.job then
+		local ok, route = coroutine.resume(nav.job)
+		if not ok then
+			log("Навигатор: "..tostring(route))
+			nav.job, nav.failed = nil, true
+		elseif coroutine.status(nav.job) == "dead" then
+			nav.job = nil
+			if route then nav.route, nav.lostAt = route, nil else nav.failed = not nav.route end
+		end
+		return
+	end
+	local route = nav.route
+	if not route then return nav.build(me) end
+	local off, dot = nav.progress(route, me)
+	-- съехал с маршрута или едет навстречу ему: через две секунды строим заново
+	if off > 45 or me.car and me.speed > 5 and off < 45 and dot < -0.5 then
+		nav.lostAt = nav.lostAt or os.clock()
+		if os.clock() - nav.lostAt > 2 and os.clock() - nav.builtAt > 4 then nav.build(me) end
+	else nav.lostAt = nil end
+end
+
+---- Большая мини-карта
+
+-- Во сколько раз увеличить мини-карту в этом кадре
+function nav.zoom()
+	local now = os.clock()
+	local step = math.min(0.1, now - (nav.zoomAt or now)) * 5
+	nav.zoomAt = now
+	nav.t = nav.big and math.min(1, nav.t + step) or math.max(0, nav.t - step)
+	local t = nav.t * nav.t * (3 - 2 * nav.t)
+	nav.range(t)
+	return 1 + (nav.size - 1) * t
+end
+
+-- Игра сама решает, сколько метров видно вокруг: от 180 до 350. Сразу после этого решения ставим свое число
+function nav.range(t)
+	local CALL, CODE = 0x586C9F, "\232\236\166\235\255"
+	local function bytes(at) local s = {} for i = 0, 4 do s[#s + 1] = string.char(memory.getuint8(at + i, true)) end return table.concat(s) end
+	local function put(at, data) for i = 1, 5 do memory.setuint8(at + i - 1, data:byte(i), true) end end
+	if t == 0 then
+		if nav.patch then
+			if bytes(CALL) == nav.patch then put(CALL, CODE) end
+			nav.patch = nil
+		end
+		return
+	end
+	if nav.patch == nil and not nav.foreign then
+		if bytes(CALL) ~= CODE then nav.foreign = true return end -- другая версия игры или чужая правка: меняем только размер
+		if not nav.code then
+			local page = ffi.C.VirtualAlloc(nil, 4096, 0x3000, 0x40)
+			if page == nil then nav.foreign = true return end
+			nav.code = tonumber(ffi.cast("uintptr_t", page))
+		end
+		local function dword(v) return ffi.string(ffi.new("unsigned int[1]", v % 2 ^ 32), 4) end
+		nav.from = memory.getfloat(0xBA8314, true)
+		if not (nav.from >= 100 and nav.from <= 400) then nav.from = 180 end
+		-- mov [0xBA8314], число / jmp в функцию, которую игра вызывала здесь
+		local code = "\199\5"..dword(0xBA8314)..ffi.string(ffi.new("float[1]", nav.from), 4).."\233"..dword(0x441390 - (nav.code + 15))
+		ffi.copy(ffi.cast("void*", nav.code), code, #code)
+		nav.patch = "\232"..dword(nav.code - (CALL + 5))
+		put(CALL, nav.patch)
+	end
+	if nav.patch then ffi.cast("float*", nav.code + 6)[0] = nav.from + (340 - nav.from) * t end
+end
+
+-- Клавиша. true - нажатие наше. Выбор клавиши идет в меню, как у самого меню
+function nav.press(message, key, info)
+	if message == 0x101 and key == 0x1B and nav.escape then nav.escape = false return true end
+	if message ~= 0x100 then return false end
+	if not window.v then nav.waiting = false end
+	if nav.waiting then
+		nav.escape = key == 0x1B
+		nav.bad = not nav.escape and (not hotkey.names[key] or key == hotkey.key)
+		if not nav.escape and not nav.bad then nav.key = key settings.changed() end
+		nav.waiting = nav.bad
+		return true
+	end
+	if not nav.key or key ~= nav.key or key == hotkey.key or info and floor(info / 2 ^ 30) % 2 == 1 then return false end
+	if window.v or not isSampAvailable() or isPauseMenuActive() or sampIsDialogActive() or sampIsChatInputActive() then return false end
+	nav.big = not nav.big
+	return true
+end
+
+---- Рисование на мини-карте
+
+-- Часть отрезка внутри мини-карты. Координаты мини-карты: от -1 до 1, 0 - игрок
+function nav.clip(ax, ay, bx, by, square)
+	local dx, dy, from, to = bx - ax, by - ay, 0, 1
+	if square then
+		for _, v in ipairs({ { -dx, ax + 1 }, { dx, 1 - ax }, { -dy, ay + 1 }, { dy, 1 - ay } }) do
+			if v[1] == 0 then
+				if v[2] < 0 then return end
+			else
+				local t = v[2] / v[1]
+				if v[1] < 0 then from = math.max(from, t) else to = math.min(to, t) end
+			end
+		end
+	else
+		local a, b, c = dx * dx + dy * dy, ax * dx + ay * dy, ax * ax + ay * ay - 1
+		if a == 0 then return end
+		local d = b * b - a * c
+		if d <= 0 then return end
+		d = sqrt(d)
+		from, to = math.max(from, (-b - d) / a), math.min(to, (-b + d) / a)
+	end
+	if from >= to then return end
+	return ax + dx * from, ay + dy * from, ax + dx * to, ay + dy * to
+end
+
+function nav.radar()
+	if memory.getuint8(0xBA6769, true) == 0 or memory.getuint8(0xBA676C, true) ~= 0 then return end -- игрок скрыл мини-карту
+	local w, h = getScreenResolution()
+	local range = memory.getfloat(0xBA8314, true)
+	if not range or range < 10 then return end
+	return { x = memory.getfloat(0x858A10, true) * w / 640, y = h - memory.getfloat(0x866B70, true) * h / 448, w = memory.getfloat(0x866B78, true) * w / 640, h = memory.getfloat(0x866B74, true) * h / 448,
+		ox = memory.getfloat(0xBAA248, true), oy = memory.getfloat(0xBAA24C, true), cos = memory.getfloat(0xBA8308, true), sin = memory.getfloat(0xBA830C, true), range = range, screen = h }
+end
+
+function nav.segments(r, route, me)
+	local list, square = {}, map.form == "square"
+	local function to(x, y)
+		local dx, dy = (x - r.ox) / r.range, (y - r.oy) / r.range
+		return r.sin * dy + r.cos * dx, r.cos * dy - r.sin * dx
+	end
+	local last, a, b = nil, route.points[route.at], route.points[route.at + 1]
+	local function add(x, y, thin)
+		local px, py = to(x, y)
+		if last then
+			local ax, ay, bx, by = nav.clip(last[1], last[2], px, py, square)
+			if ax then list[#list + 1] = { r.x + (1 + ax) * r.w / 2, r.y + (1 - ay) * r.h / 2, r.x + (1 + bx) * r.w / 2, r.y + (1 - by) * r.h / 2, thin } end
+		end
+		last = { px, py }
+	end
+	if b then
+		local t = b.s > a.s and math.max(0, math.min(1, (route.s - a.s) / (b.s - a.s))) or 0
+		add(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+	end
+	for i = route.at + 1, #route.points do
+		local p = route.points[i]
+		if p.s > route.s + r.range * 6 then return list end
+		add(p.x, p.y)
+	end
+	add(nav.target.x, nav.target.y, true) -- от дороги до самого места
+	return list
+end
+
+function nav.arrow(x, y, size, kind, color)
+	local function line(ax, ay, bx, by) renderDrawLine(x + ax * size, y + ay * size, x + bx * size, y + by * size, math.max(2, size / 7), color) end
+	local m = kind == "left" and -1 or 1
+	if kind == "uturn" then
+		line(0.3, 1, 0.3, 0.15) line(0.3, 0.15, -0.3, 0.15) line(-0.3, 0.15, -0.3, 0.9) line(-0.3, 0.95, -0.55, 0.6) line(-0.3, 0.95, -0.05, 0.6)
+	elseif kind == "straight" then
+		line(0, 1, 0, 0.05) line(0, 0, -0.3, 0.35) line(0, 0, 0.3, 0.35)
+	else
+		line(-0.25 * m, 1, -0.25 * m, 0.35) line(-0.25 * m, 0.35, 0.45 * m, 0.35) line(0.5 * m, 0.35, 0.2 * m, 0.08) line(0.5 * m, 0.35, 0.2 * m, 0.62)
+	end
+end
+
+-- Линия с темной обводкой
+function nav.stroke(list, width)
+	local tint = nav.target.kind == "server" and 0xFFF2C230 or 0xFFB565FF
+	for pass = 1, 2 do
+		for _, v in ipairs(list) do
+			local w = (v[5] and width * 0.5 or width) + (pass == 1 and 2 or 0)
+			local color = pass == 1 and 0xFF1A1024 or tint
+			renderDrawLine(v[1], v[2], v[3], v[4], w, color)
+			if not v[5] then renderDrawPolygon(v[3], v[4], w, w, 8, 0, color) end
+		end
+	end
+end
+
+-- Карта в меню Esc. Меню лежит по адресу 0xBA6748: страница (5 - карта), загружена ли карта, масштаб и центр в точках экрана 640x448
+function nav.pauseMap()
+	if memory.getuint8(0xBA68A5, true) ~= 5 or memory.getuint8(0xBA67C0, true) == 0 then return end
+	local w, h = getScreenResolution()
+	local zoom, ox, oy = memory.getfloat(0xBA67AC, true), memory.getfloat(0xBA67B0, true), memory.getfloat(0xBA67B4, true)
+	if not zoom or not (zoom > 10 and zoom < 5000) then return end
+	return { x = ox * w / 640, y = oy * h / 448, sx = zoom * w / 640 / 2990, sy = zoom * h / 448 / 2990, -- 2990 - число из кода самой игры
+		left = w * 0.09375, right = w * 0.90625, top = h * 60 / 448, bottom = h * 388 / 448, screen = h }
+end
+
+function nav.pauseSegments(m, route)
+	local list, last = {}, nil
+	local cx, cy, rx, ry = (m.left + m.right) / 2, (m.top + m.bottom) / 2, (m.right - m.left) / 2, (m.bottom - m.top) / 2
+	local function add(x, y, thin, must)
+		x, y = m.x + x * m.sx, m.y - y * m.sy
+		if last then
+			if not must and abs(x - last[1]) + abs(y - last[2]) < 3 then return end -- на мелком масштабе соседние точки сливаются
+			local ax, ay, bx, by = nav.clip((last[1] - cx) / rx, (last[2] - cy) / ry, (x - cx) / rx, (y - cy) / ry, true)
+			if ax then list[#list + 1] = { cx + ax * rx, cy + ay * ry, cx + bx * rx, cy + by * ry, thin } end
+		end
+		last = { x, y }
+	end
+	local a, b = route.points[route.at], route.points[route.at + 1]
+	if b then
+		local t = b.s > a.s and math.max(0, math.min(1, (route.s - a.s) / (b.s - a.s))) or 0
+		add(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+	end
+	for i = route.at + 1, #route.points do add(route.points[i].x, route.points[i].y, false, i == #route.points) end
+	add(nav.target.x, nav.target.y, true, true)
+	return list
+end
+
+function nav.drawPause()
+	local m = nav.pauseMap()
+	if not m then return end
+	local target, route = nav.target, nav.route
+	if route then
+		local list = nav.pauseSegments(m, route)
+		nav.stroke(list, math.max(3, m.screen / 300))
+		if not nav.logged then nav.logged = true log(("Навигатор: карта Esc, отрезков %d, масштаб %d"):format(#list, m.sx * 1000)) end
+	end
+	if not route and not nav.failed and not nav.job then return end
+	nav.font = nav.font or renderCreateFont("Arial", math.max(9, floor(m.screen / 90)), 5)
+	local text = route and (target.name or L(target.kind == "server" and "nav_checkpoint" or "nav_mark"))..", "..nav.metres(route.total - route.s) or L(nav.failed and "nav_noroad" or "nav_building")
+	renderFontDrawText(nav.font, u8:decode(text), m.left + 10, m.top + 8, 0xFFFFFFFF)
+end
+
+function nav.draw()
+	local target, route = nav.target, nav.route
+	if not nav.on or not target then return end
+	local me = nav.me()
+	local r = me and nav.radar()
+	if not r then return end
+	if route then nav.stroke(nav.segments(r, route, me), math.max(3, r.screen / 270)) end
+	if not nav.hints then return end
+	nav.font = nav.font or renderCreateFont("Arial", math.max(9, floor(r.screen / 90)), 5)
+	local line, size = renderGetFontDrawHeight(nav.font), r.screen / 32
+	local x, y = r.x, r.y - line * 2 - 14
+	if not route then
+		if nav.failed or nav.job then renderFontDrawText(nav.font, u8:decode(L(nav.failed and "nav_noroad" or "nav_building")), x, y + line, 0xFFFFFFFF) end
+		return
+	end
+	local next
+	for _, turn in ipairs(route.turns) do if turn.s > route.s + 3 then next = turn break end end
+	if next and next.s - route.s > 900 then next = nil end
+	nav.arrow(x + size / 2, y + (line * 2 - size) / 2, size, next and next.kind or "straight", 0xFFFFFFFF)
+	renderFontDrawText(nav.font, u8:decode(next and L("nav_"..next.kind):format(nav.metres(next.s - route.s)) or L"nav_straight"), x + size + 8, y, 0xFFFFFFFF)
+	renderFontDrawText(nav.font, u8:decode((target.name or L(target.kind == "server" and "nav_checkpoint" or "nav_mark"))..", "..nav.metres(route.total - route.s)), x + size + 8, y + line, 0xFFD0D0D0)
+end
+
+-- Пока открыто меню Esc, игра не выполняет основной цикл скриптов, а кадры выводит. Поэтому на паузе и считаем, и рисуем маршрут отсюда
+function nav.paused() return memory.getuint8(0xBA67A4, true) ~= 0 end
+function onD3DPresent()
+	if nav.broken or not nav.on or not isSampAvailable() or not nav.paused() then return end
+	local ok, problem = pcall(function()
+		nav.tick()
+		if nav.target then nav.drawPause() end
+	end)
+	if not ok then nav.broken = true log("Навигатор на карте Esc: "..tostring(problem)) end
+end
+
+do
+---- Места из GPS сервера. Названия лежат в его окнах: «GPS», в нем разделы, в разделах места. Координаты сервер присылает меткой,
+-- только когда место выбрали, поэтому запоминаем их с первого раза. Список хранится в config\ScriptList\gps.txt
+
+local gps = { places = {}, byKey = {}, names = {}, icons = {} }
+nav.gpsList = gps -- job - обход окон или запрос одного места, last - окно GPS, которое сейчас открыто, chosen - что в нем выбрали
+
+function gps.file() return configFolder().."\\ScriptList\\gps.txt" end
+
+-- Строка списка без цвета, номера и расстояния: они меняются, а название нужно узнавать
+function gps.clean(line)
+	line = line:match("^[^\t]*"):gsub("{%x%x%x%x%x%x}", "")
+	line = line:gsub("^%s*[%[%(]?%d+[%]%)%.]%s*", ""):gsub("^[%s%-•»>]+", "")
+	for _, unit in ipairs({ "км", "м" }) do line = line:gsub("%s*[%[%(%-]*%s*%d[%d%.,]*%s*"..unit.."%.?%s*[%]%)]?%s*$", "") end
+	line = line:gsub("[%c|]", " "):gsub("%s+$", "")
+	return line
+end
+
+function gps.items(style, text)
+	local items = {}
+	for line in (text.."\n"):gmatch("([^\n]*)\n") do items[#items + 1] = gps.clean((line:gsub("\r", ""))) end
+	if items[#items] == "" then items[#items] = nil end
+	if style == 5 then table.remove(items, 1) end -- таблица с заголовком: он не выбирается
+	local count = {}
+	for i, name in ipairs(items) do -- одинаковые названия отличаем номером
+		count[name] = (count[name] or 0) + 1
+		if count[name] > 1 then items[i] = name.." ("..count[name]..")" end
+	end
+	return items
+end
+
+function gps.isBack(name) local s = lower(name) return s == "" or s:find("^назад") ~= nil or s:find("^предыдущ") ~= nil or s:find("^отмен") ~= nil or s:find("^закрыть") ~= nil or s:find("^<") ~= nil or s:find("^укажите") ~= nil or s:find("удалить метку", 1, true) ~= nil or s:find("убрать метку", 1, true) ~= nil end
+function gps.isPage(name) local s = lower(name) return s:find("^след") ~= nil or s:find("^дал") ~= nil or s:find("^впер") ~= nil or s:find("страниц", 1, true) ~= nil end
+
+-- Слова вида по названию раздела: «Бензозаправки» найдутся и по слову «азс»
+function gps.similar(section)
+	local best, at = nil, 1e9
+	local stem = lower(section):match("^[\208-\210][\128-\191][\208-\210][\128-\191][\208-\210][\128-\191][\208-\210]?[\128-\191]?")
+	if not stem then return "" end
+	if #stem == 8 and lower(section):find("^бары") then stem = "бар" end
+	for _, words in pairs(nav.kinds) do
+		local i = (" "..words):find(" "..stem, 1, true)
+		if i and i < at then best, at = words, i end
+	end
+	return best or ""
+end
+
+-- path - названия, которые нужно выбрать по порядку, начиная с главного окна
+function gps.add(path, x, y)
+	local key = table.concat(path, "|")
+	local place = gps.byKey[key]
+	if not place then
+		if #gps.places >= 1500 then return end
+		place = { path = path, name = path[#path], kind = "server" }
+		place.more = ""
+		for i = 1, #path - 1 do if not gps.isPage(path[i]) then place.more = place.more.." "..lower(path[i]).." "..gps.similar(path[i]) end end
+		gps.byKey[key] = place
+		place.base = place.name
+		for i = 1, #path - 1 do if not gps.isPage(path[i]) then place.section = path[i] end end
+		-- одно название в разных разделах: «Заправки: Idlewood», «Магазины 24/7: Idlewood»
+		local same = gps.names[place.base]
+		if same then
+			for _, v in ipairs({ place, same }) do if v.section then v.name = v.section..": "..v.base end end
+		else gps.names[place.base] = place end
+		gps.places[#gps.places + 1] = place
+		gps.dirty = true
+	end
+	if x and lower(place.name):find("^ближайш") then x = nil end -- каждый раз другая, запоминать нельзя
+	if x and (place.x ~= x or place.y ~= y) then
+		place.x, place.y, place.words, gps.dirty = x, y, nil, true
+		for _, v in ipairs(nav.places) do if abs(v.x - x) + abs(v.y - y) < 40 then v.twin = true end end -- то же место с нашей карты второй раз не показываем
+	end
+	return place
+end
+
+function gps.load()
+	for line in (readFile(gps.file()) or ""):gmatch("[^\r\n]+") do
+		local at, rest = line:match("^([^|]*)|(.+)$")
+		if rest then
+			local path = {}
+			for name in rest:gmatch("[^|]+") do path[#path + 1] = name end
+			local x, y = at:match("^(%-?[%d%.]+),(%-?[%d%.]+)$")
+			x, y = tonumber(x), tonumber(y)
+			if gps.isBack(path[#path] or "") then gps.skipped = true -- записано прошлой версией
+			elseif x and y and abs(x) <= 3000 and abs(y) <= 3000 then gps.add(path, x, y) else gps.add(path) end
+		end
+	end
+	gps.dirty = nil
+end
+
+function gps.save()
+	gps.dirty = nil
+	local lines = {}
+	for i, v in ipairs(gps.places) do lines[i] = (v.x and ("%.1f,%.1f"):format(v.x, v.y) or "").."|"..table.concat(v.path, "|") end
+	local folder = configFolder().."\\ScriptList"
+	if not doesDirectoryExist(folder) then createDirectory(folder) end
+	local f = io.open(gps.file(), "wb")
+	if f then
+		f:write(table.concat(lines, "\r\n"))
+		f:close()
+	end
+end
+
+---- Обход окон
+
+-- Сколько названий в пути, без переходов на следующую страницу
+function gps.depth(path) local n = 0 for _, name in ipairs(path) do if not gps.isPage(name) then n = n + 1 end end return n end
+
+-- Это оказался раздел, а не место
+function gps.drop(path)
+	local place = gps.byKey[table.concat(path, "|")]
+	if not place then return end
+	gps.byKey[table.concat(path, "|")], gps.dirty = nil, true
+	if gps.names[place.base] == place then gps.names[place.base] = nil end
+	for i, v in ipairs(gps.places) do if v == place then table.remove(gps.places, i) break end end
+end
+
+local function joined(path, name)
+	local new = { unpack(path) }
+	new[#new + 1] = name
+	return new
+end
+
+-- Забрать все названия: главное окно, потом каждый раздел
+function gps.scan()
+	if gps.job then return end
+	if nav.point then return chat(L"gps_work") end -- сервер может заменить чекпоинт работы своей меткой
+	gps.job = { kind = "scan", queue = { {} }, walk = {}, step = 0, state = "send", time = 0, tries = 0, done = 0, seen = {}, groups = {} }
+	gps.job.walk = table.remove(gps.job.queue, 1)
+	chat(L"gps_started")
+end
+
+-- Попросить у сервера метку одного места
+function gps.ask(place)
+	gps.job = { kind = "ask", place = place, queue = {}, walk = place.path, step = 0, state = "send", time = 0, tries = 0, done = 0 }
+	chat(L"gps_asking":format(place.name))
+end
+
+function gps.finish(text)
+	local job = gps.job
+	gps.job, gps.last, gps.chosen = nil, nil, nil
+	if gps.dirty then gps.save() end
+	nav.foundAt = nil
+	if text then chat(text) end
+	return job
+end
+
+-- Этот путь пройден, берем следующий
+function gps.nextWalk(now)
+	local job = gps.job
+	job.done = job.done + 1
+	if job.kind == "ask" then return gps.finish(L"gps_nomark") end
+	if #job.queue == 0 or job.done > 250 then
+		if #gps.places == 0 then return gps.finish(L"gps_empty") end
+		return gps.finish(L"gps_done":format(#gps.places))
+	end
+	job.walk, job.step, job.state, job.time, job.tries = table.remove(job.queue, 1), 0, "send", now + 1.3, 0 -- чаще сервер сочтет флудом
+end
+
+-- Сервер написал в чат «Название» отмечено на карте красной меткой. Расстояние: 900 м. Ставит он ее значком, а значков на карте много:
+-- нужный узнаем по расстоянию
+function gps.hear(text)
+	local name, far, unit = text:gsub("{%x%x%x%x%x%x}", ""):match("«(.-)» отмечен%S* на карте.-Расстояние:%s*([%d%.]+)%s*(%S*)")
+	far = tonumber(far)
+	if far then gps.said = { name = name, far = unit:find("^км") and far * 1000 or far, at = os.clock() } end
+end
+
+-- Сообщение и значок уже пришли: x, y места. Второе значение - точно ли это оно
+function gps.match(said)
+	local x, y = map.where()
+	local best, off
+	for _, v in ipairs(gps.icons) do
+		local miss = x and abs(sqrt((v.x - x) ^ 2 + (v.y - y) ^ 2) - said.far)
+		if miss and said.at - v.at < 1.5 and miss < math.max(30, said.far * 0.02) and (not off or miss <= off) then best, off = v, miss end
+	end
+	if best then return best, true end
+	return #gps.icons == 1 and gps.icons[1] or nil, false
+end
+
+function gps.answer(said)
+	local icon, sure = gps.match(said)
+	local job, chosen = gps.job, gps.chosen
+	if job and job.kind == "scan" then
+		if job.state == "wait" and job.step > 0 and job.step == #job.walk then
+			if icon and sure then job.markX, job.markY = icon.x, icon.y end
+			job.time = 0 -- ответ получен, дольше не ждем
+		end
+		return
+	end
+	if not icon then return end
+	if job then
+		if sure then gps.add(job.place.path, icon.x, icon.y) end
+		gps.finish()
+		return nav.go(icon.x, icon.y, job.place.name)
+	end
+	gps.chosen = nil
+	local place = chosen and sure and gps.add(chosen.path, icon.x, icon.y)
+	if nav.on then nav.go(icon.x, icon.y, place and place.name or said.name) end
+end
+
+function gps.tick()
+	local now = os.clock()
+	local said = gps.said
+	if said and now - said.at > 0.4 then -- значок может прийти и чуть позже сообщения
+		gps.said = nil
+		gps.answer(said)
+	end
+	local job = gps.job
+	if not job then
+		local chosen = gps.chosen
+		if chosen and now - chosen.at > 2 then
+			gps.chosen = nil
+			if #gps.icons == 1 then nav.go(gps.icons[1].x, gps.icons[1].y, chosen.path[#chosen.path]) end
+		end
+		if gps.dirty then gps.save() end
+		return
+	end
+	if job.state == "send" then
+		if now < job.time then return end
+		if sampIsDialogActive() then -- окно осталось открытым, может быть и под нашим меню: закрываем, но вечно не ждем
+			if not job.closeAt then
+				job.closeAt = now
+				log(("GPS сервера: мешает окно «%s»"):format(u8(sampGetDialogCaption() or "")))
+				sampCloseCurrentDialogWithButton(0)
+			end
+			if now - job.closeAt < 1.5 then return end
+		end
+		job.closeAt = nil
+		job.state, job.time, job.step = "wait", now + 3, 0
+		sampSendChat("/gps")
+	elseif job.state == "answer" then
+		if now < job.time then return end
+		job.state, job.time, gps.icons = "wait", now + 2.5, {}
+		sampSendDialogResponse(job.id, 1, job.item, job.text or "")
+	elseif now > job.time then
+		if job.step > 0 and job.step == #job.walk then -- окна больше нет: это было место
+			if job.kind == "ask" then
+				local icon = #gps.icons == 1 and gps.icons[1]
+				if icon then -- значок мог поставить и не GPS: ведем к нему, но не запоминаем
+					gps.finish()
+					return nav.go(icon.x, icon.y, job.place.name)
+				end
+			elseif not gps.isPage(job.walk[#job.walk]) then gps.add(job.walk, job.markX, job.markY) end
+			job.markX, job.markY = nil, nil
+			return gps.nextWalk(now)
+		end
+		job.tries = job.tries + 1
+		if job.tries < 3 then job.state, job.time = "send", now + 2 return end
+		if job.kind == "scan" and #job.walk == 0 then return gps.finish(L"gps_empty") end
+		gps.nextWalk(now)
+	end
+end
+
+-- Пришла метка: от запроса, от обхода или игрок выбрал место в окне сервера сам
+function gps.marked(x, y)
+	local job = gps.job
+	if job then
+		if job.state ~= "wait" or job.step == 0 or job.step ~= #job.walk then return job.kind == "scan" end
+		if job.kind == "ask" then
+			gps.add(job.place.path, x, y)
+			gps.finish()
+			nav.go(x, y, job.place.name)
+			return
+		end
+		job.markX, job.markY = x, y
+		job.time = math.min(job.time, os.clock() + 0.3) -- ответ получен, дольше не ждем
+		return true -- при сборе списка метка не нужна
+	end
+	if gps.chosen then
+		local place = gps.add(gps.chosen.path, x, y)
+		gps.chosen = nil
+		return false, place and place.name
+	end
+end
+
+-- Сервер показал окно. true - оно нужно только нам, игроку не показываем
+function gps.onDialog(id, style, title, text)
+	local now, job, list = os.clock(), gps.job, style == 2 or style == 4 or style == 5
+	local chosen = gps.chosen
+	gps.chosen = nil
+	if not job then -- игрок сам ходит по окнам GPS: запоминаем, что в них написано
+		-- главное окно: игрок только что набрал /gps или вернулся в него. Заголовок у него может быть любой
+		local root = gps.openedAt and now - gps.openedAt < 5 or chosen and text == gps.rootText
+		gps.openedAt = nil
+		if not list or not root and not chosen then gps.last = nil return end
+		local path = root and {} or chosen.path
+		if root then gps.rootText = text end
+		gps.last = { id = id, path = path, items = gps.items(style, text) }
+		if #path > 0 and #path < 4 then
+			for _, name in ipairs(gps.last.items) do if not gps.isBack(name) and not gps.isPage(name) then gps.add(joined(path, name)) end end
+		end
+		return
+	end
+	if job.state ~= "wait" then return end
+	if job.step == 0 and not list then return end -- чужое окно
+	local items = list and gps.items(style, text) or {}
+	if job.step < #job.walk then
+		for i, name in ipairs(items) do
+			if name == job.walk[job.step + 1] then
+				job.id, job.item, job.text, job.step, job.state, job.time = id, i - 1, nil, job.step + 1, "answer", now + 0.35
+				return true
+			end
+		end
+		gps.nextWalk(now) -- такого пункта больше нет
+		return true
+	end
+	if job.kind == "ask" and style == 0 then return end -- сообщение от GPS показываем, метка может прийти следом
+	if job.kind == "ask" then -- вместо метки открылся еще один список: пусть игрок выберет сам
+		for _, name in ipairs(items) do if not gps.isBack(name) and not gps.isPage(name) then gps.add(joined(job.walk, name)) end end
+		local path = job.walk
+		gps.finish()
+		window.v = false
+		if list then gps.last = { id = id, path = path, items = items } end
+		return
+	end
+	if not list then
+		if style == 0 and not gps.isPage(job.walk[#job.walk] or "") and #job.walk > 0 then gps.add(job.walk, job.markX, job.markY) end -- сообщение: это было место. Окна с вводом пропускаем
+	elseif not job.seen[text] then
+		job.seen[text] = true
+		log(("GPS сервера: окно «%s», вид %d, путь «%s», строк %d: %s"):format(title, style, table.concat(job.walk, " > "), #items, table.concat(items, " | ")))
+		local depth, rest = gps.depth(job.walk), {}
+		if depth > 1 then -- выбрали место, а открылся список: значит, весь раздел из подразделов
+			gps.drop(job.walk)
+			for _, walk in ipairs(job.groups[table.concat(job.walk, "|")] or {}) do job.queue[#job.queue + 1] = walk end
+			job.groups[table.concat(job.walk, "|")] = nil
+		end
+		for _, name in ipairs(items) do
+			local walk = joined(job.walk, name)
+			if gps.isBack(name) then
+			elseif gps.isPage(name) then if #job.walk < 8 then job.queue[#job.queue + 1] = walk end
+			elseif depth == 0 then job.queue[#job.queue + 1] = walk
+			else
+				gps.add(walk)
+				if depth == 1 then rest[#rest + 1] = walk end
+			end
+		end
+		if rest[1] then -- раздел: пробуем первую строку. Если это место, то и остальные - места, и выбирать их незачем
+			local first = table.remove(rest, 1)
+			job.queue[#job.queue + 1] = first
+			job.groups[table.concat(first, "|")] = rest
+		end
+	end
+	job.markX, job.markY = nil, nil
+	gps.nextWalk(now)
+	return true
+end
+
+-- Игрок ответил в окне сервера: RPC 62 - номер окна, кнопка, строка списка
+function onSendRpc(id, stream)
+	if id ~= 62 or gps.job or not gps.last then return end
+	local dialog, button, item = raknetBitStreamReadInt16(stream), raknetBitStreamReadInt8(stream), raknetBitStreamReadInt16(stream)
+	raknetBitStreamResetReadPointer(stream)
+	local last = gps.last
+	gps.last = nil
+	if dialog ~= last.id or button ~= 1 then return end
+	local name = last.items[item + 1]
+	gps.icons = {}
+	if name and not gps.isBack(name) then gps.chosen = { path = joined(last.path, name), at = os.clock() } end
+end
+
+-- Чтение окна из RPC 61. Длинный текст сервер сжимает
+function gps.onRpc(stream)
+	if not gps.job and not gps.chosen and not gps.openedAt then return end
+	local function short()
+		local size = raknetBitStreamReadInt8(stream)
+		return size > 0 and u8(raknetBitStreamReadString(stream, size)) or ""
+	end
+	local id, style = raknetBitStreamReadInt16(stream), raknetBitStreamReadInt8(stream)
+	local title = short()
+	short() short()
+	local text = u8(raknetBitStreamDecodeString(stream, 4096))
+	return gps.onDialog(id, style, title, text)
+end
+
+-- Ошибка в чужом окне не должна останавливать скрипт. false - не показывать окно
+function gps.read(stream)
+	local ok, hide = pcall(gps.onRpc, stream)
+	raknetBitStreamResetReadPointer(stream)
+	if not ok and not gps.failed then gps.failed = true log("GPS сервера: "..tostring(hide)) end
+	if ok and hide then return false end
+end
+
+-- Значок на карте: RPC 56
+function gps.onIcon(stream)
+	raknetBitStreamReadInt8(stream)
+	local x, y = raknetBitStreamReadFloat(stream), raknetBitStreamReadFloat(stream)
+	raknetBitStreamResetReadPointer(stream)
+	if x and y and abs(x) <= 3000 and abs(y) <= 3000 then
+		local now = os.clock()
+		while gps.icons[1] and (now - gps.icons[1].at > 4 or #gps.icons > 150) do table.remove(gps.icons, 1) end
+		gps.icons[#gps.icons + 1] = { x = x, y = y, at = now }
+	end
+end
+
+-- Сообщение чата: RPC 93
+function gps.onMessage(stream)
+	raknetBitStreamReadInt32(stream)
+	local size = raknetBitStreamReadInt32(stream)
+	local text = size > 0 and size <= 1024 and raknetBitStreamReadString(stream, size)
+	raknetBitStreamResetReadPointer(stream)
+	if text then gps.hear(u8(text)) end
+end
+
+-- Место из списка: наше или с известными координатами - сразу, иначе спрашиваем сервер
+function nav.choose(place)
+	if place.x then return nav.go(place.x, place.y, place.name) end
+	if gps.job then return chat(L"gps_busy") end
+	gps.ask(place)
+end
+
+function gps.button(width)
+	local job = gps.job
+	if job and job.kind == "scan" then
+		return colored(color.muted, L"gps_progress":format(#gps.places))
+	end
+	if tab(L(#gps.places > 0 and "gps_again" or "gps_take").."##gps_take", #gps.places == 0, width) then gps.scan() end
+end
+
+gps.load()
+end
+
+---- Меню
+
+function nav.command(text)
+	text = toUtf8(text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	local word = lower(text)
+	if word == "off" or word == "стоп" or word == "выкл" then
+		if nav.target then nav.stop() chat(L"nav_stopped") else chat(L"nav_none") end
+		return
+	end
+	if text == "" then
+		extra.showMap()
+		map.file, map.gift, map.marksOpen, map.navOpen = nil, nil, nil, true
+		nav.part = "find"
+		if not window.v then hotkey.toggle() end
+		return
+	end
+	local x, y = map.where()
+	local found = nav.find(text, x, y)[1]
+	if not found then return chat(L"nav_notfound":format(text)) end
+	nav.choose(found.place)
+end
+
+-- /gps вместо окна сервера открывает наш навигатор. sampSendChat шлет команду сразу на сервер, мимо этого перехвата
+function nav.serverGps(text)
+	text = text and text:gsub("^%s+", "") or ""
+	if nav.gpsList.job then return chat(L"gps_busy") end
+	if text == "" then nav.gpsList.openedAt = os.clock() end
+	sampSendChat(text == "" and "/gps" or "/gps "..text)
+end
+
+function nav.onGps(text)
+	local word = lower(toUtf8(text or "")):gsub("^%s+", ""):gsub("%s+$", "")
+	-- чего нет у нас, то ищет сервер: в чате он сам предлагает «/gps Развлекательный центр»
+	if nav.gps and (word == "" or word == "off" or word == "стоп" or word == "выкл" or nav.find(word)[1]) then return nav.command(text) end
+	nav.serverGps(text)
+end
+
+function nav.drawFind()
+	local width = imgui.GetContentRegionAvailWidth()
+	imgui.PushItemWidth(width - 198)
+	imgui.InputText("##navsearch", nav.search)
+	imgui.PopItemWidth()
+	imgui.SameLine(0, 8)
+	nav.gpsList.button(190)
+	if nav.search.v == "" then colored(color.muted, L"nav_hint") end
+	local target = nav.target
+	if target then
+		local left = nav.route and nav.metres(nav.route.total - nav.route.s)
+		wrapped(L"nav_now":format(target.name or L(target.kind == "server" and "nav_checkpoint" or "nav_mark"))..(left and ", "..left or ""))
+		if solidButton(L"nav_stop".."##nav_stop", imgui.ImVec2(190, 32), color.danger, color.white) then nav.stop() end
+	end
+	imgui.BeginChild("##navlist", imgui.ImVec2(width, 0), false)
+		local x, y = map.where()
+		local key = nav.search.v.."|"..#map.marks
+		if nav.foundKey ~= key or not nav.foundAt or os.clock() - nav.foundAt > 1 then nav.found, nav.foundKey, nav.foundAt = nav.find(nav.search.v, x, y), key, os.clock() end
+		local inner = imgui.GetContentRegionAvailWidth()
+		if #nav.found == 0 then wrapped(L"nav_notfound":format(nav.search.v)) end
+		for i, v in ipairs(nav.found) do
+			local now = target and target.name == v.place.name
+			if row("##nav_place"..i, v.place.name, now, inner, nil, v.far and nav.metres(v.far) or not v.place.x and L"gps_server") then nav.choose(v.place) end
+		end
+	imgui.EndChild()
+end
+
+function nav.drawOptions()
+	for _, id in ipairs({ "on", "server", "hints", "gps" }) do
+		option(L("nav_"..id), L("nav_"..id.."_about"), function(right, y)
+			imgui.SetCursorPos(imgui.ImVec2(right - 42, y))
+			if toggle("##nav_"..id, nav[id]) then
+				nav[id] = not nav[id]
+				if id == "on" or id == "server" then nav.aim(nil) nav.askedAt = nil end
+				settings.changed()
+			end
+		end)
+	end
+	option(L"nav_key", L"nav_key_about", function(right, y)
+		imgui.SetCursorPos(imgui.ImVec2(right - 150, y - 5))
+		if imgui.Button((nav.waiting and L"presskey" or hotkey.names[nav.key or 0] or L"nokey").."##nav_key", imgui.ImVec2(150, 32)) then nav.waiting, nav.bad = not nav.waiting, false end
+		if nav.key and not nav.waiting then
+			imgui.SetCursorPos(imgui.ImVec2(right - 258, y - 5))
+			if imgui.Button(L"clearkey".."##nav_nokey", imgui.ImVec2(100, 32)) then nav.key, nav.big = nil, nil settings.changed() end
+		end
+	end)
+	if nav.bad or nav.key and nav.key == hotkey.key then
+		imgui.PushStyleColor(imgui.Col.Text, color.stopped)
+		wrapped(L"nav_badkey")
+		imgui.PopStyleColor()
+	end
+	option(L"nav_size", L"nav_size_about", function(right, y)
+		for i, size in ipairs({ 1.5, 1.8, 2.2 }) do
+			imgui.SetCursorPos(imgui.ImVec2(right - 232 + (i - 1) * 80, y - 5))
+			if tab(({ "x1.5", "x1.8", "x2.2" })[i].."##nav_size"..i, nav.size == size, 72) then nav.size = size settings.changed() end
+		end
+	end)
+	wrapped(L"nav_note")
+end
+
+function nav.drawPage()
+	header(L"nav")
+	for i, id in ipairs({ "find", "options" }) do
+		if i > 1 then imgui.SameLine() end
+		if tab(L("nav_tab_"..id).."##nav_tab_"..id, nav.part == id, 150) then nav.part, nav.waiting = id, false end
+	end
+	imgui.SameLine()
+	if imgui.Button(L"nav_servergps".."##nav_servergps", imgui.ImVec2(150, 32)) then
+		window.v = false -- окно сервера должно быть сверху
+		nav.serverGps()
+	end
+	imgui.Spacing()
+	if nav.part == "find" then nav.drawFind() else nav.drawOptions() end
+end
+
+-- Настройки: одна строка на все
+function nav.lines(lines)
+	lines[#lines + 1] = ("nav=%d,%d,%d,%d,%g,%d"):format(nav.on and 1 or 0, nav.server and 1 or 0, nav.hints and 1 or 0, nav.key or 0, nav.size, nav.gps and 1 or 0)
+end
+
+function nav.take(value)
+	local on, server, hints, key, size, gps = value:match("^([01]),([01]),([01]),(%d+),([%d%.]+),?([01]?)$")
+	if not on then return end
+	key, size = tonumber(key), tonumber(size)
+	nav.on, nav.server, nav.hints, nav.key = on == "1", server == "1", hints == "1", hotkey.names[key] and key or nil
+	nav.gps = gps ~= "0"
+	if size == 1.5 or size == 1.8 or size == 2.2 then nav.size = size end
 end
 end
 
@@ -5251,6 +6634,7 @@ end
 
 local sections = { { id = "general", draw = drawGeneral }, { id = "chat", draw = drawChat }, { id = "look", draw = drawLook }, { id = "map", draw = extra.map.draw } }
 local section = sections[1]
+function extra.showMap() page, section = "settings", sections[4] end
 
 local function drawSettings()
 	local width = (imgui.GetContentRegionAvailWidth() - 8 * (#sections - 1)) / #sections
@@ -5436,6 +6820,10 @@ end
 
 -- Новую версию дописывать сверху
 local changelog = {
+	{ "2.6.0",
+		ru = { "Навигатор: «Настройки», вкладка «Карта», «Навигатор». Напишите место, и скрипт поставит метку и проведет по дорогам, по своей стороне и без встречной полосы. В чате: /gps казино или /nav казино", "Маршрут виден и на мини-карте, и на карте Esc. Он строится и к метке с карты Esc, и к чекпоинтам сервера", "Кнопка «Взять с сервера» в навигаторе добавляет в поиск места из GPS сервера", "Большая мини-карта по клавише, как в GTA 5. Клавиша по умолчанию F3" },
+		uk = { "Навігатор: «Налаштування», вкладка «Карта», «Навігатор». Напишіть місце, і скрипт поставить мітку й проведе дорогами, своїм боком і без зустрічної смуги. У чаті: /gps казино або /nav казино", "Маршрут видно і на мінікарті, і на карті Esc. Він будується і до мітки з карти Esc, і до чекпоінтів сервера", "Кнопка «Взяти з сервера» в навігаторі додає в пошук місця з GPS сервера", "Велика мінікарта за клавішею, як у GTA 5. Клавіша за замовчуванням F3" },
+		en = { "Navigator: Settings, the Map tab, Navigator. Type a place, and the script puts a mark and leads you along the roads, on your side and never against the traffic. In the chat: /gps casino or /nav casino", "The route is shown on the minimap and on the Esc map. It also leads to a mark from the Esc map and to the server checkpoints", "The Take from server button in the navigator adds places from the server GPS to the search", "A big minimap by a key, like in GTA 5. The default key is F3" } },
 	{ "2.5.0",
 		ru = { "Свои метки: «Настройки», вкладка «Карта», «Мои метки». Они видны в меню и в игре, а список меток можно отправить другу", "Карта по сезону: скрипт сам ставит карту Mia Twix для времени года", "Если игра закрылась неожиданно, при следующем входе скрипт подскажет, какой скрипт мог быть виноват, и предложит его выключить" },
 		uk = { "Свої мітки: «Налаштування», вкладка «Карта», «Мої мітки». Їх видно в меню та у грі, а список міток можна надіслати другу", "Карта за сезоном: скрипт сам ставить карту Mia Twix для пори року", "Якщо гра закрилася несподівано, під час наступного входу скрипт підкаже, який скрипт міг бути винен, і запропонує його вимкнути" },
@@ -5776,7 +7164,7 @@ end
 
 -- Esc закрывает меню
 function onWindowMessage(message, key, info)
-	if hotkey.press(message, key, info) then return consumeWindowMessage(true, true) end
+	if hotkey.press(message, key, info) or extra.nav.press(message, key, info) then return consumeWindowMessage(true, true) end
 	if window.v and key == 0x1B and (message == 0x100 or message == 0x101)
 	and not sampIsDialogActive() and not sampIsChatInputActive() then
 		consumeWindowMessage(true, false)
@@ -5841,7 +7229,7 @@ function guardKeys(isOpen, isFree)
 	end)
 end
 if addEventHandler then
-	guardKeys(function() return window.v end, function(key) return hotkey.waiting or key == hotkey.key end)
+	guardKeys(function() return window.v end, function(key) return hotkey.waiting or extra.nav.waiting or key == hotkey.key end)
 	-- Текст набирают в окне SAMP с полем ввода: игра его уже не слушает, а горячие клавиши других скриптов сработали бы
 	addEventHandler("onWindowMessage", function(message, key)
 		if message ~= 0x100 or key == 0x1B or key == 0x0D or not isSampAvailable() or not sampIsDialogActive() then return end
@@ -5906,6 +7294,8 @@ function main()
 		sampRegisterChatCommand(COMMAND, onCommand)
 		chat(L"fallback":format(busy, COMMAND))
 	end
+	sampRegisterChatCommand("nav", extra.nav.command)
+	sampRegisterChatCommand("gps", extra.nav.onGps)
 	chat(L"loaded":format(thisScript().version, COMMAND))
 	readLog()
 	lua_thread.create(stats.work)
@@ -5917,7 +7307,9 @@ function main()
 		freeCursor(window.v)
 		holdChat(window.v)
 		extra.tick()
+		if not extra.nav.paused() then extra.nav.tick() end
 		extra.map.shape()
+		if not extra.nav.paused() then extra.nav.draw() end
 		extra.map.place()
 		extra.map.follow()
 		extra.watch.tick()
