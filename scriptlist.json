@@ -1,5 +1,6 @@
 {
   "submit": "https://scriptlist.sumasad.workers.dev",
+  "maps": [{ "name": "karta ot Mia Twix", "path": "maps/mia-twix.png" }, { "name": "Mia Twix Winter", "path": "maps/mia-twix-winter.jpg" }, { "name": "Mia Twix Spring", "path": "maps/mia-twix-spring.jpg" }, { "name": "Mia Twix Summer", "path": "maps/mia-twix-summer.jpg" }, { "name": "Mia Twix Autumn", "path": "maps/mia-twix-autumn.jpg" }, { "name": "Mia Twix Black", "path": "maps/mia-twix-black.jpg" }],
   "avatars": {
     "Serhiy_Rubin (Rubin Mods)": "avatars/rubin-mods.png",
     "TWIX EMPIRES": "avatars/twix-empires.png",
